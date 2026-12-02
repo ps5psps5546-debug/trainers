@@ -1,0 +1,1446 @@
+<!DOCTYPE html>
+<html lang="ru">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Английский 5 класс</title>
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Caveat:wght@600;700&family=Golos+Text:wght@400;500;600&display=swap" rel="stylesheet">
+<style>
+/* Тетрадь в клетку: бумага, синяя паста, красная учительская ручка */
+:root {
+  --paper: #fbfaf5;
+  --grid: #dbe4ee;
+  --ink: #1b2233;
+  --muted: #586275;
+  --card: #ffffff;
+  --line: #cdd5e1;
+  --accent: #2f54d4;
+  --accent-ink: #ffffff;
+  --accent-soft: #e8edfc;
+  --good: #1b8750;
+  --good-soft: #e1f4ea;
+  --bad: #c9392b;
+  --bad-soft: #fbe6e3;
+  --warn: #b7791f;
+  --shadow: 4px 4px 0 var(--line);
+  --font-body: 'Golos Text', 'Segoe UI', system-ui, -apple-system, Roboto, Arial, sans-serif;
+  --font-display: 'Caveat', 'Segoe Print', 'Comic Sans MS', cursive;
+  color-scheme: light;
+}
+@media (prefers-color-scheme: dark) {
+  :root:not([data-theme="light"]) {
+    --paper: #161a23; --grid: #212836; --ink: #e9edf5; --muted: #a0aabd; --card: #1d2331; --line: #333c50;
+    --good: #4cc489; --good-soft: #17352a; --bad: #ff8a7a; --bad-soft: #3b1f1c; --warn: #e6b04a; color-scheme: dark;
+  }
+}
+:root[data-theme="dark"] {
+  --paper: #161a23; --grid: #212836; --ink: #e9edf5; --muted: #a0aabd; --card: #1d2331; --line: #333c50;
+  --good: #4cc489; --good-soft: #17352a; --bad: #ff8a7a; --bad-soft: #3b1f1c; --warn: #e6b04a; color-scheme: dark;
+}
+
+* { box-sizing: border-box; }
+html { -webkit-text-size-adjust: 100%; }
+body {
+  margin: 0; min-height: 100%;
+  background-color: var(--paper);
+  background-image: linear-gradient(var(--grid) 1px, transparent 1px), linear-gradient(90deg, var(--grid) 1px, transparent 1px);
+  background-size: 24px 24px;
+  color: var(--ink);
+  font-family: var(--font-body); font-size: 17px; line-height: 1.5;
+  font-variant-numeric: tabular-nums;
+}
+#app { max-width: 880px; margin: 0 auto; padding: 24px 16px 64px; }
+h1, h2, p { margin: 0; }
+button { font: inherit; color: inherit; }
+:focus-visible { outline: 3px solid var(--accent); outline-offset: 2px; }
+
+/* ---- главная ---- */
+.hero { padding: 12px 0 20px; }
+.kicker { font-size: 13px; letter-spacing: .08em; text-transform: uppercase; color: var(--accent); font-weight: 600; }
+h1 { font-family: var(--font-display); font-size: clamp(46px, 9vw, 76px); line-height: 1; font-weight: 700; margin: 6px 0 10px; color: var(--ink); text-wrap: balance; }
+.lead { max-width: 62ch; color: var(--muted); font-size: 18px; }
+h2 { font-size: 20px; line-height: 1.25; text-wrap: balance; }
+
+.card { background: var(--card); border: 2px solid var(--ink); border-radius: 12px; box-shadow: var(--shadow); padding: 20px; }
+.mock { display: flex; gap: 20px; align-items: center; justify-content: space-between; margin-bottom: 16px; border-color: var(--accent); }
+.mock h2 { color: var(--accent); }
+.mock p { color: var(--muted); margin-top: 4px; max-width: 52ch; }
+.mock.alt { border-style: dashed; }
+
+button.primary, button.secondary {
+  font-weight: 600; cursor: pointer; border-radius: 10px; padding: 12px 22px; border: 2px solid var(--accent);
+  min-height: 48px; transition: transform .08s ease;
+}
+button.primary { background: var(--accent); color: var(--accent-ink); box-shadow: 0 3px 0 rgba(0,0,0,.28); }
+button.primary:active { transform: translateY(2px); box-shadow: 0 1px 0 rgba(0,0,0,.28); }
+button.secondary { background: var(--card); color: var(--accent); }
+button.secondary:active { transform: translateY(1px); }
+button.big { padding: 14px 26px; font-size: 18px; white-space: nowrap; }
+button.ghost { background: none; border: none; cursor: pointer; padding: 8px 4px; color: var(--muted); font-weight: 500; min-height: 44px; }
+button.ghost:hover { color: var(--ink); }
+button.link { background: none; border: none; cursor: pointer; color: var(--accent); text-decoration: underline; padding: 4px; }
+
+.tools { display: flex; align-items: center; justify-content: space-between; gap: 12px; flex-wrap: wrap; margin: 28px 0 12px; }
+.count { display: flex; align-items: center; gap: 10px; color: var(--muted); font-size: 15px; }
+.ctrls { display: flex; flex-wrap: wrap; gap: 10px 22px; align-items: center; }
+.seg.lv { padding: 8px 14px; }
+.segs { display: inline-flex; border: 2px solid var(--ink); border-radius: 10px; overflow: hidden; background: var(--card); }
+.seg { background: none; border: none; padding: 8px 16px; cursor: pointer; font-weight: 600; min-width: 48px; min-height: 40px; }
+.seg + .seg { border-left: 2px solid var(--ink); }
+.seg.on { background: var(--accent); color: var(--accent-ink); }
+
+.topics { display: grid; grid-template-columns: repeat(auto-fill, minmax(min(100%, 380px), 1fr)); gap: 12px; }
+.topic {
+  display: grid; grid-template-columns: 34px 1fr; grid-template-areas: "no body" "no meter"; gap: 4px 12px; text-align: left; cursor: pointer;
+  background: var(--card); border: 2px solid var(--line); border-radius: 12px; padding: 14px 14px 12px; transition: border-color .12s, transform .12s;
+}
+.topic:hover { border-color: var(--accent); transform: translateY(-1px); }
+.t-no { grid-area: no; font-family: var(--font-display); font-size: 30px; line-height: 1; color: var(--accent); font-weight: 700; padding-top: 2px; }
+.t-body { grid-area: body; display: flex; flex-direction: column; gap: 2px; }
+.t-title { font-weight: 600; line-height: 1.3; }
+.t-desc { color: var(--muted); font-size: 14.5px; line-height: 1.4; }
+.t-meter { grid-area: meter; display: flex; align-items: center; gap: 10px; margin-top: 6px; }
+.t-stat { font-size: 13px; color: var(--muted); white-space: nowrap; min-width: 78px; text-align: right; }
+.meter { flex: 1; height: 8px; border-radius: 99px; background: var(--grid); overflow: hidden; display: block; }
+.meter i { display: block; height: 100%; background: var(--accent); border-radius: 99px; }
+.topic.good .meter i, .meter.good i { background: var(--good); }
+.topic.mid .meter i, .meter.mid i { background: var(--warn); }
+.topic.low .meter i, .meter.low i { background: var(--bad); }
+
+.foot { margin-top: 32px; color: var(--muted); font-size: 14.5px; display: grid; gap: 8px; max-width: 70ch; }
+
+/* ---- задание ---- */
+.quizbar { display: flex; align-items: center; justify-content: space-between; gap: 12px; margin-bottom: 8px; }
+.qtitle { font-weight: 600; text-align: center; flex: 1; font-size: 15px; color: var(--muted); }
+.timer { font-variant-numeric: tabular-nums; font-weight: 600; color: var(--accent); min-width: 56px; text-align: right; }
+.progress { height: 10px; background: var(--card); border: 2px solid var(--ink); border-radius: 99px; overflow: hidden; margin-bottom: 16px; }
+.progress i { display: block; height: 100%; background: var(--accent); transition: width .25s ease; }
+.qcard { padding: 22px 20px 20px; }
+.qnum { font-size: 13px; letter-spacing: .04em; text-transform: uppercase; color: var(--muted); font-weight: 600; margin-bottom: 10px; }
+.qtopic { text-transform: none; letter-spacing: 0; font-weight: 500; }
+.lvtag { margin-left: 10px; text-transform: none; letter-spacing: 0; font-size: 12.5px; font-weight: 600; color: var(--accent); background: var(--accent-soft); border-radius: 99px; padding: 2px 10px; }
+.in.wide { width: min(100%, 420px); }
+.qtext { font-size: 21px; line-height: 1.5; margin-bottom: 18px; overflow-wrap: anywhere; }
+.qtext .word { font-size: 34px; font-weight: 600; letter-spacing: .04em; margin: 4px 0 8px; display: block; }
+.qtext .gapbox { display: inline-block; min-width: 1.1em; text-align: center; border-bottom: 3px solid var(--accent); color: var(--accent); margin: 0 1px; }
+.qtext .sub { display: block; font-size: 16px; color: var(--muted); margin-top: 4px; }
+.qtext .blank { display: inline-block; min-width: 3.2em; border-bottom: 2px solid var(--ink); }
+.qtext .clockq { display: flex; justify-content: center; margin: 0 0 10px; }
+.qtext .clockq svg { width: 190px; height: 190px; }
+.clk-face { fill: var(--card); stroke: var(--ink); stroke-width: 3; }
+.clk-tick { stroke: var(--ink); stroke-linecap: round; }
+.clk-num { fill: var(--ink); font-size: 11px; font-weight: 600; text-anchor: middle; dominant-baseline: central; font-family: var(--font-body); }
+.clk-h { stroke: var(--ink); stroke-width: 5; stroke-linecap: round; }
+.clk-m { stroke: var(--accent); stroke-width: 3; stroke-linecap: round; }
+.clk-c { fill: var(--ink); }
+
+.frac { display: inline-flex; flex-direction: column; align-items: center; vertical-align: middle; margin: 0 .2em; line-height: 1.15; font-size: .92em; }
+.frac > span:first-child { border-bottom: 2px solid currentColor; padding: 0 .3em; }
+
+.opts { display: grid; gap: 10px; }
+.opt { display: flex; align-items: center; gap: 12px; width: 100%; text-align: left; background: var(--card); border: 2px solid var(--line); border-radius: 10px; padding: 12px 14px; cursor: pointer; min-height: 52px; font-size: 19px; transition: border-color .1s, background .1s; }
+.opt:hover:not(:disabled) { border-color: var(--accent); }
+.opt .key { flex: none; display: grid; place-items: center; width: 28px; height: 28px; border-radius: 8px; border: 2px solid var(--line); font-size: 14px; font-weight: 600; color: var(--muted); }
+.opt.sel { border-color: var(--accent); background: var(--accent-soft); }
+.opt.sel .key { background: var(--accent); border-color: var(--accent); color: var(--accent-ink); }
+.opt.right { border-color: var(--good); background: var(--good-soft); }
+.opt.right .key { background: var(--good); border-color: var(--good); color: #fff; }
+.opt.wrong { border-color: var(--bad); background: var(--bad-soft); }
+.opt.wrong .key { background: var(--bad); border-color: var(--bad); color: #fff; }
+.opt:disabled { cursor: default; color: var(--ink); }
+
+.fields { display: flex; flex-wrap: wrap; gap: 14px 22px; }
+.field { display: inline-flex; align-items: center; gap: 8px; font-size: 19px; flex-wrap: wrap; }
+.fl { color: var(--muted); font-size: 16px; }
+.fs { color: var(--muted); }
+.in { font: inherit; font-size: 22px; font-weight: 600; width: 190px; max-width: 100%; padding: 10px 12px; border: 2px solid var(--ink); border-radius: 10px; background: var(--card); color: var(--ink); font-variant-numeric: tabular-nums; }
+.in::placeholder { color: var(--muted); font-weight: 400; }
+.in:focus { border-color: var(--accent); outline: 3px solid var(--accent-soft); outline-offset: 0; }
+.in.right { border-color: var(--good); background: var(--good-soft); }
+.in.wrong { border-color: var(--bad); background: var(--bad-soft); }
+
+.order { display: grid; gap: 14px; }
+.line { min-height: 58px; display: flex; flex-wrap: wrap; gap: 8px; padding: 10px; border: 2px dashed var(--line); border-radius: 10px; align-content: flex-start; }
+.line.right { border-color: var(--good); background: var(--good-soft); border-style: solid; }
+.line.wrong { border-color: var(--bad); background: var(--bad-soft); border-style: solid; }
+.bank { display: flex; flex-wrap: wrap; gap: 8px; }
+.tile { font-size: 19px; padding: 8px 14px; border-radius: 10px; border: 2px solid var(--ink); background: var(--card); cursor: pointer; min-height: 44px; box-shadow: 0 2px 0 var(--line); }
+.tile.ghosted { border-style: dashed; border-color: var(--line); color: transparent; box-shadow: none; cursor: default; user-select: none; }
+.tile.in-line { border-color: var(--accent); background: var(--accent-soft); }
+.tile:disabled { cursor: default; }
+
+.fb { margin-top: 18px; padding: 14px 16px; border-radius: 10px; border: 2px solid var(--line); }
+.fb.ok { border-color: var(--good); background: var(--good-soft); }
+.fb.bad { border-color: var(--bad); background: var(--bad-soft); }
+.fb.hint { color: var(--muted); }
+.verdict { font-family: var(--font-display); font-size: 30px; font-weight: 700; line-height: 1.1; }
+.fb.ok .verdict { color: var(--good); }
+.fb.bad .verdict { color: var(--bad); }
+.rline { margin-top: 4px; }
+.why { margin-top: 6px; color: var(--ink); font-size: 16.5px; }
+.actions { margin-top: 20px; display: flex; gap: 12px; flex-wrap: wrap; }
+.actions .primary { min-width: 160px; }
+
+/* ---- результат ---- */
+.resultcard { text-align: center; padding: 28px 20px; margin-top: 8px; }
+.rlabel { font-size: 13px; letter-spacing: .08em; text-transform: uppercase; color: var(--muted); font-weight: 600; }
+.score { font-family: var(--font-display); font-size: 40px; font-weight: 700; color: var(--muted); line-height: 1.1; }
+.score span { font-size: clamp(88px, 22vw, 132px); color: var(--accent); line-height: .95; }
+.rmsg { font-size: 19px; margin-top: 6px; }
+.took { color: var(--muted); margin-top: 6px; }
+.actions.row { justify-content: center; }
+.card + .card, .resultcard + .card { margin-top: 16px; }
+.bytopic { display: grid; gap: 10px; margin-top: 12px; }
+.bt-row { display: grid; grid-template-columns: minmax(0, 1.4fr) minmax(70px, 1fr) 44px; gap: 12px; align-items: center; font-size: 15.5px; }
+.bt-row b { text-align: right; }
+.mh { margin: 28px 0 12px; }
+.mistake { background: var(--card); border: 2px solid var(--line); border-left: 6px solid var(--bad); border-radius: 10px; padding: 14px 16px; margin-bottom: 12px; }
+.mistake .mq { font-size: 18px; margin-bottom: 8px; overflow-wrap: anywhere; }
+.mistake .mq .clockq svg { width: 120px; height: 120px; }
+.mistake .mq .word { font-size: 26px; display: block; font-weight: 600; }
+.mistake .mq .gapbox { border-bottom: 3px solid var(--accent); color: var(--accent); display: inline-block; min-width: 1em; text-align: center; }
+.mine span { color: var(--bad); font-weight: 600; }
+.rightans b { color: var(--good); }
+.allright { margin-top: 24px; text-align: center; font-family: var(--font-display); font-size: 32px; color: var(--good); }
+
+/* ---- письменная часть ---- */
+.wcard { display: grid; gap: 14px; }
+.wtop { display: flex; flex-wrap: wrap; gap: 10px; align-items: center; }
+.wl, .wh { font-weight: 600; font-size: 14px; letter-spacing: .04em; text-transform: uppercase; color: var(--muted); }
+.sel { font: inherit; padding: 10px 12px; border: 2px solid var(--ink); border-radius: 10px; background: var(--card); color: var(--ink); min-height: 48px; flex: 1; min-width: 200px; }
+.wprompt { font-size: 24px; }
+.wprompt em { font-style: normal; color: var(--accent); font-family: var(--font-display); font-size: 34px; }
+.whints ul { margin: 8px 0 0; padding: 0; list-style: none; display: flex; flex-wrap: wrap; gap: 8px; }
+.whints li { background: var(--accent-soft); border-radius: 8px; padding: 6px 10px; font-size: 15.5px; }
+.wtext { font: inherit; font-size: 19px; line-height: 1.6; padding: 12px 14px; border: 2px solid var(--ink); border-radius: 10px; background: var(--card); color: var(--ink); width: 100%; resize: vertical; min-height: 150px; }
+.wtext:focus { border-color: var(--accent); outline: 3px solid var(--accent-soft); outline-offset: 0; }
+.wcount { color: var(--muted); font-size: 14.5px; margin-top: -6px; }
+.wcheck { display: grid; gap: 4px; }
+.chk { display: flex; gap: 10px; align-items: flex-start; padding: 6px 0; cursor: pointer; }
+.chk input { width: 22px; height: 22px; margin-top: 2px; accent-color: var(--accent); flex: none; }
+.wsample { border-left: 6px solid var(--accent); background: var(--accent-soft); border-radius: 10px; padding: 14px 16px; display: grid; gap: 6px; font-size: 18px; }
+.wnote { font-size: 14.5px; color: var(--muted); }
+
+@media (max-width: 560px) {
+  body { font-size: 16.5px; }
+  .mock { flex-direction: column; align-items: stretch; }
+  .mock button { width: 100%; }
+  .qtext { font-size: 19px; }
+  .qtext .word { font-size: 30px; }
+  .in { width: 100%; }
+  .field { width: 100%; }
+  .actions .primary { width: 100%; }
+  .bt-row { grid-template-columns: 1fr 70px 40px; font-size: 14.5px; }
+}
+@media (prefers-reduced-motion: reduce) { * { transition: none !important; } .progress i { transition: none; } }
+
+.word.inl{display:inline;font-size:inherit;font-family:inherit;padding:0;background:none}
+
+:root { --accent: #7a3fc9; --accent-soft: #efe6fb; }
+@media (prefers-color-scheme: dark) { :root:not([data-theme="light"]) { --accent: #b996f0; --accent-soft: #2d2146; --accent-ink: #10131a; } }
+:root[data-theme="dark"] { --accent: #b996f0; --accent-soft: #2d2146; --accent-ink: #10131a; }
+</style>
+<link rel="manifest" href="manifest.webmanifest">
+<meta name="theme-color" content="#7a3fc9">
+<meta name="mobile-web-app-capable" content="yes"><meta name="apple-mobile-web-app-capable" content="yes">
+<meta name="apple-mobile-web-app-title" content="English 5">
+<link rel="icon" href="icon-192.png"><link rel="apple-touch-icon" href="icon-192.png">
+</head>
+<body>
+<div id="app"></div>
+<script>
+(function () {
+  /* c(предложение с ___, верный вариант, [неверные], пояснение) */
+  const c = (s, ok, bad, why) => ({
+    t: 'choice',
+    q: `<span lang="en">${s.replace('___', '<span class="blank">&nbsp;</span>')}</span>`,
+    opts: [ok].concat(bad), a: 0, why
+  });
+  /* задание «составь предложение» */
+  const o = (ans, alt, why) => {
+    const answers = [ans].concat(alt || []);
+    return { t: 'order', q: 'Составь предложение из слов. Нажимай на слова по порядку.', w: ans.split(' '), a: answers, why: why || 'Порядок слов в английском предложении почти всегда фиксированный: подлежащее, сказуемое, дополнение, потом обстоятельства.' };
+  };
+  /* вопрос о значении */
+  const m = (q, ok, bad, why) => ({ t: 'choice', q, opts: [ok].concat(bad), a: 0, why });
+
+  /* 1. Present Simple */
+  const ps = 'Present Simple: с he / she / it к глаголу добавляем -s или -es. Отрицание и вопрос строим с do / does.';
+  const e1 = [
+    c('She ___ to school every day.', 'goes', ['go', 'going', 'is go'], 'Every day — это Present Simple. С she глагол получает окончание -es: goes.'),
+    c('My brother ___ football on Sundays.', 'plays', ['play', 'playing'], ps),
+    c('They ___ English at school.', 'study', ['studies', 'studying'], 'С they глагол без окончания -s: they study.'),
+    c('Tom ___ like fish.', "doesn't", ["don't", "isn't"], 'С he / she / it отрицание строим с doesn\'t, и глагол остаётся без -s: doesn\'t like.'),
+    c('I ___ TV in the morning.', "don't watch", ["doesn't watch", 'not watch'], "С I отрицание строим с don't: I don't watch."),
+    c('___ your mother work in a bank?', 'Does', ['Do', 'Is'], 'С your mother (she) вопрос строим с does: Does your mother work…?'),
+    c('What time ___ you get up?', 'do', ['does', 'are'], 'С you вопрос строим с do: What time do you get up?'),
+    c('Mary ___ her teeth twice a day.', 'brushes', ['brush', 'brushs'], 'Если глагол оканчивается на -sh, -ch, -s, -x, -o, добавляем -es: brushes.'),
+    c('The cat ___ milk.', 'likes', ['like', 'liking'], ps),
+    c('My parents ___ in Moscow.', 'live', ['lives', 'living'], 'My parents = they, значит, глагол без -s: live.'),
+    c('He ___ his homework in the evening.', 'does', ['do', 'doing'], 'С he глагол do получает -es: does.'),
+    c('She usually ___ breakfast at 8 o\'clock.', 'has', ['have', 'haves'], 'Глагол have с he / she / it меняется в has.'),
+    c('My dad ___ to work by car.', 'drives', ['drive', 'driving'], ps),
+    c('___ birds fly south in autumn?', 'Do', ['Does', 'Are'], 'Birds = they, значит, вопрос с do.')
+  ];
+
+  /* 2. Past Simple */
+  const e2 = [
+    c('Yesterday I ___ to the zoo.', 'went', ['go', 'goed'], 'Yesterday — Past Simple. Go — неправильный глагол, его форма went.'),
+    c('She ___ a letter last week.', 'wrote', ['writed', 'written'], 'Write — неправильный глагол: wrote.'),
+    c('We ___ football yesterday.', 'played', ['play', 'plaied'], 'Правильные глаголы в Past Simple получают -ed: played.'),
+    c('He ___ his homework yesterday.', "didn't do", ["doesn't do", "didn't did"], "В отрицании Past Simple: didn't + начальная форма глагола."),
+    c('___ you see the film last night?', 'Did', ['Do', 'Were'], 'Вопрос в Past Simple строим с did: Did you see…?'),
+    c('They ___ in the park two days ago.', 'were', ['was', 'are'], 'Прошедшее время от to be: was (I, he, she, it) и were (we, you, they).'),
+    c('I ___ happy yesterday.', 'was', ['were', 'am'], 'С I в прошедшем времени: was.'),
+    c('She ___ ice cream last Sunday.', 'ate', ['eated', 'eat'], 'Eat — неправильный глагол: ate.'),
+    c('We ___ to music yesterday.', 'listened', ['listen', 'listenned'], 'Правильный глагол: listen + -ed = listened.'),
+    c('My mother ___ a cake yesterday.', 'made', ['maked', 'make'], 'Make — неправильный глагол: made.'),
+    c('Tom ___ school last Monday.', "didn't go to", ["didn't went to", "don't go to"], "После didn't глагол стоит в начальной форме: didn't go."),
+    c('When ___ you come home?', 'did', ['do', 'were'], 'Специальный вопрос в Past Simple: вопросительное слово + did + подлежащее + глагол.'),
+    c('He ___ a lot of pictures.', 'took', ['taked', 'taken'], 'Take — неправильный глагол: took.'),
+    c('It ___ cold last winter.', 'was', ['were', 'is'], 'It — это единственное число, прошедшее время: was.')
+  ];
+
+  /* 3. Future Simple */
+  const e3 = [
+    c('Tomorrow I ___ to the cinema.', 'will go', ['go', 'went', 'am go'], 'Tomorrow — будущее время. Future Simple: will + начальная форма глагола.'),
+    c('Tomorrow it ___ cold.', 'will be', ['is', 'was'], 'Будущее время от to be: will be.'),
+    c('She ___ come to the party next Sunday.', "won't", ["didn't", "isn't"], "Отрицание в Future Simple: won't (will not) + глагол."),
+    c('___ you help me tomorrow?', 'Will', ['Do', 'Did'], 'Вопрос в Future Simple: Will + подлежащее + глагол?'),
+    c('We ___ visit our grandma next week.', 'will', ['did', 'were'], 'Next week — будущее. Нужно will.'),
+    c('What ___ you do next summer?', 'will', ['did', 'do'], 'Next summer — будущее: What will you do?'),
+    c('I think he ___ win.', 'will', ['wins', 'won'], 'После I think часто используем Future Simple: he will win.'),
+    c('Next year I ___ eleven.', 'will be', ['was', 'am'], 'Next year — будущее. I will be eleven.'),
+    c('They ___ be late.', "won't", ["don't", "didn't"], "В Future Simple отрицание: won't be.")
+  ];
+
+  /* 4. Present Continuous */
+  const e4 = [
+    c('Look! The children ___ in the park.', 'are playing', ['play', 'is playing'], 'Look! — действие идёт сейчас. Present Continuous: am / is / are + глагол с -ing. The children — они, поэтому are.'),
+    c('My mum ___ dinner now.', 'is cooking', ['cooks', 'are cooking'], 'Now — признак Present Continuous. My mum — она, значит, is cooking.'),
+    c('I ___ a book at the moment.', 'am reading', ['reads', 'is reading'], 'С I используем am: I am reading.'),
+    c('What ___ you doing?', 'are', ['is', 'do'], 'Вопрос в Present Continuous: are / is / am + подлежащее + глагол с -ing. С you — are.'),
+    c('He ___ TV now.', "isn't watching", ["doesn't watching", 'not watching'], "Отрицание: is + not + глагол с -ing."),
+    c('___ she sleeping?', 'Is', ['Does', 'Are'], 'Вопрос в Present Continuous: Is she sleeping?'),
+    c('We ___ for the bus.', 'are waiting', ['waits', 'is waiting'], 'We — мы, значит, are waiting.'),
+    c('The dog ___ under the table.', 'is sleeping', ['sleep', 'sleeping'], 'Нужен вспомогательный глагол is: is sleeping.'),
+    c('Listen! Somebody ___ at the door.', 'is knocking', ['knocks', 'knock'], 'Listen! — действие происходит сейчас, значит, Present Continuous.'),
+    c('They ___ English now.', "aren't speaking", ["don't speaking", "isn't speaking"], "С they отрицание: aren't speaking."),
+    c('She is ___.', 'running', ['runing', 'runninng'], 'Если слово кончается на одну гласную и согласную, согласная удваивается: run — running.'),
+    c('He is ___ a letter.', 'writing', ['writeing', 'writting'], 'Если слово кончается на -e, то -e отбрасываем: write — writing.')
+  ];
+
+  /* 5. there is / there are */
+  const e5 = [
+    c('___ a cat in the garden.', 'There is', ['There are', 'It is'], 'Один предмет: there is.'),
+    c('___ five apples on the table.', 'There are', ['There is', 'They are'], 'Много предметов: there are.'),
+    c('___ any milk in the fridge?', 'Is there', ['Are there', 'There is'], 'Milk — неисчисляемое существительное, поэтому is there.'),
+    c('___ any books on the shelf?', 'Are there', ['Is there', 'There are'], 'Books — много, значит, are there.'),
+    c('There ___ a computer in my room.', "isn't", ["aren't", 'not'], "Один компьютер: there isn't."),
+    c('There ___ two bags yesterday.', 'were', ['was', 'are'], 'Yesterday — прошедшее время. Много предметов: there were.'),
+    c('___ a park near your house last year?', 'Was there', ['Were there', 'Is there'], 'Last year — прошедшее время. Один парк: was there.'),
+    c('There ___ many people at the party.', 'were', ['was', 'is'], 'People — много, значит, there were.'),
+    c('There ___ a lot of snow last winter.', 'was', ['were', 'is'], 'Snow — неисчисляемое существительное, поэтому there was.'),
+    c('There ___ a concert tomorrow.', 'will be', ['was', 'were'], 'Tomorrow — будущее: there will be.'),
+    c('There ___ any pencils in my bag.', "aren't", ["isn't", 'not'], "Pencils — много: there aren't any."),
+    c('How many windows ___ in your classroom?', 'are there', ['is there', 'there are'], 'В вопросе сначала идёт are, потом there: How many windows are there?'),
+    c('There is ___ bread in the house.', 'no', ['any', 'a'], 'There is no bread значит «хлеба нет».')
+  ];
+
+  /* 6. степени сравнения */
+  const e6 = [
+    c('My bag is ___ than yours.', 'bigger', ['more big', 'biggest'], 'У коротких прилагательных сравнительная степень получает -er: big — bigger (согласная удваивается).'),
+    c('This book is ___ than that one.', 'more interesting', ['interestinger', 'most interesting'], 'У длинных прилагательных сравнительная степень образуется с more: more interesting.'),
+    c('Mount Everest is the ___ mountain in the world.', 'highest', ['higher', 'most high'], 'Превосходная степень коротких прилагательных: the + -est: the highest.'),
+    c('She is ___ girl in our class.', 'the tallest', ['taller', 'the most tall'], 'Превосходная степень: the tallest.'),
+    c('Today is ___ than yesterday.', 'hotter', ['more hot', 'hoter'], 'Hot — hotter (согласная удваивается).'),
+    c('Maths is ___ than Art for me.', 'more difficult', ['difficulter', 'the most difficult'], 'Длинное прилагательное: more difficult.'),
+    c('This is the ___ cake I have ever eaten.', 'best', ['better', 'goodest'], 'Good — better — the best (особая форма).'),
+    c('My sister is ___ than me.', 'younger', ['more young', 'youngest'], 'Short adjective: young — younger.'),
+    c('Jane runs ___ than Kate.', 'faster', ['more fast', 'fastest'], 'Fast — faster. Than означает «чем».'),
+    c('He is as ___ as his brother.', 'tall', ['taller', 'tallest'], 'В конструкции as … as прилагательное стоит в начальной форме: as tall as.'),
+    c('Winter is ___ season of the year.', 'the coldest', ['colder', 'the most cold'], 'Cold — colder — the coldest.'),
+    c('This film is ___ than that one.', 'worse', ['worst', 'more bad'], 'Bad — worse — the worst (особая форма).'),
+    c('Their house is ___ than ours.', 'more beautiful', ['beautifuler', 'most beautiful'], 'Длинное прилагательное: more beautiful.'),
+    c('Who is ___ in your family?', 'the oldest', ['older', 'oldest'], 'Среди всех членов семьи — превосходная степень с the: the oldest.')
+  ];
+
+  /* 7. множественное число */
+  const pl = (one, ok, bad, why) => ({ t: 'choice', q: `<span lang="en">One ${one}, two ___.</span>`.replace('___', '<span class="blank">&nbsp;</span>'), opts: [ok].concat(bad), a: 0, why });
+  const e7 = [
+    pl('box', 'boxes', ['boxs', 'boxies'], 'После -x, -s, -ch, -sh добавляем -es: boxes.'),
+    pl('child', 'children', ['childs', 'childrens'], 'Исключение: child — children.'),
+    pl('man', 'men', ['mans', 'mens'], 'Исключение: man — men.'),
+    pl('baby', 'babies', ['babys', 'babyes'], 'Если перед -y стоит согласная, -y меняем на -ies: babies.'),
+    pl('tooth', 'teeth', ['tooths', 'teeths'], 'Исключение: tooth — teeth.'),
+    pl('foot', 'feet', ['foots', 'feets'], 'Исключение: foot — feet.'),
+    pl('woman', 'women', ['womans', 'womens'], 'Исключение: woman — women.'),
+    pl('sheep', 'sheep', ['sheeps', 'sheepes'], 'Sheep — особое слово, множественное число не меняется.'),
+    pl('mouse', 'mice', ['mouses', 'mices'], 'Исключение: mouse — mice.'),
+    pl('dish', 'dishes', ['dishs', 'dishies'], 'После -sh добавляем -es: dishes.'),
+    pl('leaf', 'leaves', ['leafs', 'leafes'], 'Слова на -f меняют её на -ves: leaf — leaves.'),
+    pl('potato', 'potatoes', ['potatos', 'potatoies'], 'После -o в слове potato добавляем -es: potatoes.'),
+    pl('goose', 'geese', ['gooses', 'geeses'], 'Исключение: goose — geese.'),
+    pl('watch', 'watches', ['watchs', 'watchies'], 'После -ch добавляем -es: watches.')
+  ];
+
+  /* 8. can / may / must */
+  const e8 = [
+    c('I ___ swim very well.', 'can', ['cans', 'am can'], 'Can значит «уметь, мочь». После can идёт глагол без to.'),
+    c('___ I come in?', 'May', ['Must', 'Do'], 'May — вежливая просьба о разрешении: May I come in?'),
+    c("She doesn't know French. She ___ speak it.", "can't", ["don't can", "isn't can"], "Can't значит «не может, не умеет»."),
+    c('You ___ cross the road when the light is red.', "mustn't", ['must', 'may'], "Mustn't значит «нельзя»."),
+    c('It is very important! You ___ brush your teeth every day.', 'must', ['can', 'may'], 'Must значит «должен».'),
+    c('___ you ride a bike?', 'Can', ['Do', 'Are'], 'Вопрос с can: Can + подлежащее + глагол?'),
+    c('Birds ___ fly.', 'can', ['cans', 'must'], 'У can нет окончания -s и других форм.'),
+    c("Don't shout! You ___ shout in the library.", "mustn't", ['must', 'may'], "Mustn't значит «нельзя». В библиотеке кричать нельзя."),
+    c('___ I use your pen, please?', 'May', ['Must', 'Will'], 'May I… — вежливая просьба о разрешении.'),
+    c('Tom can ___ the guitar.', 'play', ['plays', 'to play'], 'После can глагол стоит в начальной форме, без to и без -s.'),
+    c("My little brother ___ read yet.", "can't", ["doesn't can", 'can'], "Can't значит «не умеет»."),
+    c('Fish ___ walk.', "can't", ["mustn't", "don't can"], "Can't значит «не могут».")
+  ];
+
+  /* 9. вопросы и отрицания */
+  const e9 = [
+    c('___ you like pizza?', 'Do', ['Does', 'Are'], 'Общий вопрос в Present Simple: Do / Does + подлежащее + глагол?'),
+    c('___ do you live? — In Moscow.', 'Where', ['When', 'Who'], 'Where значит «где». Ответ «в Москве» подходит.'),
+    c('___ is your birthday? — On May 5th.', 'When', ['Where', 'Who'], 'When значит «когда».'),
+    c('Who ___ the window?', 'broke', ['did broke', 'does broke'], 'Если вопрос к подлежащему (Who), вспомогательный глагол не нужен: Who broke…?'),
+    c('Do you want tea ___ coffee?', 'or', ['and', 'but'], 'В альтернативном вопросе выбор даём через or.'),
+    c('You are a student, ___?', "aren't you", ["don't you", "isn't you"], 'Разделительный вопрос повторяет глагол to be: are — aren\'t you?'),
+    c('She likes cats, ___?', "doesn't she", ["isn't she", "don't she"], "В утверждении likes (Present Simple, she) — в хвосте doesn't she."),
+    c('How ___ apples are there?', 'many', ['much', 'lot'], 'Apples можно сосчитать, значит, how many.'),
+    c('How ___ water is there in the glass?', 'much', ['many', 'lot'], 'Water — неисчисляемое, поэтому how much.'),
+    c('___ is your favourite subject? — Maths.', 'What', ['Who', 'When'], 'What значит «что, какой». Ответ — предмет Maths.'),
+    c('Whose bag is this? — It\'s ___.', 'mine', ['me', 'my'], 'Без существительного используем mine («мой»).'),
+    c('He ___ at home yesterday.', "wasn't", ["didn't", "weren't"], "Отрицание от to be в Past Simple: wasn't (he, she, it)."),
+    c('She ___ a car.', "hasn't got", ["haven't got", "doesn't got"], "С she отрицание: hasn't got."),
+    c('___ was the film like? — It was great.', 'What', ['Who', 'Where'], 'What was the film like? значит «Какой был фильм?».'),
+    { t: 'choice', q: 'Какой вопрос составлен правильно?', opts: ['Where does he live?', 'Where he lives?', 'Where does he lives?'], a: 0, why: 'В специальном вопросе: вопросительное слово + does + подлежащее + глагол без -s.' }
+  ];
+
+  /* 10. предлоги */
+  const e10 = [
+    c("I get up ___ 7 o'clock.", 'at', ['on', 'in'], 'С точным временем используем at: at 7 o\'clock.'),
+    c('My birthday is ___ May.', 'in', ['on', 'at'], 'С месяцами используем in: in May.'),
+    c('We have English ___ Monday.', 'on', ['in', 'at'], 'С днями недели используем on: on Monday.'),
+    c('She was born ___ 2014.', 'in', ['on', 'at'], 'С годами используем in: in 2014.'),
+    c('The picture is ___ the wall.', 'on', ['in', 'under'], 'On значит «на (поверхности)»: on the wall.'),
+    c('The ball is not on the chair. It is ___ the chair, on the floor.', 'under', ['on', 'over'], 'Under значит «под».'),
+    c('We go to school ___ the morning.', 'in', ['on', 'at'], 'In the morning, in the afternoon, in the evening.'),
+    c('Owls hunt ___ night.', 'at', ['in', 'on'], 'At night — устойчивое выражение.'),
+    c('We play football ___ Saturday morning.', 'on', ['in', 'at'], 'Если есть день недели, используем on: on Saturday morning.'),
+    c('My house is ___ the park and the school.', 'between', ['among', 'behind'], 'Between значит «между» двумя предметами.'),
+    c('She lives ___ Moscow.', 'in', ['at', 'on'], 'С городами используем in: in Moscow.'),
+    c('There is a lamp ___ the table.', 'above', ['in', 'at'], 'Above значит «над».'),
+    c('I go to school ___ bus.', 'by', ['on', 'with'], 'С видом транспорта используем by: by bus.'),
+    c('They arrived ___ Friday evening.', 'on', ['at', 'in'], 'Если есть день недели, используем on.')
+  ];
+
+  /* 11. some / any / no */
+  const e11 = [
+    c('Would you like ___ tea?', 'some', ['any', 'no'], 'В вежливом предложении (Would you like…?) используем some.'),
+    c('Are there ___ sweets in the box?', 'any', ['some', 'no'], 'В вопросах обычно any.'),
+    c("I haven't got ___ brothers.", 'any', ['some', 'no'], 'В отрицании с not используем any.'),
+    c('There is ___ milk in the fridge. It is empty.', 'no', ['any', 'some'], 'No значит «никакого». There is no milk — молока нет.'),
+    c('Is there ___ in the room?', 'anybody', ['somebody', 'nobody'], 'В вопросе используем anybody («кто-нибудь»).'),
+    c('Look! I can see ___ in the garden.', 'somebody', ['anybody', 'any'], 'В утверждении используем somebody («кто-то»).'),
+    c('There is ___ in the box. It is empty.', 'nothing', ['something', 'anything'], 'Nothing значит «ничего».'),
+    c("I don't know ___ about this film.", 'anything', ['something', 'nothing'], 'В отрицании используем anything: I don\'t know anything.'),
+    c("___ can help me. I'm alone.", 'Nobody', ['Somebody', 'Anybody'], 'Nobody значит «никто».'),
+    c('Look! There is ___ under the table. It is a small cat.', 'something', ['anything', 'nothing'], 'В утверждении используем something («что-то»).'),
+    c('Have you got ___ pets?', 'any', ['some', 'no'], 'В вопросе обычно any.'),
+    c("She didn't say ___.", 'anything', ['something', 'nothing'], 'В отрицании (didn\'t) используем anything.')
+  ];
+
+  /* 12. порядок слов */
+  const e12 = [
+    o('She is reading an interesting book.'),
+    o('Does your sister like ice cream?'),
+    o('Where do you live?'),
+    o('There are three books on the table.'),
+    o("He can't swim very well."),
+    o('What is your favourite colour?'),
+    o('We are playing in the garden now.'),
+    o("I didn't see him yesterday."),
+    o('My mother is cooking dinner in the kitchen.'),
+    o('Is there a cat in the garden?'),
+    o('This is the biggest dog in the street.'),
+    o("Tom doesn't like cold milk."),
+    o('How many apples are there in the basket?'),
+    o('They went to the cinema last Sunday.')
+  ];
+
+  /* 13. лексика */
+  const odd = (list, ans, why) => ({ t: 'choice', q: `Какое слово лишнее?<span class="sub" lang="en">${list.join(', ')}</span>`, opts: list, a: list.indexOf(ans), why });
+  const e13 = [
+    m('Как переводится слово <b lang="en">rabbit</b>?', 'кролик', ['лиса', 'волк', 'медведь'], 'Rabbit — кролик.'),
+    m('Как переводится слово <b lang="en">neighbour</b>?', 'сосед', ['друг', 'учитель', 'родственник'], 'Neighbour — сосед.'),
+    m('Как переводится слово <b lang="en">umbrella</b>?', 'зонт', ['шляпа', 'куртка', 'перчатки'], 'Umbrella — зонт.'),
+    m('Как переводится слово <b lang="en">ticket</b>?', 'билет', ['кошелёк', 'карта', 'адрес'], 'Ticket — билет.'),
+    m('Как переводится слово <b lang="en">grandmother</b>?', 'бабушка', ['мама', 'сестра', 'тётя'], 'Grandmother — бабушка.'),
+    m('Как переводится слово <b lang="en">kitchen</b>?', 'кухня', ['ванная', 'коридор', 'гостиная'], 'Kitchen — кухня.'),
+    m('Как переводится выражение <b lang="en">pencil case</b>?', 'пенал', ['ластик', 'дневник', 'учебник'], 'Pencil case — пенал.'),
+    m('Как по-английски «дождь»?', 'rain', ['snow', 'wind', 'sun'], 'Rain — дождь, snow — снег, wind — ветер, sun — солнце.'),
+    c('The opposite of "big" is ___.', 'small', ['tall', 'long'], 'Big — большой, small — маленький.'),
+    c('spring, summer, ___, winter', 'autumn', ['April', 'snow'], 'Четыре времени года: spring, summer, autumn, winter.'),
+    c('I wear a ___ on my head when it is cold.', 'hat', ['gloves', 'socks'], 'Hat — шапка, gloves — перчатки, socks — носки.'),
+    c('We use ___ to cut paper.', 'scissors', ['a ruler', 'glue'], 'Scissors — ножницы.'),
+    c('Moscow is the ___ of Russia.', 'capital', ['river', 'street'], 'Capital — столица.'),
+    odd(['apple', 'banana', 'carrot', 'orange'], 'carrot', 'Carrot — овощ (морковь), а остальные слова — фрукты.'),
+    odd(['cat', 'dog', 'horse', 'chair'], 'chair', 'Chair — стул, а остальные слова — животные.'),
+    odd(['Monday', 'Friday', 'April', 'Sunday'], 'April', 'April — месяц (апрель), остальные слова — дни недели.'),
+    odd(['red', 'green', 'happy', 'yellow'], 'happy', 'Happy — счастливый, остальные слова — цвета.'),
+    odd(['bus', 'train', 'plane', 'table'], 'table', 'Table — стол, остальные слова — транспорт.')
+  ];
+
+  /* письменная часть */
+  const wr = (en, ru, hints, sample) => ({ en, ru, hints, sample });
+  const writing = {
+    checks: [
+      'Каждое предложение начинается с большой буквы.',
+      'В конце каждого предложения стоит точка или вопросительный знак.',
+      'Есть хотя бы 3 предложения.',
+      'Проверил(а) глаголы: is / are, окончание -s с he / she / it, время.',
+      'Проверил(а) написание слов по словарю.',
+      'Слова в предложениях стоят в правильном порядке.'
+    ],
+    topics: [
+      wr('Hobby', 'Хобби', ['My hobby is … (моё хобби)', 'in my free time (в свободное время)', 'I like / I love … (мне нравится)', 'because it is fun (потому что это весело)'], 'My hobby is drawing. I draw animals and cars in my free time. I like it because it is fun.'),
+      wr('Sports', 'Спорт', ['I play football / tennis (я играю)', 'twice a week (два раза в неделю)', 'my favourite sport (мой любимый спорт)', 'healthy (здоровый)'], 'I like sport very much. I play football with my friends on Saturdays. Football is my favourite sport.'),
+      wr('Books', 'Книги', ['my favourite book (моя любимая книга)', 'It is about … (она о …)', 'I read every evening (я читаю каждый вечер)', 'interesting (интересный)'], 'I love reading books. My favourite book is about a brave boy and his dog. I read for half an hour every evening.'),
+      wr('Travelling', 'Путешествия', ['Last summer I went to … (прошлым летом я ездил)', 'by train / plane (на поезде / самолёте)', 'We swam in the sea (мы плавали в море)', 'I want to visit … (я хочу посетить)'], 'Last summer I travelled to the sea with my family. We swam, played on the beach and ate ice cream. I want to travel again next year.'),
+      wr('On the farm', 'На ферме', ['There are … on the farm (на ферме есть)', 'a cow, a hen, a horse (корова, курица, лошадь)', 'a farmer feeds (фермер кормит)', 'every morning (каждое утро)'], 'There are many animals on the farm. A farmer feeds the cows and the hens every morning. I want to visit a farm in summer.'),
+      wr('School', 'Школа', ['I go to school (я хожу в школу)', 'my favourite subject (мой любимый предмет)', 'my teacher is kind (мой учитель добрый)', 'five days a week (пять дней в неделю)'], 'I go to school five days a week. My favourite subject is Maths. I like my school because my teachers are kind.'),
+      wr('My classroom', 'Мой класс', ['My classroom is … (мой класс)', 'There are … desks (там … парт)', 'a blackboard (доска)', 'near the window (около окна)'], 'My classroom is big and bright. There are twenty desks and a blackboard in it. The teacher\'s desk is near the window.'),
+      wr('Home town', 'Мой родной город', ['I live in … (я живу в)', 'There is a park / a library (есть парк / библиотека)', 'quiet / big / small (тихий / большой / маленький)', 'I like my town because … (мне нравится мой город, потому что …)'], 'I live in a small town near Moscow. There is a big park and a library in my town. I like my town because it is quiet.'),
+      wr('Seasons', 'Времена года', ['My favourite season is … (мой любимый сезон)', 'warm / cold / sunny (тёплый / холодный / солнечный)', 'I can swim / skate (я могу плавать / кататься на коньках)', 'In summer / winter … (летом / зимой)'], 'My favourite season is summer. It is warm and sunny, and I can swim in the river. In summer we do not go to school.'),
+      wr('Weather', 'Погода', ['The weather is … (погода)', 'It is raining / snowing (идёт дождь / снег)', 'cold / hot / windy / cloudy (холодно / жарко / ветрено / облачно)', 'I like sunny weather (мне нравится солнечная погода)'], 'Today the weather is cold and cloudy. It is raining, so I am staying at home. I like sunny weather more.'),
+      wr('Pets', 'Домашние животные', ['I have a cat / dog (у меня есть)', 'Her / His name is … (её / его зовут)', 'She is two years old (ей два года)', 'She likes milk (она любит молоко)'], 'I have a cat. Her name is Mila and she is two years old. She likes milk and sleeps on my bed.'),
+      wr('Animals', 'Животные', ['My favourite animal is … (мой любимый зверь)', 'It lives in … (он живёт в)', 'It can jump / run (он умеет прыгать / бегать)', 'big / fast / clever (большой / быстрый / умный)'], 'My favourite animal is the dolphin. It lives in the sea and it is very clever. Dolphins can jump high.'),
+      wr('Zoo', 'Зоопарк', ['Last Sunday we went to the zoo (в прошлое воскресенье мы ходили в зоопарк)', 'We saw … (мы видели)', 'a lion, a monkey, an elephant (лев, обезьяна, слон)', 'funny / big (смешной / большой)'], 'Last Sunday we went to the zoo. We saw lions, monkeys and big elephants. The monkeys were very funny.'),
+      wr('Toys', 'Игрушки', ['When I was little … (когда я был маленьким)', 'my favourite toy was … (моя любимая игрушка была)', 'a teddy bear, a car (мишка, машинка)', 'Now I like … (теперь мне нравится)'], 'I had a lot of toys when I was little. My favourite toy was a brown teddy bear. Now I like building models.'),
+      wr('Flat', 'Квартира', ['I live in a flat (я живу в квартире)', 'on the fifth floor (на пятом этаже)', 'There are three rooms (там три комнаты)', 'a kitchen, a bathroom (кухня, ванная)'], 'I live in a flat on the fifth floor. There are three rooms, a kitchen and a bathroom. My flat is not big, but it is nice.'),
+      wr('My room', 'Моя комната', ['There is a bed / a desk (там есть кровать / стол)', 'a bookcase, a lamp (книжный шкаф, лампа)', 'I do my homework at the desk (я делаю уроки за столом)', 'small but nice (маленькая, но хорошая)'], 'My room is small but nice. There is a bed, a desk and a bookcase in it. I do my homework at the desk.'),
+      wr('House', 'Дом', ['I would like to live in … (я хотел бы жить)', 'a big house with a garden (большой дом с садом)', 'There will be … (там будет)', 'a swimming pool (бассейн)'], 'I would like to live in a big house with a garden. There will be a swimming pool and a lot of flowers. My dog will run in the garden.'),
+      wr('Family', 'Семья', ['There are four people in my family (в моей семье четыре человека)', 'my mum, my dad, my brother (мама, папа, брат)', 'is a doctor / an engineer (врач / инженер)', 'We often play together (мы часто играем вместе)'], 'There are four people in my family: my mum, my dad, my brother and me. My mum is a doctor and my dad is an engineer. We often play board games together.'),
+      wr('About myself', 'О себе', ['My name is … (меня зовут)', 'I am … years old (мне … лет)', 'I live in … (я живу в)', 'I like … (мне нравится)'], 'My name is Alex and I am eleven years old. I live in Moscow with my family. I like football and computer games.'),
+      wr('Friends', 'Друзья', ['I have two good friends (у меня два хороших друга)', 'We study in the same class (мы учимся в одном классе)', 'kind / funny / clever (добрый / смешной / умный)', 'A good friend helps you (хороший друг помогает)'], 'I have two good friends, Dima and Sasha. We study in the same class and play football together. A good friend is kind and helps you.'),
+      wr('Holidays', 'Праздники', ['My favourite holiday is … (мой любимый праздник)', 'New Year, birthday (Новый год, день рождения)', 'We give presents (мы дарим подарки)', 'the whole family is together (вся семья вместе)'], 'My favourite holiday is New Year. We decorate the tree and give presents. I like it because the whole family is together.'),
+      wr('Working day', 'Рабочий день', ['I get up at … (я встаю в)', 'I have breakfast (я завтракаю)', 'After school I … (после школы я)', 'I go to bed at … (я ложусь спать в)'], 'I get up at seven o\'clock on a working day. I have breakfast and go to school. After school I do my homework and play with my friends.'),
+      wr('Transport', 'Транспорт', ['by bus / metro / car (на автобусе / метро / машине)', 'It is fast / cheap (это быстро / дёшево)', 'There are many kinds of transport (много видов транспорта)', 'My dad goes to work by … (мой папа ездит на работу)'], 'There are many kinds of transport in Moscow. I go to school by metro because it is fast. My dad goes to work by car.'),
+      wr('Clothes', 'Одежда', ['In winter I wear … (зимой я ношу)', 'a coat, a hat, gloves (пальто, шапка, перчатки)', 'jeans, a T-shirt, shorts (джинсы, футболка, шорты)', 'my favourite clothes (моя любимая одежда)'], 'In winter I wear a warm coat, a hat and gloves. In summer I wear shorts and a T-shirt. My favourite clothes are jeans and a blue jumper.'),
+      wr('Food', 'Еда', ['My favourite food is … (моя любимая еда)', 'I eat fruit and vegetables (я ем фрукты и овощи)', 'I like / I don\'t like … (мне нравится / не нравится)', 'for breakfast / lunch / dinner (на завтрак / обед / ужин)'], 'My favourite food is pasta with cheese. I eat fruit and vegetables every day. I do not like fish soup.'),
+      wr('Reading', 'Чтение', ['I read every day (я читаю каждый день)', 'fantasy, adventure books (фэнтези, приключения)', 'new words (новые слова)', 'Reading helps me … (чтение помогает мне)'], 'I read every day. I like fantasy and adventure books. Reading helps me to learn new words.'),
+      wr('Moscow', 'Москва', ['Moscow is the capital of Russia (Москва — столица России)', 'There are many museums (там много музеев)', 'the Kremlin, Red Square (Кремль, Красная площадь)', 'famous / beautiful (известный / красивый)'], 'Moscow is the capital of Russia. There are many museums, parks and theatres in it. The Kremlin and Red Square are very famous.'),
+      wr('Home duties', 'Домашние обязанности', ['I help my parents (я помогаю родителям)', 'wash the dishes (мыть посуду)', 'clean my room (убирать комнату)', 'take out the rubbish (выносить мусор)'], 'I help my parents at home. I wash the dishes and take out the rubbish. On Saturday I clean my room.'),
+      wr('Appearance', 'Внешность', ['I am tall / short / thin (я высокий / низкий / худой)', 'I have short brown hair (у меня короткие каштановые волосы)', 'green / blue / brown eyes (зелёные / голубые / карие глаза)', 'I wear glasses (я ношу очки)'], 'I am tall and thin. I have short brown hair and green eyes. I wear glasses.'),
+      wr('Traits of character', 'Черты характера', ['kind, funny, clever (добрый, смешной, умный)', 'She / He always helps me (она / он всегда мне помогает)', 'brave, shy, polite (смелый, застенчивый, вежливый)', 'I think that … (я думаю, что)'], 'My friend is kind and funny. She always helps me and never shouts. I think she is very clever, too.')
+    ]
+  };
+
+  /* ===================== РАСШИРЕНИЕ: больше заданий, сложный уровень, генераторы ===================== */
+  const H = q => Object.assign(q, { lv: 2 });
+  const R = (a, b) => Math.floor(Math.random() * (b - a + 1)) + a;
+  const P = a => a[R(0, a.length - 1)];
+  const shf = a => { a = a.slice(); for (let i = a.length - 1; i > 0; i--) { const j = R(0, i); [a[i], a[j]] = [a[j], a[i]]; } return a; };
+  const BL = '<span class="blank">&nbsp;</span>';
+  const en = s => `<span lang="en">${s.replace('___', BL)}</span>`;
+  /* тип «впиши слово»: ans — список допустимых ответов */
+  const tx = (s, ans, why, ph) => ({ t: 'text', q: en(s), a: [].concat(ans), ph: ph || 'Впиши ответ', why });
+  const err = (opts, why, lead) => ({ t: 'choice', q: lead || 'Find the sentence with a mistake. <span class="sub">Найди предложение с ошибкой.</span>', opts, a: 0, why });
+  const okc = (opts, why, lead) => ({ t: 'choice', q: lead || 'Choose the correct sentence. <span class="sub">Выбери верное предложение.</span>', opts, a: 0, why });
+  const add = (arr, items) => items.forEach(x => arr.push(x));
+
+  /* ---- исправление сомнительных заданий ---- */
+  const fixOpts = (arr, startsWith, opts, newQ) => {
+    const q = arr.find(x => (x.q || '').includes(startsWith)); if (!q) throw new Error('не найдено: ' + startsWith);
+    if (opts) q.opts = opts; if (newQ) q.q = en(newQ);
+  };
+  fixOpts(e3, 'Tomorrow it', ['will be', 'was', 'were']);
+  fixOpts(e3, 'I think he', ['will', 'won', 'is win'], 'I think he ___ win the race tomorrow.');
+  fixOpts(e8, 'Fish', ["can't", "don't can", 'cans']);
+  fixOpts(e6, 'Who is', ['the oldest', 'older', 'more old']);
+  fixOpts(e11, 'Is there', ['anybody', 'somebody', 'nobody'], "I can't see ___ in the room.");
+  (e11.find(x => x.q.includes("I can't see")) || {}).why = 'В отрицательном предложении (can\'t) вместо some используем any: anybody.';
+
+  /* ---- Present Simple ---- */
+  add(e1, [
+    c('My sister ___ in a shop.', 'works', ['work', 'working'], ps),
+    c('We ___ lunch at school.', 'have', ['has', 'having'], 'С we глагол без -s: we have.'),
+    c('The sun ___ in the east.', 'rises', ['rise', 'rising'], 'The sun = it. С it глагол получает -s: rises.'),
+    c('Anna ___ TV in the morning.', "doesn't watch", ["don't watch", "doesn't watches"], "С she отрицание: doesn't + глагол без -s."),
+    c('___ Tom play the piano?', 'Does', ['Do', 'Is'], 'Tom = he, поэтому вопрос с does.'),
+    c('How often ___ you visit your grandma?', 'do', ['does', 'are'], 'С you вопрос строим с do.'),
+    c('My friends ___ football on Saturdays.', 'play', ['plays', 'playing'], 'My friends = they, глагол без -s.'),
+    c('Where ___ your father work?', 'does', ['do', 'is'], 'Your father = he, вопрос с does.'),
+    c('It ___ every day in autumn.', 'rains', ['rain', 'raining'], 'It + глагол с -s: it rains.'),
+    c('He ___ a shower every morning.', 'takes', ['take', 'taking'], ps),
+    c('They ___ to school by bus.', 'go', ['goes', 'going'], 'С they глагол без окончания: go.'),
+    c('My mum ___ English and French.', 'speaks', ['speak', 'speaking'], ps),
+    c('The shop ___ at nine o\'clock.', 'opens', ['open', 'opening'], 'The shop = it. С it глагол получает -s: opens.'),
+    c('I ___ a pet.', "don't have", ["doesn't have", 'not have'], "С I отрицание строим с don't: I don't have."),
+    c('Does she ___ cartoons?', 'like', ['likes', 'liking'], 'После does глагол стоит в начальной форме, без -s.'),
+    c('Our teacher never ___ late.', 'is', ['are', 'does'], 'Глагол to be с he / she / it в настоящем времени: is.'),
+    H(err(['She go to school at eight.', 'She goes to school at eight.', "He doesn't like tea.", 'Do they live here?'], 'Правильно: She goes to school at eight. С she к глаголу добавляем -es.')),
+    H(err(["Does he plays chess?", 'Does he play chess?', 'Do you play chess?', "He doesn't play chess."], 'Правильно: Does he play chess? После does глагол стоит без -s.')),
+    H(err(['My mother watchs TV.', 'My mother watches TV.', 'My parents watch TV.', 'I watch TV.'], 'Правильно: watches. После -ch добавляем -es.')),
+    H({ t: 'choice', q: 'Which word is a signal for Present Simple? <span class="sub">Какое слово — сигнал Present Simple?</span>', opts: ['usually', 'now', 'yesterday', 'tomorrow'], a: 0, why: 'Usually (обычно) — признак Present Simple. Now — Present Continuous, yesterday — Past Simple, tomorrow — Future Simple.' }),
+    H(tx('Make a question: you / play / tennis. Write the whole question.', ['Do you play tennis?'], 'Общий вопрос в Present Simple: Do + you + глагол? — Do you play tennis?', 'Do you …?')),
+    H(tx("She ___ (not / like) coffee. Write the two words.", ["doesn't like", 'does not like'], "С she отрицание строим с doesn't (does not) + глагол без -s: doesn't like.", 'Два слова')),
+    H(tx('My brother ___ (watch) cartoons every day.', 'watches', 'После -ch добавляем -es: watches.')),
+    H(tx('Mary ___ (have) a big family.', 'has', 'Have с he / she / it меняется в has.')),
+    H(tx('Write the question: Where / your mother / work?', ['Where does your mother work?'], 'Специальный вопрос: вопросительное слово + does + подлежащее + глагол без -s.', 'Where does …?'))
+  ]);
+  const PS3 = [['go', 'goes'], ['watch', 'watches'], ['study', 'studies'], ['play', 'plays'], ['have', 'has'], ['do', 'does'], ['wash', 'washes'], ['fly', 'flies'], ['teach', 'teaches'], ['brush', 'brushes'], ['carry', 'carries'], ['say', 'says'], ['buy', 'buys'], ['pass', 'passes'], ['mix', 'mixes'], ['cry', 'cries'], ['stay', 'stays'], ['finish', 'finishes'], ['catch', 'catches'], ['relax', 'relaxes'], ['read', 'reads'], ['write', 'writes'], ['live', 'lives'], ['like', 'likes'], ['drink', 'drinks'], ['swim', 'swims'], ['try', 'tries'], ['enjoy', 'enjoys'], ['kiss', 'kisses'], ['fix', 'fixes']];
+  const psWhy = (i, f) => /(ies)$/.test(f) ? `Если перед -y стоит согласная, -y меняем на -ies: ${i} — ${f}.` : /(es)$/.test(f) && i !== 'have' && !/[^s]e$/.test(i) ? `После -s, -sh, -ch, -x, -o добавляем -es: ${i} — ${f}.` : i === 'have' ? 'Have с he / she / it меняется в has.' : `С he / she / it добавляем -s: ${i} — ${f}.`;
+  const psHgen = () => { const [i, f] = P(PS3); const S = P(['He', 'She', 'My brother', 'Our teacher', 'The cat', 'Tom', 'My mother']); return H(tx(`${S} often ___ (${i}) in the evening. Write the correct form.`, f, psWhy(i, f), 'Впиши глагол')); };
+
+  /* ---- Past Simple ---- */
+  add(e2, [
+    c('We ___ a great time at the party.', 'had', ['haved', 'has'], 'Have — неправильный глагол: had.'),
+    c('I ___ my keys yesterday.', 'lost', ['losed', 'lose'], 'Lose — неправильный глагол: lost.'),
+    c('She ___ to Moscow last year.', 'moved', ['move', 'moves'], 'Правильный глагол: move + -d = moved.'),
+    c('He ___ a bike two years ago.', 'bought', ['buyed', 'buy'], 'Buy — неправильный глагол: bought.'),
+    c('They ___ TV last night.', 'watched', ['watch', 'watchd'], 'Правильный глагол: watch + -ed = watched.'),
+    c('___ Anna visit you last week?', 'Did', ['Does', 'Was'], 'Вопрос в Past Simple: Did + подлежащее + глагол.'),
+    c('I ___ hungry, so I ate a sandwich.', 'was', ['were', 'am'], 'С I в прошедшем времени: was.'),
+    c('My dog ___ the ball.', 'caught', ['catched', 'catch'], 'Catch — неправильный глагол: caught.'),
+    c('We ___ at home yesterday evening.', 'were', ['was', 'are'], 'С we в прошедшем времени: were.'),
+    c("She didn't ___ the answer.", 'know', ['knew', 'knows'], 'После didn\'t глагол стоит в начальной форме: know.'),
+    c('He ___ his leg last winter.', 'broke', ['breaked', 'broken'], 'Break — неправильный глагол: broke.'),
+    c('The film ___ at eight.', 'began', ['begin', 'begun'], 'Begin — неправильный глагол: began.'),
+    c('We ___ a snowman last Sunday.', 'made', ['maked', 'make'], 'Make — неправильный глагол: made.'),
+    c('He ___ the door and went out.', 'closed', ['close', 'closes'], 'Правильный глагол: close + -d = closed.'),
+    c('I ___ a nice dream last night.', 'had', ['have', 'haved'], 'Last night — прошедшее время. Have — had.'),
+    c('Where ___ you go on Sunday?', 'did', ['do', 'were'], 'Вопрос в прошедшем времени: Where did you go?'),
+    H(err(["She didn't went home.", "She didn't go home.", 'She went home.', 'Did she go home?'], "Правильно: She didn't go home. После didn't глагол стоит в начальной форме.")),
+    H(err(['I seen him yesterday.', 'I saw him yesterday.', "I didn't see him yesterday.", 'Did you see him yesterday?'], 'Правильно: I saw him yesterday. See — saw.')),
+    H(err(['Did you saw the film?', 'Did you see the film?', 'You saw the film.', "You didn't see the film."], 'Правильно: Did you see the film? После did глагол стоит в начальной форме.')),
+    H({ t: 'choice', q: en('Last year we ___ to Spain and ___ in the sea.'), opts: ['went, swam', 'go, swim', 'went, swimmed', 'goed, swam'], a: 0, why: 'Go — went, swim — swam. Оба глагола неправильные.' }),
+    H({ t: 'choice', q: 'Choose the correct question. <span class="sub">Выбери верный вопрос.</span>', opts: ['Did you see him yesterday?', 'Did you saw him yesterday?', 'Do you saw him yesterday?', 'Were you see him yesterday?'], a: 0, why: 'Вопрос в Past Simple: Did + подлежащее + глагол в начальной форме.' }),
+    H(tx("Make a negative sentence: He played tennis. → He ___ tennis. Write the two words before «tennis».", ["didn't play", 'did not play'], "В отрицании Past Simple: didn't + начальная форма глагола.", 'Два слова')),
+    H(tx('Make a question: she / see / the film. Start with «Did».', ['Did she see the film?'], 'Вопрос в Past Simple: Did + she + see + …?', 'Did she …?')),
+    H(tx('Yesterday we ___ (be) at the zoo. Write the correct form.', 'were', 'Прошедшее время от to be: were с we.')),
+    H(tx('Last week I ___ (read) an interesting book. Write the correct form.', 'read', 'Read — неправильный глагол: форма прошедшего времени пишется так же (read), но произносится [red].'))
+  ]);
+  const IRR = [['be', 'was / were', 'был'], ['buy', 'bought', 'покупать'], ['come', 'came', 'приходить'], ['do', 'did', 'делать'], ['drink', 'drank', 'пить'], ['drive', 'drove', 'водить машину'], ['eat', 'ate', 'есть'], ['fall', 'fell', 'падать'], ['feel', 'felt', 'чувствовать'], ['find', 'found', 'находить'], ['fly', 'flew', 'летать'], ['get', 'got', 'получать'], ['give', 'gave', 'давать'], ['go', 'went', 'идти, ехать'], ['have', 'had', 'иметь'], ['hear', 'heard', 'слышать'], ['know', 'knew', 'знать'], ['leave', 'left', 'уходить, покидать'], ['lose', 'lost', 'терять'], ['make', 'made', 'делать, создавать'], ['meet', 'met', 'встречать'], ['read', 'read', 'читать'], ['ride', 'rode', 'ездить верхом'], ['run', 'ran', 'бегать'], ['say', 'said', 'говорить, сказать'], ['see', 'saw', 'видеть'], ['sell', 'sold', 'продавать'], ['sit', 'sat', 'сидеть'], ['sleep', 'slept', 'спать'], ['speak', 'spoke', 'говорить (на языке)'], ['swim', 'swam', 'плавать'], ['take', 'took', 'брать'], ['teach', 'taught', 'учить, преподавать'], ['tell', 'told', 'рассказывать'], ['think', 'thought', 'думать'], ['win', 'won', 'выигрывать'], ['write', 'wrote', 'писать'], ['bring', 'brought', 'приносить'], ['build', 'built', 'строить'], ['catch', 'caught', 'ловить'], ['draw', 'drew', 'рисовать'], ['forget', 'forgot', 'забывать'], ['grow', 'grew', 'расти'], ['sing', 'sang', 'петь'], ['wear', 'wore', 'носить (одежду)'], ['break', 'broke', 'ломать'], ['begin', 'began', 'начинать'], ['sweep', 'swept', 'подметать'], ['stand', 'stood', 'стоять'], ['understand', 'understood', 'понимать']].filter(x => x[0] !== 'be');
+  const pastHgen = () => {
+    const [i, p, ru] = P(IRR);
+    if (R(0, 1)) return H(tx(`Write the Past Simple form of the verb «${i}» (${ru}).`, p, `${i} — ${p}. Это неправильный глагол, его форму надо запомнить.`, 'Форма Past Simple'));
+    const S = P(['I', 'She', 'We', 'My dad', 'They']);
+    return H(tx(`Yesterday ${S} ___ (${i}). Write the correct form of the verb.`, p, `${i} — ${p}. Yesterday — Past Simple, глагол неправильный.`, 'Форма Past Simple'));
+  };
+
+  /* ---- Future Simple ---- */
+  add(e3, [
+    c('I think it ___ rain tomorrow.', 'will', ['rains', 'rained'], 'Tomorrow — будущее время: it will rain.'),
+    c('We ___ to school next Monday.', 'will go', ['went', 'are go'], 'Next Monday — будущее: will + начальная форма глагола.'),
+    c('Next summer they ___ to the sea.', 'will go', ['going', 'went'], 'Next summer — будущее: they will go.'),
+    c('___ it be sunny tomorrow?', 'Will', ['Does', 'Did'], 'Вопрос в Future Simple: Will it be …?'),
+    c('She ___ be ten next month.', 'will', ['does', 'did'], 'Next month — будущее: she will be ten.'),
+    c("Don't worry. I ___ help you.", 'will', ['did', 'was'], 'Обещание на будущее: I will help you.'),
+    c('In 2030 people ___ live on Mars.', 'will', ['lived', 'are'], 'In 2030 — будущее: people will live.'),
+    c("They ___ come tomorrow. They are ill.", "won't", ["didn't", "aren't"], "Won't (will not) — отрицание в Future Simple."),
+    c('We ___ have a test next week.', 'will', ['did', 'were'], 'Next week — будущее: we will have.'),
+    c('Who ___ win the game?', 'will', ['did', 'is'], 'Вопрос о будущем: Who will win the game?'),
+    c('He ___ be late for school.', "won't", ["isn't", "didn't"], "Won't be — отрицание в будущем."),
+    H(okc(['They will play chess.', 'They played chess.', 'They play chess every day.', 'They are playing chess now.'], 'Future Simple: will + глагол. They will play chess.', 'Which sentence is about the future? <span class="sub">Какое предложение о будущем?</span>')),
+    H(err(['She will goes to the zoo.', 'She will go to the zoo.', "She won't go to the zoo.", 'Will she go to the zoo?'], 'Правильно: She will go to the zoo. После will глагол стоит в начальной форме.')),
+    H(err(['Will you to help me?', 'Will you help me?', 'I will help you.', "I won't help you."], 'Правильно: Will you help me? После will частица to не нужна.')),
+    H(tx('Make a question: she / come / tomorrow. Start with «Will».', ['Will she come tomorrow?'], 'Вопрос в Future Simple: Will + she + come + …?', 'Will she …?')),
+    H(tx('Next week I ___ (go) to the zoo. Write the two words.', 'will go', 'Future Simple: will + начальная форма.', 'Два слова')),
+    H(tx('Make it negative: They will come. → They ___ come. Write the contracted form.', "won't", 'Отрицание: will not = won\'t.', 'Одно слово')),
+    H({ t: 'choice', q: en('Yesterday I played, today I am playing, tomorrow I ___ play.'), opts: ['will', 'did', 'am', 'does'], a: 0, why: 'Tomorrow — будущее: will play.' })
+  ]);
+
+  /* ---- Present Continuous ---- */
+  add(e4, [
+    c('Be quiet! The baby ___.', 'is sleeping', ['sleeps', 'sleep'], 'Be quiet! — действие происходит сейчас: is sleeping.'),
+    c('What ___ she doing now?', 'is', ['are', 'does'], 'С she вспомогательный глагол is.'),
+    c('I ___ my homework at the moment.', 'am doing', ['do', 'does'], 'At the moment — признак Present Continuous: am doing.'),
+    c('They ___ a snowman now.', 'are making', ['makes', 'is making'], 'They — are making.'),
+    c('Look! It ___.', 'is snowing', ['snows', 'snow'], 'Look! — Present Continuous: it is snowing.'),
+    c('___ you listening to me?', 'Are', ['Do', 'Is'], 'Вопрос с you: Are you listening?'),
+    c('My dad ___ a newspaper now.', 'is reading', ['reads', 'are reading'], 'My dad = he, значит, is reading.'),
+    c('The children ___ in the garden.', "aren't playing", ["isn't playing", "don't playing"], 'The children = they, отрицание: aren\'t playing.'),
+    c('She is ___ a song.', 'singing', ['singging', 'sing'], 'После is глагол с -ing: singing.'),
+    c('He is ___ a bike.', 'riding', ['ridding', 'ride'], 'Если глагол оканчивается на -e, -e отбрасываем: ride — riding.'),
+    c('We are ___ in the sea.', 'swimming', ['swiming', 'swimmming'], 'Swim оканчивается на одну гласную и согласную, поэтому «m» удваивается: swimming.'),
+    c('The boys ___ football in the yard now.', 'are playing', ['is playing', 'plays'], 'The boys = they, поэтому are playing.'),
+    c('He ___ a cake now.', 'is baking', ['bakes', 'are baking'], 'Now — Present Continuous. Bake — baking (-e отбрасываем).'),
+    H({ t: 'choice', q: en('He usually ___ tea, but now he ___ coffee.'), opts: ['drinks, is drinking', 'is drinking, drinks', 'drinks, drinks', 'is drinking, is drinking'], a: 0, why: 'Usually — Present Simple (drinks), now — Present Continuous (is drinking).' }),
+    H({ t: 'choice', q: en('I ___ the answer.'), opts: ['know', 'am knowing', 'knowing', 'knows'], a: 0, why: 'Глаголы чувств и знания (know, like, love, want, understand) обычно не используются в Continuous: I know.' }),
+    H(okc(['I like ice cream.', 'I am liking ice cream.', 'I liking ice cream.', 'I likes ice cream.'], 'Глагол like обычно не используется в Continuous: I like ice cream.')),
+    H(err(['She is runing.', 'She is running.', 'He is writing.', 'They are swimming.'], 'Правильно: running. Run оканчивается на одну гласную и согласную, поэтому «n» удваивается.')),
+    H(err(['He is writting a letter.', 'He is writing a letter.', 'She is making tea.', 'We are sitting.'], 'Правильно: writing. Если слово оканчивается на -e, -e отбрасываем: write — writing.')),
+    H(tx('Look! The cat ___ (sleep) on the sofa. Write the two words.', 'is sleeping', 'Look! — Present Continuous: is + sleeping.', 'Два слова')),
+    H(tx('Make a question: they / play / football / now. Start with «Are».', ['Are they playing football now?'], 'Вопрос в Present Continuous: Are + they + глагол с -ing?', 'Are they …?'))
+  ]);
+  const ING = [['run', 'running'], ['swim', 'swimming'], ['sit', 'sitting'], ['stop', 'stopping'], ['get', 'getting'], ['put', 'putting'], ['begin', 'beginning'], ['write', 'writing'], ['make', 'making'], ['come', 'coming'], ['have', 'having'], ['take', 'taking'], ['dance', 'dancing'], ['ride', 'riding'], ['use', 'using'], ['close', 'closing'], ['tie', 'tying'], ['lie', 'lying'], ['play', 'playing'], ['read', 'reading'], ['cry', 'crying'], ['study', 'studying'], ['listen', 'listening'], ['visit', 'visiting'], ['open', 'opening'], ['plan', 'planning'], ['win', 'winning'], ['cut', 'cutting'], ['shop', 'shopping'], ['bake', 'baking']];
+  const ingWhy = (i, f) => i === 'tie' || i === 'lie' ? `Если слово оканчивается на -ie, то -ie меняем на -y и добавляем -ing: ${i} — ${f}.` : f === i + 'ing' ? `Просто добавляем -ing: ${i} — ${f}.` : f === i.slice(0, -1) + 'ing' ? `Если слово оканчивается на -e, -e отбрасываем: ${i} — ${f}.` : `Слово оканчивается на одну гласную и согласную, последняя согласная удваивается: ${i} — ${f}.`;
+  const pcHgen = () => { const [i, f] = P(ING); const S = P(['He is', 'She is', 'The boy is', 'My dad is']); return H(tx(`${S} ___ (${i}) now. Write the -ing form.`, f, ingWhy(i, f), 'Форма с -ing')); };
+
+  /* ---- There is / there are ---- */
+  add(e5, [
+    c('There ___ a book on the desk.', 'is', ['are', 'be'], 'Один предмет: there is.'),
+    c('There ___ three cats in the house.', 'are', ['is', 'be'], 'Много предметов: there are.'),
+    c('___ any juice in the glass?', 'Is there', ['Are there', 'There is'], 'Juice — неисчисляемое существительное: is there.'),
+    c('___ a bank near here?', 'Is there', ['Are there', 'There is'], 'Один предмет: is there.'),
+    c('There ___ no chairs in the room.', 'are', ['is', 'be'], 'Chairs — много: there are.'),
+    c('There ___ a lot of water in the sea.', 'is', ['are', 'be'], 'Water — неисчисляемое существительное: there is.'),
+    c('There ___ nothing in the box.', 'is', ['are', 'be'], 'Nothing — единственное число: there is nothing.'),
+    c('There ___ some money in my pocket yesterday.', 'was', ['were', 'is'], 'Money — неисчисляемое существительное, yesterday — прошедшее время: there was.'),
+    c('How much milk ___ there in the bottle?', 'is', ['are', 'be'], 'Milk — неисчисляемое существительное: How much milk is there?'),
+    c('There ___ two girls in the picture.', 'are', ['is', 'be'], 'Two girls — много: there are.'),
+    c('There ___ any bread yesterday.', "wasn't", ["weren't", "isn't"], 'Bread — неисчисляемое, yesterday — прошедшее: there wasn\'t any bread.'),
+    c('___ there any students in the classroom?', 'Are', ['Is', 'Do'], 'Students — много: Are there any students …?'),
+    H(c('There ___ two hundred pupils in our school.', 'are', ['is', 'be'], 'Pupils — много: there are.')),
+    H(c('How many books ___ there on the shelf last week?', 'were', ['was', 'are'], 'Last week — прошедшее, books — много: were there.')),
+    H(c('There ___ a lot of homework yesterday.', 'was', ['were', 'are'], 'Homework — неисчисляемое существительное: there was.')),
+    H(err(['There is five books on the table.', 'There are five books on the table.', 'There is a book on the table.', 'Are there any books on the table?'], 'Правильно: There are five books on the table.')),
+    H(err(['Is there any apples in the bag?', 'Are there any apples in the bag?', 'Is there a banana in the bag?', 'There are no apples in the bag.'], 'Правильно: Are there any apples in the bag? Apples — много.')),
+    H(tx('Make a question: There is a bank near the school.', ['Is there a bank near the school?'], 'Вопрос: Is there + …?', 'Is there …?')),
+    H(tx("Make it negative: There are some apples in the bag. → There ___ any apples in the bag. Write the contracted form.", "aren't", "Отрицание: there aren't any apples.", 'Одно слово')),
+    H(tx('There ___ (be) a concert tomorrow. Write the two words.', 'will be', 'Tomorrow — будущее: there will be.', 'Два слова'))
+  ]);
+
+  /* ---- Степени сравнения ---- */
+  add(e6, [
+    c('This box is ___ than that one.', 'heavier', ['more heavy', 'heavyer'], 'Если слово оканчивается на согласную + -y, то -y меняем на -i и добавляем -er: heavy — heavier.'),
+    c('An elephant is ___ than a horse.', 'bigger', ['more big', 'biggest'], 'Big — bigger (согласная удваивается).'),
+    c('My bag is ___ than yours.', 'lighter', ['more light', 'lightest'], 'Light — lighter.'),
+    c('Tom is ___ boy in our class.', 'the funniest', ['funnier', 'funnyest'], 'Funny — funnier — the funniest (-y меняется на -i).'),
+    c('This is ___ day of my life.', 'the happiest', ['the more happy', 'happyest'], 'Happy — happier — the happiest.'),
+    c('It is ___ today than yesterday.', 'warmer', ['more warm', 'warmest'], 'Warm — warmer.'),
+    c('The Volga is the ___ river in Europe.', 'longest', ['longer', 'most long'], 'Long — longer — the longest.'),
+    c('Today I feel ___ than yesterday.', 'better', ['gooder', 'more good'], 'Good — better — the best (особая форма).'),
+    c('This test is ___ than the last one.', 'easier', ['easyer', 'easiest'], 'Easy — easier — the easiest.'),
+    c('He is the ___ of all.', 'youngest', ['younger', 'most young'], 'Young — younger — the youngest.'),
+    c('The weather is getting ___.', 'worse', ['badder', 'more bad'], 'Bad — worse — the worst.'),
+    c('This bag is ___ than that one.', 'more expensive', ['expensiver', 'most expensive'], 'Длинное прилагательное: more expensive.'),
+    c('Chess is ___ than draughts.', 'more difficult', ['difficulter', 'the most difficult'], 'Длинное прилагательное: more difficult.'),
+    c('She is the ___ girl I know.', 'most beautiful', ['beautifulest', 'more beautiful'], 'Длинное прилагательное: the most beautiful.'),
+    H(okc(['He is taller than me.', 'He is more tall than me.', 'He is the taller than me.', 'He is tallest than me.'], 'Короткое прилагательное: tall — taller. После taller идёт than.')),
+    H(err(['This is more good than that.', 'This is better than that.', 'This is the best.', 'That is worse.'], 'Правильно: better. Good — better — best.')),
+    H(err(['She is the most tall girl.', 'She is the tallest girl.', 'She is taller than me.', 'She is as tall as me.'], 'Правильно: the tallest. У короткого прилагательного превосходная степень с -est.')),
+    H({ t: 'choice', q: en('Mary is ___ her sister.'), opts: ['as tall as', 'as taller as', 'more tall than', 'tall as'], a: 0, why: 'Равенство: as + прилагательное в начальной форме + as: as tall as.' }),
+    H(tx('Write the comparative: nice → ___', 'nicer', 'Если слово оканчивается на -e, добавляем только -r: nice — nicer.', 'Сравнительная степень')),
+    H(tx('Write the superlative with «the»: good → ___', 'the best', 'Good — better — the best.', 'the …'))
+  ]);
+  const ADJ = [['big', 'bigger', 'the biggest'], ['hot', 'hotter', 'the hottest'], ['thin', 'thinner', 'the thinnest'], ['nice', 'nicer', 'the nicest'], ['large', 'larger', 'the largest'], ['easy', 'easier', 'the easiest'], ['happy', 'happier', 'the happiest'], ['funny', 'funnier', 'the funniest'], ['heavy', 'heavier', 'the heaviest'], ['busy', 'busier', 'the busiest'], ['early', 'earlier', 'the earliest'], ['pretty', 'prettier', 'the prettiest'], ['good', 'better', 'the best'], ['bad', 'worse', 'the worst'], ['long', 'longer', 'the longest'], ['short', 'shorter', 'the shortest'], ['tall', 'taller', 'the tallest'], ['old', 'older', 'the oldest'], ['young', 'younger', 'the youngest'], ['new', 'newer', 'the newest'], ['cold', 'colder', 'the coldest'], ['warm', 'warmer', 'the warmest'], ['cheap', 'cheaper', 'the cheapest'], ['fast', 'faster', 'the fastest'], ['slow', 'slower', 'the slowest'], ['strong', 'stronger', 'the strongest'], ['small', 'smaller', 'the smallest'], ['high', 'higher', 'the highest'], ['clever', 'cleverer', 'the cleverest'], ['quiet', 'quieter', 'the quietest'], ['beautiful', 'more beautiful', 'the most beautiful'], ['interesting', 'more interesting', 'the most interesting'], ['difficult', 'more difficult', 'the most difficult'], ['expensive', 'more expensive', 'the most expensive'], ['dangerous', 'more dangerous', 'the most dangerous'], ['famous', 'more famous', 'the most famous'], ['important', 'more important', 'the most important'], ['comfortable', 'more comfortable', 'the most comfortable'], ['delicious', 'more delicious', 'the most delicious'], ['boring', 'more boring', 'the most boring']];
+  const compHgen = () => {
+    const [a, cm, sp] = P(ADJ); const long = cm.startsWith('more ');
+    const why = a === 'good' || a === 'bad' ? `${a} — ${cm} — ${sp}: особая форма, её надо запомнить.` : long ? `Длинное прилагательное: more ${a} — the most ${a}.` : `Короткое прилагательное: ${a} — ${cm} — ${sp}.`;
+    if (R(0, 1)) return H(tx(`My bag is ___ (${a}) than yours. Write the comparative form.`, cm, why, 'Сравнительная степень'));
+    return H(tx(`It is the ___ (${a}) thing I know. Write the superlative form without «the».`, [sp.replace('the ', '')], why, 'Превосходная степень'));
+  };
+
+  /* ---- Множественное число ---- */
+  add(e7, [
+    pl('wolf', 'wolves', ['wolfs', 'wolfes'], 'Слова на -f меняют её на -ves: wolf — wolves.'),
+    pl('city', 'cities', ['citys', 'cityes'], 'Согласная + -y: -y меняем на -ies: cities.'),
+    pl('bus', 'buses', ['buss', 'busies'], 'После -s добавляем -es: buses.'),
+    pl('day', 'days', ['daies', 'dayes'], 'Гласная + -y: просто добавляем -s: days.'),
+    pl('boy', 'boys', ['boies', 'boyes'], 'Гласная + -y: просто добавляем -s: boys.'),
+    pl('knife', 'knives', ['knifes', 'knifees'], 'Слова на -fe меняют её на -ves: knife — knives.'),
+    pl('bench', 'benches', ['benchs', 'benchies'], 'После -ch добавляем -es: benches.'),
+    pl('tomato', 'tomatoes', ['tomatos', 'tomatoies'], 'После -o в слове tomato добавляем -es: tomatoes.'),
+    pl('photo', 'photos', ['photoes', 'photoies'], 'Photo — исключение: просто добавляем -s: photos.'),
+    pl('fox', 'foxes', ['foxs', 'foxies'], 'После -x добавляем -es: foxes.'),
+    pl('life', 'lives', ['lifes', 'lifies'], 'Life — lives (-fe меняем на -ves).'),
+    pl('shelf', 'shelves', ['shelfs', 'shelfes'], 'Слова на -f меняют её на -ves: shelf — shelves.'),
+    pl('kiss', 'kisses', ['kisss', 'kissies'], 'После -ss добавляем -es: kisses.'),
+    pl('piano', 'pianos', ['pianoes', 'pianoies'], 'Слова музыкальной и иностранной лексики на -o: просто -s: pianos.'),
+    H(err(['two childs', 'two children', 'two men', 'two women'], 'Правильно: two children. Child — children.', 'Find the mistake. <span class="sub">Найди ошибку.</span>')),
+    H(err(['three tooths', 'three teeth', 'three feet', 'three mice'], 'Правильно: three teeth.', 'Find the mistake. <span class="sub">Найди ошибку.</span>')),
+    H({ t: 'choice', q: 'Which word does NOT change in the plural? <span class="sub">Какое слово не меняется во множественном числе?</span>', opts: ['sheep', 'goose', 'mouse', 'foot'], a: 0, why: 'Sheep — sheep. Goose — geese, mouse — mice, foot — feet.' }),
+    H({ t: 'choice', q: 'Which plural is correct? <span class="sub">Какое множественное число верное?</span>', opts: ['two women', 'two womans', 'two womens', 'two womenes'], a: 0, why: 'Woman — women.' }),
+    H(tx('Write the plural: one city → two ___', 'cities', 'Согласная + -y: -y меняем на -ies.', 'Множественное число')),
+    H(tx('Write the plural: one wolf → two ___', 'wolves', 'Слова на -f: -f меняем на -ves.', 'Множественное число')),
+    H(tx('Write the plural: one mouse → two ___', 'mice', 'Исключение: mouse — mice.', 'Множественное число'))
+  ]);
+  const PLN = [['city', 'cities'], ['wolf', 'wolves'], ['mouse', 'mice'], ['tooth', 'teeth'], ['child', 'children'], ['man', 'men'], ['woman', 'women'], ['foot', 'feet'], ['sheep', 'sheep'], ['goose', 'geese'], ['wife', 'wives'], ['half', 'halves'], ['thief', 'thieves'], ['family', 'families'], ['party', 'parties'], ['country', 'countries'], ['toy', 'toys'], ['key', 'keys'], ['glass', 'glasses'], ['class', 'classes'], ['brush', 'brushes'], ['church', 'churches'], ['peach', 'peaches'], ['hero', 'heroes'], ['zoo', 'zoos'], ['radio', 'radios'], ['cherry', 'cherries'], ['story', 'stories'], ['monkey', 'monkeys'], ['lady', 'ladies'], ['calf', 'calves'], ['loaf', 'loaves'], ['bus', 'buses'], ['box', 'boxes'], ['dress', 'dresses'], ['knife', 'knives'], ['leaf', 'leaves'], ['potato', 'potatoes'], ['baby', 'babies'], ['day', 'days'], ['deer', 'deer']];
+  const plHgen = () => { const [s, p] = P(PLN); return H(tx(`One ${s}, two ___. Write the plural form.`, p, `${s} — ${p}.`, 'Множественное число')); };
+
+  /* ---- can / may / must ---- */
+  add(e8, [
+    c('It is dangerous! You ___ touch it.', "mustn't", ['must', 'can'], "Mustn't значит «нельзя»."),
+    c('Can you ___ me?', 'help', ['helping', 'to help'], 'После can глагол без to.'),
+    c('He ___ speak English, but he can\'t speak French.', 'can', ['cans', 'may'], 'Can — «уметь»: he can speak.'),
+    c('___ I have some water, please?', 'May', ['Must', 'Does'], 'Вежливая просьба: May I have …?'),
+    c('You ___ do your homework before you go out.', 'must', ["can't", 'cans'], 'Must значит «должен».'),
+    c('Children ___ play with matches!', "mustn't", ['must', 'may'], "Нельзя: mustn't."),
+    c("I ___ see anything. It's too dark.", "can't", ['can', "mustn't"], "Не могу: can't."),
+    c('You ___ be quiet in the library.', 'must', ['cans', 'do'], 'В библиотеке нужно вести себя тихо: must.'),
+    c('Tom can ___ very fast.', 'run', ['runs', 'to run'], 'После can глагол без -s и без to.'),
+    c('Cats ___ fly, but they can climb trees.', "can't", ['can', 'must'], "Can't — «не умеют»."),
+    c('___ you speak Spanish?', 'Can', ['Do', 'Must'], 'Вопрос с can: Can you speak …?'),
+    c('We ___ go to the park today. It is raining.', "can't", ['must', 'can'], "Из-за дождя нельзя / нельзя пойти: can't."),
+    H(okc(['She can swim.', 'She can swims.', 'She cans swim.', 'She can to swim.'], 'После can глагол стоит в начальной форме, без -s и без to.')),
+    H(okc(['May I open the window?', 'Must I open the window?', 'I may open the window?', 'May I to open the window?'], 'Вежливый вопрос с разрешением: May I + глагол?')),
+    H(err(['He cans swim.', 'He can swim.', "He can't swim.", 'Can he swim?'], 'Правильно: He can swim. У can нет окончания -s.')),
+    H(err(['You mustn\'t to run here.', "You mustn't run here.", 'You must be quiet.', 'May I come in?'], "Правильно: You mustn't run here. После mustn't частица to не нужна.")),
+    H(tx("Make it negative: She can swim. → She ___ swim. Write the contracted form.", ["can't", 'cannot'], "Отрицание: can't (cannot).", 'Одно слово')),
+    H(tx('Make a question: you / can / play / chess. Start with «Can».', ['Can you play chess?'], 'Вопрос с can: Can + you + глагол?', 'Can you …?')),
+    H(tx("It's forbidden. You ___ smoke here. Write the contracted form.", "mustn't", "Запрет: mustn't.", 'Одно слово'))
+  ]);
+
+  /* ---- Вопросы и отрицания ---- */
+  add(e9, [
+    c('___ is your name? — Anna.', 'What', ['Who', 'Where'], 'Вопрос об имени: What is your name?'),
+    c('___ old are you? — Ten.', 'How', ['What', 'Where'], 'Возраст: How old are you?'),
+    c('___ is that man? — He is my uncle.', 'Who', ['What', 'When'], 'Вопрос «кто?»: Who is that man?'),
+    c('___ do you go to school? — By bus.', 'How', ['When', 'Who'], 'Способ: How do you go to school?'),
+    c('___ do you get up? — At seven.', 'What time', ['How', 'Where'], 'Время: What time do you get up?'),
+    c('Is she your sister? — Yes, ___.', 'she is', ['she does', 'is she'], 'Краткий ответ повторяет глагол из вопроса: Yes, she is.'),
+    c('Do you like dogs? — No, ___.', "I don't", ["I'm not", "I doesn't"], "Краткий ответ: No, I don't."),
+    c('Can you swim? — Yes, ___.', 'I can', ['I do', 'I am'], 'Краткий ответ: Yes, I can.'),
+    c("He doesn't like cats, ___?", 'does he', ["doesn't he", 'is he'], 'К отрицательному предложению вопрос в конце положительный: does he?'),
+    c('They are at home, ___?', "aren't they", ["don't they", 'are they'], 'К положительному предложению вопрос в конце отрицательный: aren\'t they?'),
+    c("You didn't see him, ___?", 'did you', ["didn't you", 'do you'], 'К отрицательному предложению в Past Simple: did you?'),
+    c('___ books do you have? — Five.', 'How many', ['How much', 'How old'], 'Books можно посчитать: How many?'),
+    c('___ bag is this? — It\'s Tom\'s.', 'Whose', ["Who's", 'What'], 'Вопрос «чей?»: Whose bag is this?'),
+    c('Who ___ to the party yesterday?', 'came', ['did come', 'does come'], 'Когда вопрос задаётся к подлежащему, did не нужен: Who came?'),
+    c('What ___ you do yesterday?', 'did', ['do', 'were'], 'Past Simple: What did you do?'),
+    c('Why ___ you late yesterday?', 'were', ['did', 'are'], 'Yesterday — прошедшее время: Why were you late?'),
+    c('Which is correct?', 'I have no time.', ["I don't have no time.", 'I has no time.'], 'В английском предложении только одно отрицание: I have no time или I don\'t have any time.'),
+    H(err(['Where he lives?', 'Where does he live?', 'Where do you live?', 'Where did he live?'], 'Правильно: Where does he live? В вопросе нужен вспомогательный глагол does.')),
+    H(err(['What you are doing?', 'What are you doing?', 'What do you do?', 'What did you do?'], 'Правильно: What are you doing? Порядок слов: вопросительное слово + вспомогательный глагол + подлежащее.')),
+    H(err(['She not likes tea.', "She doesn't like tea.", 'She likes tea.', 'Does she like tea?'], "Правильно: She doesn't like tea.")),
+    H(tx('Make a question: He lives in Moscow. (Where …?)', ['Where does he live?'], 'Where + does + he + live?', 'Where does …?')),
+    H(tx("Make it negative: They went to school. → They ___ to school. Write the two words.", ["didn't go", 'did not go'], "Past Simple: didn't + начальная форма.", 'Два слова')),
+    H(tx("She is happy, ___? Write the tag.", ["isn't she"], 'К положительному предложению с is — isn\'t she?', 'Разделительный вопрос')),
+    H(tx('Make a question: you / have / a pet. Start with «Do».', ['Do you have a pet?', 'Do you have a pet'], 'Вопрос в Present Simple: Do + you + have + …?', 'Do you …?'))
+  ]);
+
+  /* ---- Предлоги ---- */
+  add(e10, [
+    c('The cat is sleeping ___ the sofa.', 'on', ['at', 'of'], 'On — «на» (на поверхности).'),
+    c('We have lunch ___ one o\'clock.', 'at', ['on', 'in'], 'Точное время: at one o\'clock.'),
+    c('I was born ___ the 5th of May.', 'on', ['in', 'at'], 'Конкретная дата: on the 5th of May.'),
+    c('There are many flowers ___ the garden.', 'in', ['on', 'at'], 'In — «в» (внутри места).'),
+    c('He is ___ home now.', 'at', ['in', 'on'], 'At home — «дома».'),
+    c('The cinema is ___ the school. They are neighbours.', 'next to', ['between', 'under'], 'Next to — «рядом с».'),
+    c('The lamp hangs ___ the table.', 'over', ['in', 'between'], 'Over — «над».'),
+    c('She is afraid ___ spiders.', 'of', ['from', 'at'], 'Be afraid of — «бояться».'),
+    c('He is good ___ maths.', 'at', ['in', 'on'], 'Be good at — «хорошо разбираться в».'),
+    c("I'm interested ___ music.", 'in', ['on', 'at'], 'Be interested in — «интересоваться».'),
+    c('Look ___ the picture!', 'at', ['on', 'in'], 'Look at — «смотреть на».'),
+    c('Thank you ___ your help.', 'for', ['of', 'to'], 'Thank you for — «спасибо за».'),
+    c('We go to the park ___ foot.', 'on', ['by', 'in'], 'On foot — «пешком».'),
+    c('She lives ___ the second floor.', 'on', ['in', 'at'], 'On the second floor — «на втором этаже».'),
+    c('They go to school ___ Monday to Friday.', 'from', ['at', 'on'], 'From … to … — «с … по …».'),
+    c("I'm going to the cinema ___ my friend.", 'with', ['by', 'at'], 'With — «с» (вместе с кем-то).'),
+    c('The dog ran ___ the garden.', 'into', ['at', 'of'], 'Into — «в» (с движением внутрь).'),
+    H({ t: 'choice', q: en('I get up ___ the morning, but I go to bed ___ night.'), opts: ['in, at', 'at, in', 'on, at', 'in, in'], a: 0, why: 'In the morning, но at night.' }),
+    H({ t: 'choice', q: en('We have a test ___ Monday morning.'), opts: ['on', 'in', 'at', 'by'], a: 0, why: 'С днями недели и частями дня в конкретный день используем on: on Monday morning.' }),
+    H({ t: 'choice', q: en('My birthday is ___ June, ___ the 3rd of June.'), opts: ['in, on', 'on, in', 'at, on', 'in, in'], a: 0, why: 'Месяц: in June. Дата: on the 3rd of June.' }),
+    H(err(['I get up in 7 o\'clock.', 'I get up at 7 o\'clock.', 'My birthday is in May.', 'We have English on Monday.'], 'Правильно: at 7 o\'clock. Для точного времени используем at.')),
+    H(tx('My birthday is ___ December. Write the preposition.', 'in', 'С месяцами используем in: in December.', 'Предлог')),
+    H(tx('We have English ___ Tuesday. Write the preposition.', 'on', 'С днями недели используем on: on Tuesday.', 'Предлог')),
+    H(tx('The school starts ___ nine o\'clock. Write the preposition.', 'at', 'С точным временем используем at.', 'Предлог'))
+  ]);
+
+  /* ---- some / any / no ---- */
+  add(e11, [
+    c("I'd like ___ water, please.", 'some', ['any', 'no'], 'В просьбе и предложении используем some.'),
+    c('Have you got ___ brothers or sisters?', 'any', ['some', 'no'], 'В вопросе используем any.'),
+    c("There aren't ___ apples.", 'any', ['some', 'no'], "В отрицании используем any: aren't any."),
+    c('I have ___ friends in London.', 'some', ['any', 'much'], 'В утверждении используем some.'),
+    c('___ is knocking at the door.', 'Somebody', ['Anybody', 'Any'], 'В утверждении используем somebody.'),
+    c("I can't find my keys ___.", 'anywhere', ['somewhere', 'nowhere'], "В отрицательном предложении: anywhere. Nowhere после can't не ставим."),
+    c('There is ___ in the fridge. We must go shopping.', 'nothing', ['anything', 'something'], 'Nothing — «ничего»: холодильник пуст.'),
+    c('He knows ___ about the story.', 'nothing', ['anything', 'some'], 'Nothing — «ничего не знает».'),
+    c('Nobody ___ the answer.', 'knows', ['know', "don't know"], 'Nobody — как he: nobody knows.'),
+    c('There is ___ in the garden. It is quiet.', 'nobody', ['somebody', 'anybody'], 'Nobody — «никого».'),
+    c('Is there ___ milk in the fridge?', 'any', ['no', 'nothing'], 'В вопросе: any milk.'),
+    c("She didn't buy ___ yesterday.", 'anything', ['something', 'nothing'], "В отрицательном предложении: anything."),
+    H(err(["I don't have nothing.", "I don't have anything.", 'I have nothing.', 'I have something.'], "Правильно: I don't have anything. В английском предложении только одно отрицание.")),
+    H(err(['There is some apples in the bag.', 'There are some apples in the bag.', "There aren't any apples in the bag.", 'Are there any apples in the bag?'], 'Правильно: There are some apples in the bag.')),
+    H(okc(['Would you like some tea?', 'Would you like any tea?', 'Would you like no tea?', 'Would you like anything tea?'], 'В предложении (Would you like …?) используем some.')),
+    H({ t: 'choice', q: en('Is there ___ in the box? — No, there is ___.'), opts: ['anything, nothing', 'something, anything', 'nothing, anything', 'anything, something'], a: 0, why: 'В вопросе используем anything, а в ответе — nothing («ничего»).' }),
+    H(tx("There isn't ___ milk in the glass. Write the missing word.", 'any', "В отрицании используем any: there isn't any milk.", 'Одно слово')),
+    H(tx("There is no bread. → There isn't ___ bread. Write the missing word.", 'any', 'No = not any.', 'Одно слово'))
+  ]);
+
+  /* ---- Порядок слов ---- */
+  add(e12, [
+    o('My brother goes to school by bus.'), o('What is your name?'), o('There is a big tree in our garden.'),
+    o("She doesn't like cold tea."), o('Can you swim very well?'), o('We will go to the zoo tomorrow.'),
+    o('Where did you go yesterday?'), o('He was at school yesterday morning.'), o('How old are you?'),
+    o('This book is more interesting than that one.'), o('My sister is younger than me.'), o('They are not watching TV now.'),
+    o('I always do my homework after school.'), o('Is your mother a doctor?'), o('Are there any apples in the fridge?'),
+    o('She usually gets up at seven o\'clock.'),
+    H(o('How many books are there on your desk?')),
+    H(o('Why is she crying in the garden?')),
+    H(o('Which of these books do you like best?')),
+    H(o('How often does your mother go to the shop?')),
+    H(o('What time does the film begin on Saturday?')),
+    H(o('Where were you at nine o\'clock yesterday?')),
+    H(o("There aren't any chairs in the kitchen.")),
+    H(o("My little brother can't read yet."))
+  ]);
+
+  /* ---- Лексика ---- */
+  /* [английское слово, русское слово, допустимые английские ответы (если не только само слово)] */
+  const CATS = {
+    animals: [['rabbit', 'кролик'], ['fox', 'лиса'], ['wolf', 'волк'], ['bear', 'медведь'], ['horse', 'лошадь'], ['cow', 'корова'], ['sheep', 'овца'], ['pig', 'свинья'], ['hen', 'курица'], ['duck', 'утка'], ['frog', 'лягушка'], ['mouse', 'мышь'], ['monkey', 'обезьяна'], ['elephant', 'слон'], ['tiger', 'тигр'], ['lion', 'лев'], ['giraffe', 'жираф'], ['squirrel', 'белка'], ['hedgehog', 'ёж'], ['goat', 'коза']],
+    fruit: [['apple', 'яблоко'], ['pear', 'груша'], ['cherry', 'вишня'], ['strawberry', 'клубника'], ['banana', 'банан'], ['lemon', 'лимон'], ['grapes', 'виноград'], ['melon', 'дыня'], ['watermelon', 'арбуз']],
+    food: [['bread', 'хлеб'], ['butter', 'сливочное масло'], ['cheese', 'сыр'], ['egg', 'яйцо'], ['soup', 'суп'], ['rice', 'рис'], ['potato', 'картофель'], ['cucumber', 'огурец'], ['cabbage', 'капуста'], ['carrot', 'морковь'], ['onion', 'лук'], ['milk', 'молоко'], ['juice', 'сок'], ['tea', 'чай'], ['sugar', 'сахар'], ['salt', 'соль'], ['cake', 'торт'], ['ice cream', 'мороженое']],
+    clothes: [['coat', 'пальто'], ['jacket', 'куртка'], ['skirt', 'юбка'], ['dress', 'платье'], ['shirt', 'рубашка'], ['trousers', 'брюки', ['pants']], ['jeans', 'джинсы'], ['socks', 'носки'], ['gloves', 'перчатки'], ['scarf', 'шарф'], ['shorts', 'шорты'], ['sweater', 'свитер', ['jumper']]],
+    family: [['mother', 'мама', ['mum', 'mom']], ['father', 'папа', ['dad']], ['grandmother', 'бабушка', ['grandma']], ['grandfather', 'дедушка', ['grandpa']], ['brother', 'брат'], ['sister', 'сестра'], ['uncle', 'дядя'], ['aunt', 'тётя'], ['son', 'сын'], ['daughter', 'дочь'], ['parents', 'родители']],
+    house: [['kitchen', 'кухня'], ['bedroom', 'спальня'], ['bathroom', 'ванная'], ['window', 'окно'], ['door', 'дверь'], ['wall', 'стена'], ['roof', 'крыша'], ['stairs', 'лестница'], ['sofa', 'диван', ['couch']], ['armchair', 'кресло'], ['table', 'стол'], ['chair', 'стул'], ['bed', 'кровать'], ['lamp', 'лампа'], ['carpet', 'ковёр'], ['fridge', 'холодильник', ['refrigerator']], ['mirror', 'зеркало'], ['clock', 'настенные часы']],
+    school: [['pencil', 'карандаш'], ['pen', 'ручка'], ['ruler', 'линейка'], ['rubber', 'ластик', ['eraser']], ['book', 'книга'], ['notebook', 'тетрадь'], ['desk', 'парта'], ['blackboard', 'школьная доска', ['board']], ['teacher', 'учитель'], ['lesson', 'урок'], ['homework', 'домашнее задание'], ['dictionary', 'словарь'], ['map', 'карта']],
+    nature: [['rain', 'дождь'], ['snow', 'снег'], ['wind', 'ветер'], ['sun', 'солнце'], ['cloud', 'облако'], ['fog', 'туман'], ['river', 'река'], ['lake', 'озеро'], ['sea', 'море'], ['mountain', 'гора'], ['forest', 'лес'], ['tree', 'дерево'], ['flower', 'цветок'], ['grass', 'трава'], ['sky', 'небо'], ['star', 'звезда'], ['moon', 'луна']],
+    transport: [['bus', 'автобус'], ['train', 'поезд'], ['plane', 'самолёт', ['airplane']], ['ship', 'корабль'], ['bike', 'велосипед', ['bicycle']], ['car', 'машина', ['car']], ['tram', 'трамвай'], ['taxi', 'такси'], ['ticket', 'билет'], ['airport', 'аэропорт']],
+    body: [['head', 'голова'], ['leg', 'нога'], ['eye', 'глаз'], ['ear', 'ухо'], ['nose', 'нос'], ['mouth', 'рот'], ['tooth', 'зуб'], ['hair', 'волосы'], ['finger', 'палец'], ['face', 'лицо'], ['neck', 'шея'], ['back', 'спина'], ['stomach', 'живот']],
+    colours: [['red', 'красный'], ['green', 'зелёный'], ['yellow', 'жёлтый'], ['black', 'чёрный'], ['white', 'белый'], ['brown', 'коричневый'], ['pink', 'розовый'], ['grey', 'серый', ['gray']], ['purple', 'фиолетовый']],
+    days: [['Monday', 'понедельник'], ['Tuesday', 'вторник'], ['Wednesday', 'среда'], ['Thursday', 'четверг'], ['Friday', 'пятница'], ['Saturday', 'суббота'], ['Sunday', 'воскресенье']],
+    months: [['January', 'январь'], ['February', 'февраль'], ['March', 'март'], ['April', 'апрель'], ['May', 'май'], ['June', 'июнь'], ['July', 'июль'], ['August', 'август'], ['September', 'сентябрь'], ['October', 'октябрь'], ['November', 'ноябрь'], ['December', 'декабрь']]
+  };
+  const WORDS = []; Object.keys(CATS).forEach(k => CATS[k].forEach(w => WORDS.push({ en: w[0], ru: w[1], alt: w[2] || [], cat: k })));
+  const pickOthers = (w, key, n) => { const pool = WORDS.filter(x => x.cat === w.cat && x.en !== w.en); return shf(pool).slice(0, n).map(x => x[key]); };
+  /* перевод слов: английское → русское и обратно */
+  WORDS.forEach(w => {
+    e13.push(m(`Как переводится слово ${w.en}?`, w.ru, pickOthers(w, 'ru', 3), `${w.en} — ${w.ru}.`));
+    if (R(0, 1)) e13.push({ t: 'choice', q: `Как по-английски «${w.ru}»?`, opts: [w.en].concat(pickOthers(w, 'en', 3)), a: 0, why: `«${w.ru}» по-английски — ${w.en}.` });
+  });
+  /* лишнее слово */
+  const ODD = { animals: 'animals', fruit: 'fruit', clothes: 'clothes', family: 'family', furniture: ['sofa', 'armchair', 'table', 'chair', 'bed'], transport: 'transport', weather: ['rain', 'snow', 'wind', 'sun', 'cloud', 'fog'], body: ['head', 'leg', 'eye', 'ear', 'nose', 'mouth'], school: ['pencil', 'pen', 'ruler', 'rubber', 'notebook'], colours: 'colours', days: 'days', months: 'months' };
+  const oddSets = {}; Object.keys(ODD).forEach(k => { oddSets[k] = Array.isArray(ODD[k]) ? ODD[k] : CATS[ODD[k]].map(x => x[0]); });
+  oddSets.animals = oddSets.animals.filter(x => x !== 'mouse');
+  oddSets.transport = oddSets.transport.filter(x => x !== 'ticket' && x !== 'airport');
+  const BAN = new Set(['body|clothes', 'clothes|body', 'transport|animals', 'animals|transport', 'school|furniture', 'furniture|school', 'fruit|colours', 'colours|fruit', 'weather|colours', 'colours|weather', 'days|months', 'months|days']);
+  const catName = { animals: 'животные', fruit: 'фрукты', clothes: 'одежда', family: 'семья', furniture: 'мебель', transport: 'транспорт', weather: 'погода', body: 'части тела', school: 'школьные предметы', colours: 'цвета', days: 'дни недели', months: 'месяцы' };
+  const oddItem = () => {
+    const ks = Object.keys(oddSets); const X = P(ks); const Ys = ks.filter(k => k !== X && !BAN.has(X + '|' + k)); const Y = P(Ys);
+    const three = shf(oddSets[X]).slice(0, 3), one = P(oddSets[Y]);
+    return { t: 'choice', q: 'Какое слово лишнее?', opts: [one].concat(three), a: 0, why: `Слова ${three.join(', ')} относятся к теме «${catName[X]}», а ${one} — к теме «${catName[Y]}».`, lang: 'en' };
+  };
+  for (let i = 0; i < 45; i++) e13.push(oddItem());
+  /* противоположные по смыслу слова */
+  const OPP = [['big', 'small'], ['tall', 'short'], ['long', 'short'], ['hot', 'cold'], ['fast', 'slow'], ['happy', 'sad'], ['clean', 'dirty'], ['easy', 'difficult'], ['full', 'empty'], ['strong', 'weak'], ['rich', 'poor'], ['open', 'closed'], ['early', 'late'], ['wet', 'dry'], ['good', 'bad'], ['cheap', 'expensive'], ['quiet', 'loud']];
+  const POOL = ['fast', 'slow', 'happy', 'sad', 'clean', 'dirty', 'easy', 'difficult', 'full', 'empty', 'strong', 'weak', 'rich', 'poor', 'open', 'closed', 'early', 'late', 'wet', 'dry', 'good', 'bad', 'cheap', 'expensive', 'quiet', 'loud', 'big', 'small', 'hot', 'cold'];
+  OPP.forEach(([a, b]) => {
+    [[a, b], [b, a]].forEach(([x, y]) => {
+      const bad = shf(POOL.filter(w => w !== x && w !== y && !OPP.some(p => (p[0] === x && p[1] === w) || (p[1] === x && p[0] === w)))).slice(0, 3);
+      e13.push({ t: 'choice', q: en(`The opposite of "${x}" is ___.`), opts: [y].concat(bad), a: 0, why: `${x} — ${y}: слова противоположны по смыслу.` });
+    });
+  });
+  /* сложнее: артикли и определения */
+  add(e13, [
+    H(c('I need ___ umbrella.', 'an', ['a', 'the'], 'Перед гласным звуком используем an: an umbrella.')),
+    H(c('She is ___ engineer.', 'an', ['a', 'the'], 'Перед гласным звуком используем an: an engineer.')),
+    H(c('There is ___ apple on the table.', 'an', ['a', 'some'], 'Apple начинается с гласного звука: an apple.')),
+    H(c('Moscow is ___ capital of Russia.', 'the', ['a', 'an'], 'Единственная в своём роде вещь: the capital.')),
+    H(c('I have ___ cat.', 'a', ['an', 'some'], 'Cat начинается с согласного звука: a cat.')),
+    H(c('My father is ___ doctor.', 'a', ['an', 'the'], 'Профессия: a doctor.')),
+    H(c('It is ___ hour from here to the park.', 'an', ['a', 'the'], 'В слове hour буква h не читается, звук гласный: an hour.')),
+    H(c('Look at ___ sun! It is so bright.', 'the', ['a', 'an'], 'Единственное в своём роде: the sun.')),
+    H(tx('It is a pet. It says "meow". What is it?', 'cat', 'Cat — кошка.', 'Впиши слово')),
+    H(tx('It is a pet. It says "woof". What is it?', 'dog', 'Dog — собака.', 'Впиши слово')),
+    H(tx('The day after Monday.', 'Tuesday', 'Tuesday — вторник.', 'Впиши слово')),
+    H(tx('The month after March.', 'April', 'April — апрель.', 'Впиши слово')),
+    H(tx('The day before Sunday.', 'Saturday', 'Saturday — суббота.', 'Впиши слово')),
+    H(tx('The first month of the year.', 'January', 'January — январь.', 'Впиши слово')),
+    H(tx('The opposite of "up".', 'down', 'Up — down.', 'Впиши слово')),
+    H(tx('You wear them on your feet inside your shoes.', 'socks', 'Socks — носки.', 'Впиши слово')),
+    H(tx('We use it to write on paper. It has ink.', 'pen', 'Pen — ручка.', 'Впиши слово')),
+    H(tx('It is white and cold. It falls from the sky in winter.', 'snow', 'Snow — снег.', 'Впиши слово')),
+    H(tx('It is hot and yellow. It shines in the sky during the day.', 'sun', 'Sun — солнце.', 'Впиши слово')),
+    H(tx('A person who teaches children at school.', 'teacher', 'Teacher — учитель.', 'Впиши слово')),
+    H(tx('A place where you can borrow books.', 'library', 'Library — библиотека.', 'Впиши слово')),
+    H(tx('The room where we cook food.', 'kitchen', 'Kitchen — кухня.', 'Впиши слово')),
+    H(tx('The room where you sleep.', 'bedroom', 'Bedroom — спальня.', 'Впиши слово')),
+    H(tx('You use it to see the time on the wall.', ['clock', 'watch'], 'Clock — часы.', 'Впиши слово')),
+    H(tx('A big grey animal with a long nose.', 'elephant', 'Elephant — слон.', 'Впиши слово')),
+    H(tx('The season after summer.', ['autumn', 'fall'], 'Autumn — осень.', 'Впиши слово')),
+    H(tx('You use it to cut paper.', 'scissors', 'Scissors — ножницы.', 'Впиши слово')),
+    H(tx('The capital of Russia.', 'Moscow', 'Moscow — Москва.', 'Впиши слово')),
+    H(tx('We drink it in the morning. It comes from cows.', 'milk', 'Milk — молоко.', 'Впиши слово'))
+  ]);
+  const vocabHgen = () => {
+    const w = P(WORDS.filter(x => !['days', 'months'].includes(x.cat) || R(0, 3) === 0));
+    return H({ t: 'text', q: `Как по-английски «${w.ru}»? Впиши слово.`, a: [w.en].concat(w.alt), ph: 'Впиши слово по-английски', why: `«${w.ru}» по-английски — ${w.en}.` });
+  };
+
+  window.TRAINER = {
+    key: 'trainer_eng5_v1',
+    kicker: 'Подготовка к поступлению в ЛИТ',
+    title: 'Английский язык, 5 класс',
+    intro: 'Лексико-грамматический тест по темам из требований и письменное задание на 2–3 предложения. Грамматику можно тренировать по темам.',
+    mockTitle: 'Пробный тест',
+    mockDesc: '20 заданий из разных тем подряд. Результаты и разбор ошибок появятся в конце. Письменную часть открой отдельной кнопкой.',
+    mockSize: 20,
+    note: 'Задания составлены по списку тем из требований к поступающим в 5 класс. Письменную часть тренажёр не оценивает: сравни свой текст с образцом и пройди проверочный список.',
+    writing,
+    topics: [
+      { id: 'ps', title: 'Present Simple', desc: 'Do / does, окончание -s, отрицания и вопросы', bank: e1 },
+      { id: 'past', title: 'Past Simple', desc: 'Правильные и неправильные глаголы, did, was / were', bank: e2 },
+      { id: 'fut', title: 'Future Simple', desc: 'Will, won\'t, вопросы о будущем', bank: e3 },
+      { id: 'pc', title: 'Present Continuous', desc: 'Am / is / are + глагол с -ing, правила написания', bank: e4 },
+      { id: 'there', title: 'There is / there are', desc: 'В настоящем, прошедшем и будущем времени', bank: e5 },
+      { id: 'comp', title: 'Степени сравнения', desc: 'Bigger, the biggest, more interesting, better, worse', bank: e6 },
+      { id: 'plural', title: 'Множественное число существительных', desc: 'Правила и слова-исключения', bank: e7 },
+      { id: 'modal', title: 'Can, may, must', desc: 'Уметь, просить разрешения, должен и нельзя', bank: e8 },
+      { id: 'quest', title: 'Вопросы и отрицания', desc: 'Все типы вопросов: общие, специальные, альтернативные, разделительные', bank: e9 },
+      { id: 'prep', title: 'Предлоги времени и места', desc: 'At, on, in, under, between, above, by', bank: e10 },
+      { id: 'some', title: 'Some, any, no и их производные', desc: 'Somebody, anything, nothing, nobody', bank: e11 },
+      { id: 'order', title: 'Порядок слов', desc: 'Составь предложение из слов', bank: e12 },
+      { id: 'vocab', title: 'Лексика', desc: 'Перевод слов, лишнее слово, времена года, одежда, дом', bank: e13 }
+    ]
+  };
+  const byId = id => window.TRAINER.topics.find(t => t.id === id);
+  byId('ps').hgen = psHgen; byId('past').hgen = pastHgen; byId('pc').hgen = pcHgen;
+  byId('comp').hgen = compHgen; byId('plural').hgen = plHgen; byId('vocab').hgen = vocabHgen;
+  window.TRAINER.key = 'trainer_eng5_v2';
+  window.TRAINER.intro = 'Лексико-грамматический тест по темам из требований и письменное задание на 2–3 предложения. Есть обычные задания и задания сложнее (поиск ошибки, впиши слово сам).';
+  window.TRAINER.mockDesc = '20 заданий из разных тем подряд. Уровень сложности берётся из настройки ниже. Результаты и разбор ошибок появятся в конце. Письменную часть открой отдельной кнопкой.';
+})();
+
+</script>
+<script>
+/* Общий движок тренажёров: темы, тренировка, пробный вариант, ошибки, прогресс */
+(function () {
+  'use strict';
+  const cfg = window.TRAINER;
+  const app = document.getElementById('app');
+
+  /* ---------- утилиты ---------- */
+  const esc = s => String(s).replace(/[&<>"]/g, c => ({ '&': '&amp;', '<': '&lt;', '>': '&gt;', '"': '&quot;' }[c]));
+  const shuffle = a => { for (let i = a.length - 1; i > 0; i--) { const j = Math.floor(Math.random() * (i + 1)); [a[i], a[j]] = [a[j], a[i]]; } return a; };
+  const fmtN = n => String(n).replace(/\B(?=(\d{3})+(?!\d))/g, ' ');
+  const pad2 = n => (n < 10 ? '0' : '') + n;
+  const mmss = sec => pad2(Math.floor(sec / 60)) + ':' + pad2(sec % 60);
+  const pluralTask = n => { const a = n % 10, b = n % 100; return (a === 1 && b !== 11) ? 'задание' : (a >= 2 && a <= 4 && (b < 10 || b >= 20)) ? 'задания' : 'заданий'; };
+
+  /* ---------- хранилище прогресса ---------- */
+  let mem = { topics: {} };
+  const store = {
+    get() { try { const s = localStorage.getItem(cfg.key); return s ? JSON.parse(s) : mem; } catch (e) { return mem; } },
+    set(v) { mem = v; try { localStorage.setItem(cfg.key, JSON.stringify(v)); } catch (e) { /* ignore */ } }
+  };
+  function record(topic, ok) {
+    const d = store.get(); d.topics = d.topics || {};
+    const t = d.topics[topic] = d.topics[topic] || { n: 0, ok: 0, last: [] };
+    t.n++; if (ok) t.ok++;
+    t.last.push(ok ? 1 : 0); if (t.last.length > 20) t.last.shift();
+    store.set(d);
+  }
+  function mastery(id) {
+    const t = (store.get().topics || {})[id];
+    if (!t || !t.last.length) return null;
+    return t.last.reduce((a, b) => a + b, 0) / t.last.length;
+  }
+
+  /* ---------- подготовка заданий ---------- */
+  const topicById = id => cfg.topics.find(t => t.id === id);
+  function prep(q, topicId) {
+    q = Object.assign({}, q, { topic: topicId });
+    if (q.t === 'choice') {
+      const right = q.opts[q.a];
+      if (!q.keep) { q.opts = shuffle(q.opts.slice()); q.a = q.opts.indexOf(right); }
+    }
+    if (q.t === 'order') {
+      let w = q.w.slice(), guard = 0;
+      do { shuffle(w); guard++; } while (guard < 10 && q.a.includes(w.join(' ')));
+      q.w = w;
+    }
+    return q;
+  }
+  function makeFromTopic(tp, n, level) {
+    level = level || 'mix';
+    const base = [], hard = [];
+    (tp.bank || []).forEach(q => (q.lv === 2 ? hard : base).push(q));
+    let pb = shuffle(base.slice()), ph = shuffle(hard.slice());
+    const drawBank = lv => {
+      if (lv === 2) { if (!ph.length) ph = shuffle(hard.slice()); return ph.length ? ph.pop() : null; }
+      if (!pb.length) pb = shuffle(base.slice()); return pb.length ? pb.pop() : null;
+    };
+    const out = [], seen = new Set(); let guard = 0;
+    while (out.length < n && guard++ < n * 50) {
+      const lv = level === 'base' ? 1 : level === 'hard' ? 2 : (Math.random() < 0.4 ? 2 : 1);
+      let q = null;
+      if (lv === 2) {
+        const useGen = tp.hgen && (!hard.length || Math.random() < 0.55);
+        q = useGen ? tp.hgen() : drawBank(2);
+        if (!q && tp.gen) q = tp.gen(2);
+        if (!q && tp.hgen) q = tp.hgen();
+      } else {
+        q = drawBank(1);
+        if (!q && tp.gen) q = tp.gen(1);
+      }
+      if (!q) q = drawBank(lv === 2 ? 1 : 2) || (tp.gen && tp.gen(lv));
+      if (!q) break;
+      q = Object.assign({ lv: 1 }, q);
+      const key = q.q + '|' + correctText(q);
+      if (seen.has(key)) continue;
+      seen.add(key); out.push(q);
+    }
+    return out.map(q => prep(q, tp.id));
+  }
+
+  /* ---------- состояние ---------- */
+  const state = { screen: 'home', count: 10, level: 'mix', session: null, timer: null, wTopic: null, resetArmed: false };
+
+  /* ---------- проверка ответов ---------- */
+  function parseTime(s) {
+    const m = String(s).trim().match(/^(\d{1,2})\s*[:.\-,\s]\s*(\d{1,2})$/);
+    return m ? [Number(m[1]), Number(m[2])] : null;
+  }
+  function matchField(f, raw) {
+    raw = String(raw == null ? '' : raw).trim();
+    if (f.kind === 'time') {
+      const p = parseTime(raw); const a = parseTime(f.ans);
+      return !!p && p[1] === a[1] && (p[0] % 12) === (a[0] % 12);
+    }
+    const clean = raw.replace(/[\s ]/g, '');
+    return /^\d+$/.test(clean) && Number(clean) === Number(f.ans);
+  }
+  const norm = x => String(x).toLowerCase().replace(/ё/g, 'е').replace(/[’‘`´]/g, "'").replace(/[.!?]+$/, '').replace(/\s+/g, ' ').trim();
+  function grade(q, g) {
+    if (g == null) return false;
+    if (q.t === 'choice') return g === q.a;
+    if (q.t === 'num') return q.f.every((f, i) => matchField(f, g[i]));
+    if (q.t === 'order') return q.a.includes(g);
+    if (q.t === 'text') return q.a.some(a => norm(a) === norm(g));
+    return false;
+  }
+  function correctText(q) {
+    if (q.t === 'choice') return q.opts[q.a];
+    if (q.t === 'order' || q.t === 'text') return esc(q.a[0]);
+    return q.f.map(f => (f.l ? f.l + ' ' : '') + (f.kind === 'time' ? f.ans : fmtN(f.ans)) + (f.s ? ' ' + f.s : '')).join(', ');
+  }
+  function describe(q, g) {
+    if (g == null) return '<i>нет ответа</i>';
+    if (q.t === 'choice') return q.opts[g];
+    if (q.t === 'order' || q.t === 'text') return esc(g);
+    return q.f.map((f, i) => (f.l ? f.l + ' ' : '') + (esc(g[i]) || '—') + (f.s ? ' ' + f.s : '')).join(', ');
+  }
+
+  /* ---------- экран: главная ---------- */
+  function renderHome() {
+    clearInterval(state.timer);
+    state.screen = 'home';
+    const d = store.get().topics || {};
+    let total = 0, okc = 0;
+    Object.values(d).forEach(t => { total += t.n; okc += t.ok; });
+    const cards = cfg.topics.map((t, i) => {
+      const m = mastery(t.id);
+      const pct = m == null ? 0 : Math.round(m * 100);
+      const label = m == null ? 'Не начато' : pct + '% верно';
+      const cls = m == null ? '' : pct >= 85 ? ' good' : pct >= 60 ? ' mid' : ' low';
+      return `<button class="topic${cls}" data-id="${t.id}" aria-label="${esc(t.title)}. ${label}">
+        <span class="t-no">${i + 1}</span>
+        <span class="t-body"><span class="t-title">${t.title}</span><span class="t-desc">${t.desc}</span></span>
+        <span class="t-meter"><span class="meter"><i style="width:${pct}%"></i></span><span class="t-stat">${label}</span></span>
+      </button>`;
+    }).join('');
+    const levels = [['base', 'Обычная'], ['hard', 'Сложнее'], ['mix', 'Вперемешку']].map(([k, t]) => `<button class="seg lv${state.level === k ? ' on' : ''}" data-lv="${k}" aria-pressed="${state.level === k}">${t}</button>`).join('');
+    const counts = [5, 10, 20].map(n => `<button class="seg${state.count === n ? ' on' : ''}" data-n="${n}" aria-pressed="${state.count === n}">${n}</button>`).join('');
+    app.innerHTML = `
+    <header class="hero">
+      <p class="kicker">${cfg.kicker}</p>
+      <h1>${cfg.title}</h1>
+      <p class="lead">${cfg.intro}</p>
+    </header>
+    <section class="mock card">
+      <div>
+        <h2>${cfg.mockTitle}</h2>
+        <p>${cfg.mockDesc}</p>
+      </div>
+      <button class="primary big" id="mock">Начать вариант</button>
+    </section>
+    ${cfg.writing ? `<section class="mock card alt">
+      <div><h2>Письменная часть</h2><p>Тема, подсказки со словами, проверочный список и образец. Нужно написать 2–3 предложения.</p></div>
+      <button class="primary big" id="wr">Открыть задание</button>
+    </section>` : ''}
+    <section class="tools">
+      <h2>Тренировка по темам</h2>
+      <div class="ctrls">
+        <div class="count"><span>Сложность</span><div class="segs" role="group" aria-label="Сложность">${levels}</div></div>
+        <div class="count"><span>Заданий за раз</span><div class="segs" role="group" aria-label="Количество заданий">${counts}</div></div>
+      </div>
+    </section>
+    <section class="topics">${cards}</section>
+    <footer class="foot">
+      <p>${cfg.note}</p>
+      <p class="stats">${total ? `Всего решено: ${total}, верно: ${Math.round(okc / total * 100)}%. ` : ''}Прогресс хранится только в этом браузере.
+        ${total ? `<button class="link" id="reset">${state.resetArmed ? 'Точно сбросить?' : 'Сбросить прогресс'}</button>` : ''}</p>
+    </footer>`;
+    app.querySelectorAll('.topic').forEach(b => b.onclick = () => startTopic(b.dataset.id));
+    app.querySelectorAll('.seg[data-n]').forEach(b => b.onclick = () => { state.count = Number(b.dataset.n); renderHome(); });
+    app.querySelectorAll('.seg[data-lv]').forEach(b => b.onclick = () => { state.level = b.dataset.lv; renderHome(); });
+    $('#mock').onclick = startMock;
+    if (cfg.writing) $('#wr').onclick = () => renderWriting();
+    const r = $('#reset');
+    if (r) r.onclick = () => {
+      if (!state.resetArmed) { state.resetArmed = true; renderHome(); return; }
+      state.resetArmed = false; store.set({ topics: {} }); renderHome();
+    };
+    window.scrollTo(0, 0);
+  }
+  const $ = (s, r) => (r || document).querySelector(s);
+
+  /* ---------- запуск сессий ---------- */
+  function startTopic(id) {
+    const tp = topicById(id);
+    state.session = { mode: 'topic', title: tp.title, qs: makeFromTopic(tp, state.count, state.level), i: 0, results: [], instant: true, phase: 'answer', startedAt: Date.now() };
+    renderQuiz();
+  }
+  function startMock() {
+    const n = cfg.mockSize, qs = [];
+    let pool = [];
+    while (qs.length < n) {
+      if (!pool.length) pool = shuffle(cfg.topics.slice());
+      const tp = pool.pop();
+      const q = makeFromTopic(tp, 1, state.level)[0];
+      const key = q.q + '|' + correctText(q);
+      if (!qs.some(x => x.q + '|' + correctText(x) === key)) qs.push(q);
+    }
+    state.session = { mode: 'mock', title: cfg.mockTitle, qs, i: 0, results: [], instant: false, phase: 'answer', startedAt: Date.now() };
+    renderQuiz();
+  }
+  function startFix() {
+    const s = state.session;
+    const qs = s.results.filter(r => !r.ok).map(r => prep(r.q, r.q.topic));
+    state.session = { mode: 'fix', title: 'Работа над ошибками', qs, i: 0, results: [], instant: true, phase: 'answer', startedAt: Date.now() };
+    renderQuiz();
+  }
+
+  /* ---------- экран: задание ---------- */
+  let sel = null, chosen = [];
+  function renderQuiz() {
+    const s = state.session, q = s.qs[s.i];
+    state.screen = 'quiz'; sel = null; chosen = []; s.phase = 'answer';
+    clearInterval(state.timer);
+    const tname = s.mode === 'mock' ? '' : ' · ' + (topicById(q.topic) || {}).title;
+    app.innerHTML = `
+    <div class="quizbar">
+      <button class="ghost" id="quit">← К темам</button>
+      <span class="qtitle">${s.title}</span>
+      ${s.mode === 'mock' ? '<span class="timer" id="timer" aria-label="Прошло времени">00:00</span>' : '<span></span>'}
+    </div>
+    <div class="progress" role="progressbar" aria-valuemin="0" aria-valuemax="${s.qs.length}" aria-valuenow="${s.i}"><i style="width:${s.i / s.qs.length * 100}%"></i></div>
+    <main class="card qcard">
+      <p class="qnum">Задание ${s.i + 1} из ${s.qs.length}<span class="qtopic">${tname}</span>${q.lv === 2 ? '<span class="lvtag">Сложнее</span>' : ''}</p>
+      <div class="qtext">${q.q}</div>
+      <div class="answer" id="ans"></div>
+      <div class="fb" id="fb" hidden></div>
+      <div class="actions"><button class="primary" id="go">${s.instant ? 'Проверить' : (s.i === s.qs.length - 1 ? 'Закончить' : 'Ответить')}</button></div>
+    </main>`;
+    $('#quit').onclick = () => { clearInterval(state.timer); renderHome(); };
+    buildAnswer(q);
+    $('#go').onclick = submit;
+    if (s.mode === 'mock') {
+      const tick = () => { const el = $('#timer'); if (el) el.textContent = mmss(Math.floor((Date.now() - s.startedAt) / 1000)); };
+      tick(); state.timer = setInterval(tick, 1000);
+    }
+    window.scrollTo(0, 0);
+  }
+
+  function buildAnswer(q) {
+    const box = $('#ans');
+    if (q.t === 'choice') {
+      box.innerHTML = '<div class="opts" role="radiogroup">' + q.opts.map((o, i) =>
+        `<button class="opt" role="radio" aria-checked="false" data-i="${i}"><span class="key">${i + 1}</span><span class="otext">${o}</span></button>`).join('') + '</div>';
+      box.querySelectorAll('.opt').forEach(b => b.onclick = () => {
+        if (state.session.phase !== 'answer') return;
+        sel = Number(b.dataset.i);
+        box.querySelectorAll('.opt').forEach(x => { x.classList.toggle('sel', x === b); x.setAttribute('aria-checked', x === b); });
+      });
+    } else if (q.t === 'num') {
+      box.innerHTML = '<div class="fields">' + q.f.map((f, i) =>
+        `<label class="field" for="f${i}">${f.l ? `<span class="fl">${f.l}</span>` : ''}<input class="in" id="f${i}" inputmode="${f.kind === 'time' ? 'text' : 'numeric'}" autocomplete="off" autocapitalize="off" spellcheck="false" placeholder="${f.kind === 'time' ? 'ч:мин' : ''}">${f.s ? `<span class="fs">${f.s}</span>` : ''}</label>`).join('') + '</div>';
+      const first = $('#f0'); if (first) first.focus({ preventScroll: true });
+    } else if (q.t === 'text') {
+      box.innerHTML = `<div class="fields"><label class="field" for="t0"><input class="in wide" id="t0" autocomplete="off" autocapitalize="off" spellcheck="false" placeholder="${q.ph || 'Впиши ответ'}"></label></div>`;
+      $('#t0').focus({ preventScroll: true });
+    } else if (q.t === 'order') {
+      box.innerHTML = '<div class="order"><div class="line" id="line" aria-label="Твоё предложение"></div><div class="bank" id="bank"></div></div>';
+      const draw = () => {
+        $('#line').innerHTML = chosen.map(i => `<button class="tile in-line" data-i="${i}">${esc(q.w[i])}</button>`).join('');
+        $('#bank').innerHTML = q.w.map((w, i) => chosen.includes(i) ? `<span class="tile ghosted">${esc(w)}</span>` : `<button class="tile" data-i="${i}">${esc(w)}</button>`).join('');
+        box.querySelectorAll('button.tile').forEach(b => b.onclick = () => {
+          if (state.session.phase !== 'answer') return;
+          const i = Number(b.dataset.i);
+          if (chosen.includes(i)) chosen = chosen.filter(x => x !== i); else chosen.push(i);
+          draw();
+        });
+      };
+      draw();
+    }
+  }
+
+  function readAnswer(q) {
+    if (q.t === 'choice') return sel;
+    if (q.t === 'num') {
+      const v = q.f.map((f, i) => ($('#f' + i).value || '').trim());
+      return v.every(x => !x) ? null : v;
+    }
+    if (q.t === 'order') return chosen.length ? chosen.map(i => q.w[i]).join(' ') : null;
+    if (q.t === 'text') { const v = ($('#t0').value || '').trim(); return v || null; }
+    return null;
+  }
+
+  function submit() {
+    const s = state.session;
+    if (s.phase === 'feedback') return next();
+    const q = s.qs[s.i];
+    const g = readAnswer(q);
+    if (g == null && s.instant) {
+      const fb = $('#fb'); fb.hidden = false; fb.className = 'fb hint';
+      fb.textContent = q.t === 'choice' ? 'Выбери вариант ответа.' : q.t === 'order' ? 'Собери предложение из слов.' : 'Введи ответ.';
+      return;
+    }
+    const ok = grade(q, g);
+    s.results.push({ q, ok, given: describe(q, g) });
+    if (s.mode !== 'fix') record(q.topic, ok);
+    if (!s.instant) return next();
+    s.phase = 'feedback';
+    lockAnswer(q, g, ok);
+    const fb = $('#fb'); fb.hidden = false;
+    fb.className = 'fb ' + (ok ? 'ok' : 'bad');
+    fb.innerHTML = ok
+      ? `<p class="verdict">Верно!</p>${q.why ? `<p class="why">${q.why}</p>` : ''}`
+      : `<p class="verdict">Неверно.</p><p class="rline">Правильный ответ: <b>${correctText(q)}</b></p>${q.why ? `<p class="why">${q.why}</p>` : ''}`;
+    const go = $('#go'); go.textContent = s.i === s.qs.length - 1 ? 'Показать результат' : 'Дальше';
+    go.focus({ preventScroll: true });
+    fb.scrollIntoView({ block: 'nearest', behavior: 'smooth' });
+  }
+
+  function lockAnswer(q, g, ok) {
+    if (q.t === 'choice') {
+      $('#ans').querySelectorAll('.opt').forEach((b, i) => {
+        b.disabled = true;
+        if (i === q.a) b.classList.add('right');
+        else if (i === g) b.classList.add('wrong');
+      });
+    } else if (q.t === 'num') {
+      q.f.forEach((f, i) => { const el = $('#f' + i); el.disabled = true; el.classList.add(matchField(f, g[i]) ? 'right' : 'wrong'); });
+    } else if (q.t === 'text') {
+      const el = $('#t0'); el.disabled = true; el.classList.add(ok ? 'right' : 'wrong');
+    } else if (q.t === 'order') {
+      $('#ans').querySelectorAll('button.tile').forEach(b => { b.disabled = true; });
+      $('#line').classList.add(ok ? 'right' : 'wrong');
+    }
+  }
+
+  function next() {
+    const s = state.session; s.i++;
+    if (s.i >= s.qs.length) return renderResults();
+    renderQuiz();
+  }
+
+  /* ---------- экран: результат ---------- */
+  function renderResults() {
+    clearInterval(state.timer);
+    state.screen = 'results';
+    const s = state.session, n = s.results.length;
+    const okc = s.results.filter(r => r.ok).length, bad = n - okc;
+    const ratio = n ? okc / n : 0;
+    const msg = ratio >= 0.9 ? 'Отличный результат.' : ratio >= 0.7 ? 'Хорошо. Разбери ошибки, и будет ещё лучше.' : ratio >= 0.5 ? 'Неплохо. Повтори правила по ошибкам и попробуй ещё раз.' : 'Пока сложно. Начни с работы над ошибками, потом повтори тему.';
+    let byTopic = '';
+    if (s.mode === 'mock') {
+      const m = {};
+      s.results.forEach(r => { const t = m[r.q.topic] = m[r.q.topic] || { n: 0, ok: 0 }; t.n++; if (r.ok) t.ok++; });
+      byTopic = `<section class="card"><h2>По темам</h2><div class="bytopic">${Object.keys(m).map(id => {
+        const t = m[id], p = Math.round(t.ok / t.n * 100);
+        return `<div class="bt-row"><span>${topicById(id).title}</span><span class="meter ${p === 100 ? 'good' : p >= 50 ? 'mid' : 'low'}"><i style="width:${p}%"></i></span><b>${t.ok}/${t.n}</b></div>`;
+      }).join('')}</div></section>`;
+    }
+    const time = s.mode === 'mock' ? `<p class="took">Время: ${mmss(Math.floor((Date.now() - s.startedAt) / 1000))}</p>` : '';
+    const wrong = s.results.filter(r => !r.ok).map(r => `
+      <article class="mistake">
+        <div class="mq">${r.q.q}</div>
+        <p class="mine">Твой ответ: <span>${r.given}</span></p>
+        <p class="rightans">Правильно: <b>${correctText(r.q)}</b></p>
+        ${r.q.why ? `<p class="why">${r.q.why}</p>` : ''}
+      </article>`).join('');
+    app.innerHTML = `
+    <div class="quizbar"><button class="ghost" id="home">← К темам</button><span class="qtitle">${s.title}</span><span></span></div>
+    <main class="card resultcard">
+      <p class="rlabel">Результат</p>
+      <p class="score"><span>${okc}</span> из ${n}</p>
+      <p class="rmsg">${msg}</p>
+      ${time}
+      <div class="actions row">
+        ${bad ? `<button class="primary" id="fix">Работа над ошибками (${bad})</button>` : ''}
+        <button class="secondary" id="again">${s.mode === 'mock' ? 'Новый вариант' : 'Ещё раз'}</button>
+      </div>
+    </main>
+    ${byTopic}
+    ${bad ? `<section><h2 class="mh">Ошибки: ${bad} ${pluralTask(bad)}</h2>${wrong}</section>` : '<p class="allright">Ошибок нет.</p>'}`;
+    $('#home').onclick = renderHome;
+    $('#again').onclick = () => { if (s.mode === 'mock') startMock(); else if (s.mode === 'topic') { const id = s.qs[0].topic; startTopic(id); } else renderHome(); };
+    const fix = $('#fix'); if (fix) fix.onclick = startFix;
+    window.scrollTo(0, 0);
+  }
+
+  /* ---------- экран: письменная часть (английский) ---------- */
+  function renderWriting(topic) {
+    clearInterval(state.timer);
+    state.screen = 'writing';
+    const w = cfg.writing;
+    const t = topic || state.wTopic || w.topics[Math.floor(Math.random() * w.topics.length)];
+    state.wTopic = t;
+    app.innerHTML = `
+    <div class="quizbar"><button class="ghost" id="home">← К темам</button><span class="qtitle">Письменная часть</span><span></span></div>
+    <main class="card wcard">
+      <div class="wtop">
+        <label for="wsel" class="wl">Тема</label>
+        <select id="wsel" class="sel">${w.topics.map(x => `<option value="${esc(x.en)}"${x === t ? ' selected' : ''}>${esc(x.en)} — ${esc(x.ru)}</option>`).join('')}</select>
+        <button class="secondary" id="wrand">Случайная тема</button>
+      </div>
+      <h2 class="wprompt">Write 2–3 sentences about: <em>${esc(t.en)}</em></h2>
+      <div class="whints"><p class="wh">Полезные слова и фразы</p><ul>${t.hints.map(h => `<li>${esc(h)}</li>`).join('')}</ul></div>
+      <label for="wtext" class="wl">Твой текст</label>
+      <textarea id="wtext" class="wtext" rows="6" spellcheck="false" placeholder="Write here…"></textarea>
+      <p class="wcount" id="wcount" aria-live="polite">Предложений: 0 · слов: 0</p>
+      <div class="wcheck"><p class="wh">Проверь себя</p>${w.checks.map((c, i) => `<label class="chk"><input type="checkbox" id="c${i}"><span>${esc(c)}</span></label>`).join('')}</div>
+      <div class="actions row"><button class="secondary" id="wsample">Показать образец</button></div>
+      <div class="wsample" id="wsamplebox" hidden><p class="wh">Образец</p><p lang="en">${esc(t.sample)}</p><p class="wnote">Это пример. Твой текст может быть другим: главное, чтобы в нём не было ошибок.</p></div>
+    </main>`;
+    $('#home').onclick = renderHome;
+    $('#wsel').onchange = e => renderWriting(w.topics.find(x => x.en === e.target.value));
+    $('#wrand').onclick = () => { let n; do { n = w.topics[Math.floor(Math.random() * w.topics.length)]; } while (n === t && w.topics.length > 1); renderWriting(n); };
+    $('#wsample').onclick = () => { const b = $('#wsamplebox'); b.hidden = !b.hidden; $('#wsample').textContent = b.hidden ? 'Показать образец' : 'Скрыть образец'; };
+    $('#wtext').oninput = e => {
+      const v = e.target.value;
+      const sents = v.split(/[.!?]+/).filter(x => x.trim()).length;
+      const words = (v.trim().match(/\S+/g) || []).length;
+      $('#wcount').textContent = `Предложений: ${sents} · слов: ${words}`;
+    };
+    window.scrollTo(0, 0);
+  }
+
+  /* ---------- клавиатура ---------- */
+  document.addEventListener('keydown', e => {
+    if (state.screen !== 'quiz' || !state.session) return;
+    const s = state.session, q = s.qs[s.i];
+    if (e.key === 'Enter') {
+      const a = document.activeElement;
+      if (a && a.id === 'quit') return;
+      if (a && a.tagName === 'BUTTON' && a.id !== 'go' && s.phase === 'answer' && q.t !== 'choice') return;
+      if (a && a.classList && a.classList.contains('in') && s.phase === 'answer') {
+        const ins = [...document.querySelectorAll('.in')], i = ins.indexOf(a);
+        if (i >= 0 && i < ins.length - 1) { e.preventDefault(); ins[i + 1].focus(); return; }
+      }
+      if (a && a.classList && a.classList.contains('opt')) { e.preventDefault(); }
+      e.preventDefault(); submit();
+    } else if (q.t === 'choice' && s.phase === 'answer' && /^[1-9]$/.test(e.key) && !(document.activeElement && document.activeElement.tagName === 'INPUT')) {
+      const b = document.querySelectorAll('.opt')[Number(e.key) - 1]; if (b) b.click();
+    }
+  });
+
+  window.__trainerState = state;
+  renderHome();
+})();
+
+</script>
+<script>if('serviceWorker' in navigator){window.addEventListener('load',function(){navigator.serviceWorker.register('sw.js').catch(function(){});});}</script>
+</body>
+</html>

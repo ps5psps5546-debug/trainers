@@ -1,0 +1,1291 @@
+<!DOCTYPE html>
+<html lang="ru">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Русский язык 5 класс</title>
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Caveat:wght@600;700&family=Golos+Text:wght@400;500;600&display=swap" rel="stylesheet">
+<style>
+/* Тетрадь в клетку: бумага, синяя паста, красная учительская ручка */
+:root {
+  --paper: #fbfaf5;
+  --grid: #dbe4ee;
+  --ink: #1b2233;
+  --muted: #586275;
+  --card: #ffffff;
+  --line: #cdd5e1;
+  --accent: #2f54d4;
+  --accent-ink: #ffffff;
+  --accent-soft: #e8edfc;
+  --good: #1b8750;
+  --good-soft: #e1f4ea;
+  --bad: #c9392b;
+  --bad-soft: #fbe6e3;
+  --warn: #b7791f;
+  --shadow: 4px 4px 0 var(--line);
+  --font-body: 'Golos Text', 'Segoe UI', system-ui, -apple-system, Roboto, Arial, sans-serif;
+  --font-display: 'Caveat', 'Segoe Print', 'Comic Sans MS', cursive;
+  color-scheme: light;
+}
+@media (prefers-color-scheme: dark) {
+  :root:not([data-theme="light"]) {
+    --paper: #161a23; --grid: #212836; --ink: #e9edf5; --muted: #a0aabd; --card: #1d2331; --line: #333c50;
+    --good: #4cc489; --good-soft: #17352a; --bad: #ff8a7a; --bad-soft: #3b1f1c; --warn: #e6b04a; color-scheme: dark;
+  }
+}
+:root[data-theme="dark"] {
+  --paper: #161a23; --grid: #212836; --ink: #e9edf5; --muted: #a0aabd; --card: #1d2331; --line: #333c50;
+  --good: #4cc489; --good-soft: #17352a; --bad: #ff8a7a; --bad-soft: #3b1f1c; --warn: #e6b04a; color-scheme: dark;
+}
+
+* { box-sizing: border-box; }
+html { -webkit-text-size-adjust: 100%; }
+body {
+  margin: 0; min-height: 100%;
+  background-color: var(--paper);
+  background-image: linear-gradient(var(--grid) 1px, transparent 1px), linear-gradient(90deg, var(--grid) 1px, transparent 1px);
+  background-size: 24px 24px;
+  color: var(--ink);
+  font-family: var(--font-body); font-size: 17px; line-height: 1.5;
+  font-variant-numeric: tabular-nums;
+}
+#app { max-width: 880px; margin: 0 auto; padding: 24px 16px 64px; }
+h1, h2, p { margin: 0; }
+button { font: inherit; color: inherit; }
+:focus-visible { outline: 3px solid var(--accent); outline-offset: 2px; }
+
+/* ---- главная ---- */
+.hero { padding: 12px 0 20px; }
+.kicker { font-size: 13px; letter-spacing: .08em; text-transform: uppercase; color: var(--accent); font-weight: 600; }
+h1 { font-family: var(--font-display); font-size: clamp(46px, 9vw, 76px); line-height: 1; font-weight: 700; margin: 6px 0 10px; color: var(--ink); text-wrap: balance; }
+.lead { max-width: 62ch; color: var(--muted); font-size: 18px; }
+h2 { font-size: 20px; line-height: 1.25; text-wrap: balance; }
+
+.card { background: var(--card); border: 2px solid var(--ink); border-radius: 12px; box-shadow: var(--shadow); padding: 20px; }
+.mock { display: flex; gap: 20px; align-items: center; justify-content: space-between; margin-bottom: 16px; border-color: var(--accent); }
+.mock h2 { color: var(--accent); }
+.mock p { color: var(--muted); margin-top: 4px; max-width: 52ch; }
+.mock.alt { border-style: dashed; }
+
+button.primary, button.secondary {
+  font-weight: 600; cursor: pointer; border-radius: 10px; padding: 12px 22px; border: 2px solid var(--accent);
+  min-height: 48px; transition: transform .08s ease;
+}
+button.primary { background: var(--accent); color: var(--accent-ink); box-shadow: 0 3px 0 rgba(0,0,0,.28); }
+button.primary:active { transform: translateY(2px); box-shadow: 0 1px 0 rgba(0,0,0,.28); }
+button.secondary { background: var(--card); color: var(--accent); }
+button.secondary:active { transform: translateY(1px); }
+button.big { padding: 14px 26px; font-size: 18px; white-space: nowrap; }
+button.ghost { background: none; border: none; cursor: pointer; padding: 8px 4px; color: var(--muted); font-weight: 500; min-height: 44px; }
+button.ghost:hover { color: var(--ink); }
+button.link { background: none; border: none; cursor: pointer; color: var(--accent); text-decoration: underline; padding: 4px; }
+
+.tools { display: flex; align-items: center; justify-content: space-between; gap: 12px; flex-wrap: wrap; margin: 28px 0 12px; }
+.count { display: flex; align-items: center; gap: 10px; color: var(--muted); font-size: 15px; }
+.ctrls { display: flex; flex-wrap: wrap; gap: 10px 22px; align-items: center; }
+.seg.lv { padding: 8px 14px; }
+.segs { display: inline-flex; border: 2px solid var(--ink); border-radius: 10px; overflow: hidden; background: var(--card); }
+.seg { background: none; border: none; padding: 8px 16px; cursor: pointer; font-weight: 600; min-width: 48px; min-height: 40px; }
+.seg + .seg { border-left: 2px solid var(--ink); }
+.seg.on { background: var(--accent); color: var(--accent-ink); }
+
+.topics { display: grid; grid-template-columns: repeat(auto-fill, minmax(min(100%, 380px), 1fr)); gap: 12px; }
+.topic {
+  display: grid; grid-template-columns: 34px 1fr; grid-template-areas: "no body" "no meter"; gap: 4px 12px; text-align: left; cursor: pointer;
+  background: var(--card); border: 2px solid var(--line); border-radius: 12px; padding: 14px 14px 12px; transition: border-color .12s, transform .12s;
+}
+.topic:hover { border-color: var(--accent); transform: translateY(-1px); }
+.t-no { grid-area: no; font-family: var(--font-display); font-size: 30px; line-height: 1; color: var(--accent); font-weight: 700; padding-top: 2px; }
+.t-body { grid-area: body; display: flex; flex-direction: column; gap: 2px; }
+.t-title { font-weight: 600; line-height: 1.3; }
+.t-desc { color: var(--muted); font-size: 14.5px; line-height: 1.4; }
+.t-meter { grid-area: meter; display: flex; align-items: center; gap: 10px; margin-top: 6px; }
+.t-stat { font-size: 13px; color: var(--muted); white-space: nowrap; min-width: 78px; text-align: right; }
+.meter { flex: 1; height: 8px; border-radius: 99px; background: var(--grid); overflow: hidden; display: block; }
+.meter i { display: block; height: 100%; background: var(--accent); border-radius: 99px; }
+.topic.good .meter i, .meter.good i { background: var(--good); }
+.topic.mid .meter i, .meter.mid i { background: var(--warn); }
+.topic.low .meter i, .meter.low i { background: var(--bad); }
+
+.foot { margin-top: 32px; color: var(--muted); font-size: 14.5px; display: grid; gap: 8px; max-width: 70ch; }
+
+/* ---- задание ---- */
+.quizbar { display: flex; align-items: center; justify-content: space-between; gap: 12px; margin-bottom: 8px; }
+.qtitle { font-weight: 600; text-align: center; flex: 1; font-size: 15px; color: var(--muted); }
+.timer { font-variant-numeric: tabular-nums; font-weight: 600; color: var(--accent); min-width: 56px; text-align: right; }
+.progress { height: 10px; background: var(--card); border: 2px solid var(--ink); border-radius: 99px; overflow: hidden; margin-bottom: 16px; }
+.progress i { display: block; height: 100%; background: var(--accent); transition: width .25s ease; }
+.qcard { padding: 22px 20px 20px; }
+.qnum { font-size: 13px; letter-spacing: .04em; text-transform: uppercase; color: var(--muted); font-weight: 600; margin-bottom: 10px; }
+.qtopic { text-transform: none; letter-spacing: 0; font-weight: 500; }
+.lvtag { margin-left: 10px; text-transform: none; letter-spacing: 0; font-size: 12.5px; font-weight: 600; color: var(--accent); background: var(--accent-soft); border-radius: 99px; padding: 2px 10px; }
+.in.wide { width: min(100%, 420px); }
+.qtext { font-size: 21px; line-height: 1.5; margin-bottom: 18px; overflow-wrap: anywhere; }
+.qtext .word { font-size: 34px; font-weight: 600; letter-spacing: .04em; margin: 4px 0 8px; display: block; }
+.qtext .gapbox { display: inline-block; min-width: 1.1em; text-align: center; border-bottom: 3px solid var(--accent); color: var(--accent); margin: 0 1px; }
+.qtext .sub { display: block; font-size: 16px; color: var(--muted); margin-top: 4px; }
+.qtext .blank { display: inline-block; min-width: 3.2em; border-bottom: 2px solid var(--ink); }
+.qtext .clockq { display: flex; justify-content: center; margin: 0 0 10px; }
+.qtext .clockq svg { width: 190px; height: 190px; }
+.clk-face { fill: var(--card); stroke: var(--ink); stroke-width: 3; }
+.clk-tick { stroke: var(--ink); stroke-linecap: round; }
+.clk-num { fill: var(--ink); font-size: 11px; font-weight: 600; text-anchor: middle; dominant-baseline: central; font-family: var(--font-body); }
+.clk-h { stroke: var(--ink); stroke-width: 5; stroke-linecap: round; }
+.clk-m { stroke: var(--accent); stroke-width: 3; stroke-linecap: round; }
+.clk-c { fill: var(--ink); }
+
+.frac { display: inline-flex; flex-direction: column; align-items: center; vertical-align: middle; margin: 0 .2em; line-height: 1.15; font-size: .92em; }
+.frac > span:first-child { border-bottom: 2px solid currentColor; padding: 0 .3em; }
+
+.opts { display: grid; gap: 10px; }
+.opt { display: flex; align-items: center; gap: 12px; width: 100%; text-align: left; background: var(--card); border: 2px solid var(--line); border-radius: 10px; padding: 12px 14px; cursor: pointer; min-height: 52px; font-size: 19px; transition: border-color .1s, background .1s; }
+.opt:hover:not(:disabled) { border-color: var(--accent); }
+.opt .key { flex: none; display: grid; place-items: center; width: 28px; height: 28px; border-radius: 8px; border: 2px solid var(--line); font-size: 14px; font-weight: 600; color: var(--muted); }
+.opt.sel { border-color: var(--accent); background: var(--accent-soft); }
+.opt.sel .key { background: var(--accent); border-color: var(--accent); color: var(--accent-ink); }
+.opt.right { border-color: var(--good); background: var(--good-soft); }
+.opt.right .key { background: var(--good); border-color: var(--good); color: #fff; }
+.opt.wrong { border-color: var(--bad); background: var(--bad-soft); }
+.opt.wrong .key { background: var(--bad); border-color: var(--bad); color: #fff; }
+.opt:disabled { cursor: default; color: var(--ink); }
+
+.fields { display: flex; flex-wrap: wrap; gap: 14px 22px; }
+.field { display: inline-flex; align-items: center; gap: 8px; font-size: 19px; flex-wrap: wrap; }
+.fl { color: var(--muted); font-size: 16px; }
+.fs { color: var(--muted); }
+.in { font: inherit; font-size: 22px; font-weight: 600; width: 190px; max-width: 100%; padding: 10px 12px; border: 2px solid var(--ink); border-radius: 10px; background: var(--card); color: var(--ink); font-variant-numeric: tabular-nums; }
+.in::placeholder { color: var(--muted); font-weight: 400; }
+.in:focus { border-color: var(--accent); outline: 3px solid var(--accent-soft); outline-offset: 0; }
+.in.right { border-color: var(--good); background: var(--good-soft); }
+.in.wrong { border-color: var(--bad); background: var(--bad-soft); }
+
+.order { display: grid; gap: 14px; }
+.line { min-height: 58px; display: flex; flex-wrap: wrap; gap: 8px; padding: 10px; border: 2px dashed var(--line); border-radius: 10px; align-content: flex-start; }
+.line.right { border-color: var(--good); background: var(--good-soft); border-style: solid; }
+.line.wrong { border-color: var(--bad); background: var(--bad-soft); border-style: solid; }
+.bank { display: flex; flex-wrap: wrap; gap: 8px; }
+.tile { font-size: 19px; padding: 8px 14px; border-radius: 10px; border: 2px solid var(--ink); background: var(--card); cursor: pointer; min-height: 44px; box-shadow: 0 2px 0 var(--line); }
+.tile.ghosted { border-style: dashed; border-color: var(--line); color: transparent; box-shadow: none; cursor: default; user-select: none; }
+.tile.in-line { border-color: var(--accent); background: var(--accent-soft); }
+.tile:disabled { cursor: default; }
+
+.fb { margin-top: 18px; padding: 14px 16px; border-radius: 10px; border: 2px solid var(--line); }
+.fb.ok { border-color: var(--good); background: var(--good-soft); }
+.fb.bad { border-color: var(--bad); background: var(--bad-soft); }
+.fb.hint { color: var(--muted); }
+.verdict { font-family: var(--font-display); font-size: 30px; font-weight: 700; line-height: 1.1; }
+.fb.ok .verdict { color: var(--good); }
+.fb.bad .verdict { color: var(--bad); }
+.rline { margin-top: 4px; }
+.why { margin-top: 6px; color: var(--ink); font-size: 16.5px; }
+.actions { margin-top: 20px; display: flex; gap: 12px; flex-wrap: wrap; }
+.actions .primary { min-width: 160px; }
+
+/* ---- результат ---- */
+.resultcard { text-align: center; padding: 28px 20px; margin-top: 8px; }
+.rlabel { font-size: 13px; letter-spacing: .08em; text-transform: uppercase; color: var(--muted); font-weight: 600; }
+.score { font-family: var(--font-display); font-size: 40px; font-weight: 700; color: var(--muted); line-height: 1.1; }
+.score span { font-size: clamp(88px, 22vw, 132px); color: var(--accent); line-height: .95; }
+.rmsg { font-size: 19px; margin-top: 6px; }
+.took { color: var(--muted); margin-top: 6px; }
+.actions.row { justify-content: center; }
+.card + .card, .resultcard + .card { margin-top: 16px; }
+.bytopic { display: grid; gap: 10px; margin-top: 12px; }
+.bt-row { display: grid; grid-template-columns: minmax(0, 1.4fr) minmax(70px, 1fr) 44px; gap: 12px; align-items: center; font-size: 15.5px; }
+.bt-row b { text-align: right; }
+.mh { margin: 28px 0 12px; }
+.mistake { background: var(--card); border: 2px solid var(--line); border-left: 6px solid var(--bad); border-radius: 10px; padding: 14px 16px; margin-bottom: 12px; }
+.mistake .mq { font-size: 18px; margin-bottom: 8px; overflow-wrap: anywhere; }
+.mistake .mq .clockq svg { width: 120px; height: 120px; }
+.mistake .mq .word { font-size: 26px; display: block; font-weight: 600; }
+.mistake .mq .gapbox { border-bottom: 3px solid var(--accent); color: var(--accent); display: inline-block; min-width: 1em; text-align: center; }
+.mine span { color: var(--bad); font-weight: 600; }
+.rightans b { color: var(--good); }
+.allright { margin-top: 24px; text-align: center; font-family: var(--font-display); font-size: 32px; color: var(--good); }
+
+/* ---- письменная часть ---- */
+.wcard { display: grid; gap: 14px; }
+.wtop { display: flex; flex-wrap: wrap; gap: 10px; align-items: center; }
+.wl, .wh { font-weight: 600; font-size: 14px; letter-spacing: .04em; text-transform: uppercase; color: var(--muted); }
+.sel { font: inherit; padding: 10px 12px; border: 2px solid var(--ink); border-radius: 10px; background: var(--card); color: var(--ink); min-height: 48px; flex: 1; min-width: 200px; }
+.wprompt { font-size: 24px; }
+.wprompt em { font-style: normal; color: var(--accent); font-family: var(--font-display); font-size: 34px; }
+.whints ul { margin: 8px 0 0; padding: 0; list-style: none; display: flex; flex-wrap: wrap; gap: 8px; }
+.whints li { background: var(--accent-soft); border-radius: 8px; padding: 6px 10px; font-size: 15.5px; }
+.wtext { font: inherit; font-size: 19px; line-height: 1.6; padding: 12px 14px; border: 2px solid var(--ink); border-radius: 10px; background: var(--card); color: var(--ink); width: 100%; resize: vertical; min-height: 150px; }
+.wtext:focus { border-color: var(--accent); outline: 3px solid var(--accent-soft); outline-offset: 0; }
+.wcount { color: var(--muted); font-size: 14.5px; margin-top: -6px; }
+.wcheck { display: grid; gap: 4px; }
+.chk { display: flex; gap: 10px; align-items: flex-start; padding: 6px 0; cursor: pointer; }
+.chk input { width: 22px; height: 22px; margin-top: 2px; accent-color: var(--accent); flex: none; }
+.wsample { border-left: 6px solid var(--accent); background: var(--accent-soft); border-radius: 10px; padding: 14px 16px; display: grid; gap: 6px; font-size: 18px; }
+.wnote { font-size: 14.5px; color: var(--muted); }
+
+@media (max-width: 560px) {
+  body { font-size: 16.5px; }
+  .mock { flex-direction: column; align-items: stretch; }
+  .mock button { width: 100%; }
+  .qtext { font-size: 19px; }
+  .qtext .word { font-size: 30px; }
+  .in { width: 100%; }
+  .field { width: 100%; }
+  .actions .primary { width: 100%; }
+  .bt-row { grid-template-columns: 1fr 70px 40px; font-size: 14.5px; }
+}
+@media (prefers-reduced-motion: reduce) { * { transition: none !important; } .progress i { transition: none; } }
+
+.word.inl{display:inline;font-size:inherit;font-family:inherit;padding:0;background:none}
+
+:root { --accent: #0e7c86; --accent-soft: #e0f3f4; }
+@media (prefers-color-scheme: dark) { :root:not([data-theme="light"]) { --accent: #4cc7d1; --accent-soft: #16373a; --accent-ink: #10131a; } }
+:root[data-theme="dark"] { --accent: #4cc7d1; --accent-soft: #16373a; --accent-ink: #10131a; }
+</style>
+<link rel="manifest" href="manifest.webmanifest">
+<meta name="theme-color" content="#0e7c86">
+<meta name="mobile-web-app-capable" content="yes"><meta name="apple-mobile-web-app-capable" content="yes">
+<meta name="apple-mobile-web-app-title" content="Русский 5">
+<link rel="icon" href="icon-192.png"><link rel="apple-touch-icon" href="icon-192.png">
+</head>
+<body>
+<div id="app"></div>
+<script>
+(function () {
+  const A = '́'; // знак ударения
+  const ac = s => s.replace(/\*/g, A);
+  const R = (a, b) => Math.floor(Math.random() * (b - a + 1)) + a;
+  const P = a => a[R(0, a.length - 1)];
+  const sh = a => { a = a.slice(); for (let i = a.length - 1; i > 0; i--) { const j = R(0, i); [a[i], a[j]] = [a[j], a[i]]; } return a; };
+  const cap1 = s => s[0].toUpperCase() + s.slice(1);
+  const H = q => Object.assign(q, { lv: 2 });
+  const GAP = '<span class="gapbox">…</span>';
+
+  /* ---------- конструкторы заданий ---------- */
+  const gapQ = (w, sub) => `<span class="word">${w.replace('_', GAP)}</span><span class="sub">${sub}</span>`;
+  /* строка с пропуском: слово, верная буква, неверная буква, проверочное слово, подсказка по смыслу (если вторая буква тоже даёт слово) */
+  const row = (w, ok, bad, proof, clue) => ({ w, ok, bad, proof, clue });
+  const rowQ = (r, why) => ({
+    t: 'choice',
+    q: gapQ(r.w, 'Какую букву нужно вставить?' + (r.clue ? ` <i>Подсказка: ${r.clue}.</i>` : '')),
+    opts: [r.ok, r.bad], a: 0, keep: false, why, row: r
+  });
+  const full = r => r.w.replace('_', r.ok);
+  const spell = (ok, bad, why, lead) => ({ t: 'choice', q: lead || 'Выбери правильное написание.', opts: [ok].concat(bad), a: 0, why });
+  const sent = (s, ok, bad, why) => ({ t: 'choice', q: s.replace('___', '<span class="blank">&nbsp;</span>'), opts: [ok].concat(bad), a: 0, why });
+  const txt = (q, a, why, ph) => ({ t: 'text', q, a: [].concat(a), ph: ph || 'Запиши слово', why });
+
+  /* ---------- 1. безударные гласные в корне ---------- */
+  const V = [
+    row('з_мля', 'е', 'и', 'зе*мли'), row('тр_ва', 'а', 'о', 'тра*вы'), row('ст_на', 'е', 'и', 'сте*ны'),
+    row('гл_за', 'а', 'о', 'глаз'), row('зв_зда', 'е', 'и', 'звёзды'), row('гн_здо', 'е', 'и', 'гнёзда'),
+    row('сн_га', 'е', 'и', 'снег'), row('ч_сы', 'а', 'о', 'час'), row('в_сы', 'е', 'и', 'вес'),
+    row('л_сток', 'и', 'е', 'лист'), row('п_сьмо', 'и', 'е', 'пи*сьма'), row('з_лёный', 'е', 'и', 'зе*лень'),
+    row('б_гать', 'е', 'и', 'бег'), row('з_лотой', 'о', 'а', 'зо*лото'), row('л_сной', 'е', 'и', 'лес'),
+    row('в_тер', 'е', 'и', 'ве*тры'), row('с_стра', 'е', 'и', 'се*стры'), row('в_сна', 'е', 'и', 'вёсны'),
+    row('г_ра', 'о', 'а', 'го*ры'), row('п_ле', 'о', 'а', 'по*ля'), row('ж_вой', 'и', 'е', 'жи*вы'),
+    row('б_лый', 'е', 'и', 'бе*лы'), row('сл_за', 'е', 'и', 'слёзы'), row('г_лубой', 'о', 'а', 'го*лубь'),
+    row('к_рмить', 'о', 'а', 'ко*рм'), row('пл_чо', 'е', 'и', 'пле*чи'), row('в_сёлый', 'е', 'и', 'ве*село'),
+    row('ш_роко', 'и', 'е', 'ши*рь'), row('ч_стота', 'и', 'е', 'чи*сто'), row('т_пло', 'е', 'и', 'те*плый'),
+    row('х_лодный', 'о', 'а', 'хо*лод'), row('гр_мкий', 'о', 'а', 'гро*мко'), row('ск_кать', 'а', 'о', 'ска*чет'),
+    row('сп_шить', 'е', 'и', 'спе*шка'), row('в_лна', 'о', 'а', 'во*лны'),
+    row('пл_кать', 'а', 'о', 'пла*чет'),
+    /* вторая буква тоже даёт слово, поэтому нужна подсказка */
+    row('с_ды', 'а', 'о', 'сад', 'там растут яблони и груши'),
+    row('л_са', 'е', 'и', 'лес', 'в них растут деревья и грибы'),
+    row('л_са', 'и', 'е', 'ли*сы', 'рыжий хитрый зверь с пушистым хвостом'),
+    row('н_ги', 'о', 'а', 'но*га', 'ими ходят'),
+    row('гр_бы', 'и', 'а', 'гриб', 'растут в лесу, их кладут в корзину'),
+    row('р_ка', 'е', 'у', 'ре*ки', 'в ней течёт вода'),
+    row('р_ка', 'у', 'о', 'ру*ки', 'ею берут предметы'),
+    row('м_рской', 'о', 'и', 'мо*ре', 'связанный с морем'),
+    row('гр_за', 'о', 'е', 'гро*зы', 'гром и молния'),
+    row('в_да', 'о', 'е', 'во*ды', 'её пьют и в ней купаются'),
+    row('с_дой', 'е', 'о', 'се*дина', 'про человека с белыми волосами'),
+    row('с_рый', 'е', 'и', 'се*ренький', 'цвет волка'),
+    row('т_чение', 'е', 'и', 'те*чь', 'движение воды в реке'),
+    row('кр_пить', 'е', 'о', 'кре*пкий', 'делать прочным, прикреплять')
+  ];
+  const vowelsRows = V.filter((r, i) => V.findIndex(x => x.w === r.w && x.ok === r.ok) === i);
+  const vowelWhy = r => `Проверочное слово: ${ac(r.proof)}. Под ударением слышно «${r.ok}», значит, пишем «${r.ok}»: ${full(r)}.`;
+  const t1 = vowelsRows.map(r => rowQ(r, vowelWhy(r)));
+  /* повышенный уровень: два пропуска, ряды слов, поиск ошибки */
+  const two = (mask, ans, why) => H(txt(`Вставь пропущенные буквы и запиши слово целиком: <span class="word">${mask.replace(/_/g, GAP)}</span>`, ans, why));
+  t1.push(
+    two('в_д_пад', 'водопад', 'Вода́, па́дать: водопа́д. Соединительная гласная «о» ставится между корнями.'),
+    two('сн_г_пад', 'снегопад', 'Снег, па́дать: снегопад. Соединительная гласная «о».'),
+    two('л_ст_пад', 'листопад', 'Лист, па́дать: листопад.'),
+    two('п_р_возчик', 'перевозчик', 'Приставка пере- (пере́дать, пере́йти) и корень воз (вёз, везти́).'),
+    two('в_л_сипед', 'велосипед', 'Слово иностранного происхождения, проверить правилом нельзя: велосипе́д. Его надо запомнить.'),
+    two('ст_р_жить', 'сторожить', 'Корень сторож-: сто́рож, сторожи́ть.'),
+    two('с_д_вод', 'садовод', 'Сад, води́ть: садово́д. Оба корня проверяются: с[а]д — сады́, в[о]д — водить.'),
+    two('п_л_вина', 'половина', 'Корень пол-: полови́на, по́лы. Пишем «о».'),
+    H({ t: 'choice', q: 'В каком слове безударная гласная в корне НЕ проверяется ударением?', opts: ['корова', 'трава', 'вода', 'земля'], a: 0, why: 'В слове «корова» безударную «о» надо запомнить (словарное слово). В остальных словах гласную проверяем ударением: тра́вы, во́ды, зе́мли.' }),
+    H({ t: 'choice', q: 'В каком ряду во всех словах пропущена буква «е»?', opts: ['з_мля, в_сна, л_сной', 'г_ра, п_ле, в_да', 'тр_ва, гл_за, ч_сы', 'ж_вой, п_сьмо, л_сток'].map(s => s.replace(/_/g, '…')), a: 0, why: 'Проверяем: зе́мли, вёсны, лес. В остальных рядах пропущены «о», «а» или «и».' }),
+    H({ t: 'choice', q: 'В каком ряду во всех словах пропущена буква «и»?', opts: ['ж_вой, п_сьмо, л_сток', 'з_мля, в_сна, л_сной', 'г_ра, п_ле, х_лодный', 'тр_ва, гл_за, ч_сы'].map(s => s.replace(/_/g, '…')), a: 0, why: 'Проверяем: жи́вы, пи́сьма, лист. В остальных рядах пропущены «е», «о» или «а».' }),
+    H({ t: 'choice', q: 'В каком ряду во всех словах пропущена буква «а»?', opts: ['тр_ва, гл_за, ч_сы', 'г_ра, п_ле, в_да', 'з_мля, в_сна, б_лый', 'ж_вой, п_сьмо, ш_роко'].map(s => s.replace(/_/g, '…')), a: 0, why: 'Проверяем: тра́вы, глаз, час. В остальных рядах пропущены «о», «е» или «и».' }),
+    H({ t: 'choice', q: 'В каком слове допущена ошибка?', opts: ['травинка', 'гнездо', 'зелёный', 'ветир'].map(w => w), a: 3, why: 'Правильно: ве́тер. Проверочное слово: ве́тры.' })
+  );
+  const oddLetter = (rows, kind) => {
+    const clean = rows.filter(r => !r.clue);
+    const L = P([...new Set(clean.map(r => r.ok))]);
+    const yes = P(clean.filter(r => r.ok === L));
+    const used = new Set([yes.w]);
+    const no = []; sh(clean.filter(r => r.ok !== L)).forEach(r => { if (no.length < 3 && !used.has(r.w)) { used.add(r.w); no.push(r); } });
+    if (no.length < 3) return null;
+    const opts = sh([yes].concat(no));
+    return {
+      t: 'choice', lv: 2, keep: false,
+      q: `В каком слове на месте пропуска пишется буква «${L}»?`,
+      opts: opts.map(r => r.w.replace('_', '…')), a: opts.indexOf(yes),
+      why: opts.map(r => `${full(r)} (${ac(r.proof)})`).join('; ') + `. Только в слове «${full(yes)}» пишется «${L}».`
+    };
+  };
+
+  /* ---------- 2. парные согласные ---------- */
+  const C = [
+    row('ду_', 'б', 'п', 'ду*бы'), row('моро_', 'з', 'с', 'моро*зы'), row('сне_', 'г', 'к', 'снега*'),
+    row('хле_', 'б', 'п', 'хлеба*'), row('са_', 'д', 'т', 'сады*'), row('зу_', 'б', 'п', 'зу*бы'),
+    row('кру_', 'г', 'к', 'круги*'), row('пиро_', 'г', 'к', 'пироги*'), row('но_', 'ж', 'ш', 'но*жик'),
+    row('у_ка', 'т', 'д', 'у*точка'), row('ска_ка', 'з', 'с', 'ска*зочный'), row('про_ьба', 'с', 'з', 'проси*ть'),
+    row('шка_', 'ф', 'в', 'шка*фы'), row('сугро_', 'б', 'п', 'сугро*бы'), row('доро_ка', 'ж', 'ш', 'доро*жечка'),
+    row('ги_кий', 'б', 'п', 'ги*бок'), row('сла_кий', 'д', 'т', 'сла*док'), row('у_кий', 'з', 'с', 'у*зок'),
+    row('во_душный', 'з', 'с', 'во*здух'), row('ни_кий', 'з', 'с', 'ни*зко'), row('ре_кий', 'з', 'с', 'ре*зок'),
+    row('бере_', 'г', 'к', 'берега*'), row('ла_ка', 'в', 'ф', 'ла*вочка'),
+    row('зага_ка', 'д', 'т', 'зага*дочный'), row('ни_ка', 'т', 'д', 'ни*точка'),
+    row('ло_ка', 'д', 'т', 'ло*дочка', 'плавает по воде'),
+    row('ло_ка', 'ж', 'ш', 'ло*жечка', 'ею едят суп'),
+    row('ко_ка', 'ш', 'ж', 'ко*шечка', 'домашнее животное, которое мяукает'),
+    row('лё_', 'д', 'т', 'льда', 'замёрзшая вода'),
+    row('гри_', 'б', 'п', 'грибы*', 'растёт в лесу, его кладут в корзину'),
+    row('лу_', 'г', 'к', 'луга*', 'большая поляна с травой, где пасут коров'),
+    row('лу_', 'к', 'г', 'лу*чок', 'овощ, от которого плачут'),
+    row('ро_', 'г', 'к', 'рога*', 'у оленя на голове'),
+    row('за_ор', 'б', 'п', 'за*боры', 'ограда вокруг дома'),
+    row('гла_', 'з', 'с', 'глаза*', 'орган зрения'),
+    row('ко_', 'т', 'д', 'ко*тик', 'домашнее животное'),
+    row('пру_', 'д', 'т', 'пруды*', 'небольшой водоём'),
+    row('мя_кий', 'г', 'к', 'мя*гче'), row('лё_кий', 'г', 'х', 'легко*')
+  ];
+  const consRows = C.filter((r, i) => C.findIndex(x => x.w === r.w && x.ok === r.ok) === i);
+  const consWhy = r => `Проверочное слово: ${ac(r.proof)}. Перед гласной слышно «${r.ok}», значит, пишем «${r.ok}»: ${full(r)}.`;
+  const t2 = consRows.map(r => rowQ(r, consWhy(r)));
+  t2.push(
+    H(txt('Вставь пропущенную букву и запиши слово: <span class="word">ска…ка</span> (то, что читают детям на ночь)', 'сказка', 'Слово «сказка»: ска́зочный. Пишем «з», а не «с».')),
+    H(txt('Запиши слово по определению, пропущена одна буква: <span class="word">за…ор</span> (ограда вокруг участка)', 'забор', 'Проверочное слово: за́боры. Пишем «б».')),
+    H(txt('Запиши слово по определению, пропущена одна буква: <span class="word">сугро…</span> (снежный холм)', 'сугроб', 'Проверочное слово: сугро́бы. Пишем «б».')),
+    H(txt('Запиши слово по определению, пропущена одна буква: <span class="word">мя…кий</span> (противоположное по смыслу слову «жёсткий»)', 'мягкий', 'Проверочное слово: мя́гче, мя́гок. Пишем «г».')),
+    H(txt('Запиши слово по определению: <span class="word">ле…кий</span> (противоположное по смыслу слову «тяжёлый»)', 'лёгкий', 'Проверочное слово: легка́, лёгок. Пишем «г», хотя слышится [х].')),
+    H({ t: 'choice', q: 'В каком ряду во всех словах пропущена буква «з»?', opts: ['ни_кий, у_кий, ска_ка', 'ду_, зу_, хле_', 'сне_, кру_, бере_', 'ло_ка, доро_ка, ни_ка'].map(s => s.replace(/_/g, '…')), a: 0, why: 'Проверяем: ни́зко, у́зок, ска́зочный. В остальных рядах пропущены «б», «д», «п», «г».' }),
+    H({ t: 'choice', q: 'В каком ряду во всех словах пропущена буква «д»?', opts: ['са_, пру_, сла_кий', 'ду_, зу_, хле_', 'сне_, кру_, бере_', 'ни_кий, у_кий, во_душный'].map(s => s.replace(/_/g, '…')), a: 0, why: 'Проверяем: сады́, пруды́, сла́док. В остальных рядах пропущены «б», «г», «з».' }),
+    H({ t: 'choice', q: 'В каком слове допущена ошибка?', opts: ['дуп', 'хлеб', 'снег', 'сугроб'], a: 0, why: 'Правильно: дуб. Проверочное слово: ду́бы. Остальные слова написаны верно.' }),
+    H({ t: 'choice', q: 'В каком слове на конце пишется «в», хотя слышится [ф]?', opts: ['ров', 'шкаф', 'тариф', 'жираф'], a: 0, why: 'Проверочное слово для «ров» — рвы́: пишем «в». В словах шкаф, тариф, жираф пишем «ф»: шкафы́, тарифы́, жирафы́.' })
+  );
+  const oddCons = rows => {
+    const clean = rows.filter(r => !r.clue);
+    const L = P([...new Set(clean.map(r => r.ok))]);
+    const yes = P(clean.filter(r => r.ok === L));
+    const used = new Set([yes.w]); const no = [];
+    sh(clean.filter(r => r.ok !== L)).forEach(r => { if (no.length < 3 && !used.has(r.w)) { used.add(r.w); no.push(r); } });
+    if (no.length < 3) return null;
+    const opts = sh([yes].concat(no));
+    return { t: 'choice', lv: 2, keep: false, q: `В каком слове на месте пропуска пишется буква «${L}»?`, opts: opts.map(r => r.w.replace('_', '…')), a: opts.indexOf(yes), why: opts.map(r => `${full(r)} (${ac(r.proof)})`).join('; ') + `. Только в слове «${full(yes)}» пишется «${L}».` };
+  };
+
+  /* ---------- 3. непроизносимые согласные ---------- */
+  const sil = (ok, bad, proof, tail) => spell(ok, bad, `Проверочное слово: ${ac(proof)}. ${tail}`);
+  const t3 = [
+    sil('солнце', ['сонце', 'солце'], 'со*лнечный', 'Буква «л» есть, хоть её и не слышно.'),
+    sil('сердце', ['серце', 'сердьце'], 'серде*чный', 'Буква «д» есть, хоть её и не слышно.'),
+    sil('радостный', ['радосный', 'ратостный'], 'ра*дость', 'Пишем «т»: радостный.'),
+    sil('честный', ['чесный', 'честьный'], 'честь', 'Пишем «т»: честный.'),
+    sil('местный', ['месный', 'мэстный'], 'ме*сто', 'Пишем «т»: местный.'),
+    sil('грустный', ['грусный', 'грустьный'], 'грусть', 'Пишем «т»: грустный.'),
+    sil('известный', ['извесный', 'изветный'], 'весть', 'Пишем «т»: известный.'),
+    sil('поздний', ['позний', 'позный'], 'по*здно', 'Пишем «д»: поздний.'),
+    sil('звёздный', ['звёзный', 'зведный'], 'звёзды', 'Пишем «д»: звёздный.'),
+    sil('прелестный', ['прелесный', 'прелестьный'], 'пре*лесть', 'Пишем «т»: прелестный.'),
+    sil('хвастливый', ['хвасливый', 'хвастьливый'], 'хва*статься', 'Пишем «т»: хвастливый.'),
+    sil('завистливый', ['зависливый', 'завистьливый'], 'за*висть', 'Пишем «т»: завистливый.'),
+    sil('вестник', ['весник', 'вестьник'], 'весть', 'Пишем «т»: вестник.'),
+    sil('счастливый', ['щастливый', 'сястливый'], 'сча*стье', 'Сочетание «сч» в корне пишется «сч», хотя слышится [щ].'),
+    sil('устный', ['усный', 'устьный'], 'у*ста', 'Пишем «т»: устный (от слова «уста»).'),
+    sil('ненастный', ['ненасный', 'ненастьный'], 'нена*стье', 'Пишем «т»: ненастный.'),
+    sil('гигантский', ['гигансткий', 'гигантски'], 'гига*нт', 'Пишем «т»: гигантский.'),
+    sil('тростник', ['тросник', 'тростьник'], 'тро*сть', 'Пишем «т»: тростник.'),
+    sil('интересный', ['интерестный', 'интересьный'], 'интере*с', 'Буквы «т» здесь нет: интересный.'),
+    spell('чувство', ['чуство', 'чувьство'], 'Слово надо запомнить: в нём пишется «в», хотя её не слышно.'),
+    spell('лестница', ['лесница', 'лестьница'], 'Слово надо запомнить: в нём пишется «т», хотя её не слышно.'),
+    spell('праздник', ['празник', 'празьник'], 'Проверочное слово: пра́здный. Буква «д» пишется, хотя её не слышно.'),
+    spell('здравствуй', ['здраствуй', 'здравсвуй'], 'Слово надо запомнить: «здравствуй» пишется с «в» и «т».'),
+    spell('сверстник', ['сверсник', 'сверстьник'], 'Слово надо запомнить: в нём пишется «т».')
+  ];
+  t3.push(
+    H(txt('Вставь пропущенную букву и запиши слово: <span class="word">чу…ство</span>', 'чувство', 'Слово «чувство» надо запомнить: в нём пишется «в», хотя её не слышно.')),
+    H(txt('Запиши слово по определению: <span class="word">со…нце</span> (светит днём)', 'солнце', 'Проверочное слово: со́лнечный. Пишем «л».')),
+    H(txt('Запиши слово по определению: <span class="word">лес…ница</span> (по ней поднимаются на другой этаж)', 'лестница', 'Слово «лестница» надо запомнить. «Т» пишется, хотя её не слышно.')),
+    H(txt('Запиши слово по смыслу: <span class="word">ра…остный</span> (весёлый, полный радости)', 'радостный', 'Проверочное слово: ра́дость. Пишем «д» и «т»: радостный.')),
+    H({ t: 'choice', q: 'В каком слове НЕ пишется буква «т» между «с» и «н»?', opts: ['интересный', 'грустный', 'местный', 'честный'], a: 0, why: 'В слове «интересный» буквы «т» нет. В остальных словах «т» пишется: грусть, ме́сто, честь.' }),
+    H({ t: 'choice', q: 'В каком слове НЕ пишется буква «д»?', opts: ['солнце', 'сердце', 'поздний', 'звёздный'], a: 0, why: 'В слове «солнце» пишется «л», а «д» нет. В словах «сердце», «поздний», «звёздный» «д» пишется: серде́чный, по́здно, звёзды.' }),
+    H({ t: 'choice', q: 'В каком слове допущена ошибка?', opts: ['счастье', 'здраствуй', 'чувство', 'лестница'], a: 1, why: 'Правильно: здравствуй. Слово надо запомнить: «здравствуй» пишется с «в» и «т».' }),
+    H({ t: 'choice', q: 'В каком слове есть непроизносимая согласная «л»?', opts: ['солнце', 'сердце', 'честный', 'праздник'], a: 0, why: 'В слове «солнце» «л» пишется, хотя её не слышно: со́лнечный. В остальных словах непроизносимые согласные другие: «д» или «т».' })
+  );
+
+  /* ---------- 4. словарные слова ---------- */
+  const d = (ok, bad) => spell(ok, bad, `Слово «${ok}» нельзя проверить правилом. Его надо запомнить.`);
+  const t4 = [
+    d('фонарь', ['фанарь', 'фонорь']), d('тротуар', ['тратуар', 'тратуор']), d('горизонт', ['гаризонт', 'горизант']),
+    d('коньки', ['канки', 'каньки']), d('улица', ['олица', 'юлица']), d('пшеница', ['пшиница', 'пшаница']),
+    d('молоко', ['малоко', 'молако']), d('корова', ['карова', 'корава']), d('собака', ['сабака', 'собока']),
+    d('карандаш', ['корандаш', 'карандош']), d('капуста', ['копуста', 'каппуста']), d('картофель', ['картафель', 'картофиль']),
+    d('воробей', ['варобей', 'воробъй']), d('пальто', ['палто', 'пальта']), d('вокзал', ['вогзал', 'вакзал']),
+    d('трамвай', ['трамвой', 'тромвай']), d('троллейбус', ['тролейбус', 'траллейбус']), d('магазин', ['магозин', 'магазын']),
+    d('пассажир', ['пасажир', 'пассожир']), d('километр', ['киломитр', 'келометр']),
+    d('суббота', ['субота', 'сыбота']), d('воскресенье', ['воскрисенье', 'васкресенье']), d('понедельник', ['паденельник', 'понидельник']),
+    d('сентябрь', ['синтябрь', 'сентябр']), d('октябрь', ['актябрь', 'октябр']), d('ноябрь', ['наябрь', 'ноябр']),
+    d('здравствуйте', ['здраствуйте', 'здравсвуйте']), d('спасибо', ['спосибо', 'спасибо'.replace('и', 'ы')]), d('пожалуйста', ['пожалуста', 'пожалуйсто']),
+    d('библиотека', ['библеотека', 'биболиотека']), d('машина', ['мошина', 'машына']), d('огород', ['огарод', 'огорот']),
+    d('урожай', ['ураджай', 'урожай'.replace('р', 'рр')]), d('помидор', ['памидор', 'помедор']), d('огурец', ['агурец', 'огурес']),
+    d('морковь', ['маркофь', 'морков']), d('арбуз', ['орбуз', 'арбус']), d('мороженое', ['маржоное', 'мороженное']),
+    d('пирожное', ['пирожное'.replace('о', 'а'), 'пирожнае']), d('берёза', ['бирёза', 'берёса']), d('ворона', ['варона', 'воронна']),
+    d('сорока', ['сарока', 'сорока'.replace('р', 'рр')]), d('тетрадь', ['титрадь', 'тетрать']), d('портфель', ['партфель', 'портфиль']),
+    d('учитель', ['училель', 'учитель'.replace('и', 'е')]), d('комната', ['камната', 'комната'.replace('о', 'а')]), d('квартира', ['кварира', 'квортира']),
+    d('лопата', ['лапата', 'лопата'.replace('а', 'о')]), d('компьютер', ['кампьютер', 'компютер']), d('аптека', ['оптека', 'аптека'.replace('е', 'и')]),
+    d('шоссе', ['шасе', 'шосе']), d('чемпион', ['чемпеон', 'чимпион']), d('аэродром', ['аэрадром', 'эродром']),
+    d('космонавт', ['каснонавт', 'космонавд']), d('ракета', ['рокета', 'ракетта']), d('планета', ['планета'.replace('е', 'и'), 'планета'.replace('а', 'о')]),
+    d('телефон', ['тилефон', 'телифон']), d('телевизор', ['телевезор', 'тилевизор']), d('солдат', ['салдат', 'солдад']),
+    d('капитан', ['копитан', 'капитон']), d('трактор', ['тракто', 'трактор'.replace('о', 'а')]), d('экскурсия', ['экскурсея', 'икскурсия']),
+    d('экзамен', ['эгзамен', 'экзамин']), d('товарищ', ['таварищ', 'товарищь']), d('ребята', ['рибята', 'ребята'.replace('а', 'о')]),
+    d('медведь', ['митведь', 'медведь'.replace('в', 'ф')]), d('директор', ['дерector'.replace('ector', 'ектор'), 'дирекор']), d('девочка', ['дивочка', 'девочька']),
+    d('обезьяна', ['обизьяна', 'абезьяна']), d('молодец', ['маладец', 'молодес']), d('щавель', ['шавель', 'щаввель']),
+    d('пятница', ['пятнеца', 'пятьница']), d('четверг', ['чятверг', 'четверк']), d('вторник', ['фторник', 'втроник']),
+    d('сахар', ['сахор', 'сахарь']), d('яблоко', ['яболко', 'яблако']), d('голубь', ['голуб', 'галубь']),
+    d('тарелка', ['таролка', 'тарелка'.replace('л', 'лл')]), d('посуда', ['пасуда', 'посуда'.replace('у', 'ю')]), d('обед', ['абед', 'обеб']),
+    d('завтрак', ['завтрок', 'зафтрак']), d('одежда', ['адежда', 'одежа']), d('аппетит', ['апетит', 'аппетид'])
+  ].map(q => { q.opts = q.opts.filter((o, i, a) => a.indexOf(o) === i && (i === 0 || o !== a[0])); return q; })
+    .filter(q => q.opts.length >= 2);
+  const defn = (def, w, why) => H(txt(`Запиши слово. ${def}`, w, why || `Слово «${[].concat(w)[0]}» нельзя проверить правилом. Его надо запомнить.`, 'Запиши слово без ошибок'));
+  t4.push(
+    defn('Человек, который едет в поезде или автобусе.', 'пассажир'),
+    defn('Здание, где пассажиры ждут поезд и покупают билеты.', 'вокзал'),
+    defn('Дорожка для пешеходов вдоль проезжей части.', 'тротуар'),
+    defn('Линия, где небо как будто сходится с землёй.', 'горизонт'),
+    defn('Обувь с лезвиями для катания по льду.', 'коньки'),
+    defn('Оранжевый корнеплод, его любят зайцы.', 'морковь'),
+    defn('Овощ с большими круглыми кочанами, из неё варят щи.', 'капуста'),
+    defn('Серая птица с чёрными крыльями, которая каркает.', 'ворона'),
+    defn('Школьная принадлежность в клетку или в линейку, в ней пишут.', 'тетрадь'),
+    defn('Человек, который летает в космос.', ['космонавт', 'астронавт']),
+    defn('День недели, который идёт после воскресенья.', 'понедельник'),
+    defn('Девятый месяц года.', 'сентябрь'),
+    defn('Вежливое слово при встрече, оно начинается на «здр».', 'здравствуйте'),
+    defn('Вежливое слово в просьбе, оно начинается на «пож».', 'пожалуйста'),
+    defn('Городской транспорт, который едет по рельсам.', 'трамвай'),
+    defn('Маленькая серая птичка, которая чирикает на улице и клюёт крошки.', 'воробей'),
+    defn('Белый напиток, его дают коровы.', 'молоко'),
+    defn('Он пишет и чертит, внутри у него грифель.', 'карандаш'),
+    defn('Большая зелёная ягода с красной сладкой мякотью.', 'арбуз'),
+    defn('Здесь хранят книги, сюда ходят читать и брать книги домой.', 'библиотека'),
+    defn('Белое дерево с чёрными пятнами на коре.', 'берёза'),
+    defn('Рядовой военнослужащий.', 'солдат'),
+    defn('Он управляет самолётом.', ['лётчик', 'пилот']),
+    defn('Лежит на столе перед едой, на неё кладут суп или кашу.', 'тарелка'),
+    defn('Детёныш коровы.', 'телёнок')
+  );
+
+  /* ---------- 5. окончания существительных и прилагательных ---------- */
+  const s5 = [
+    sent('Я живу в деревн___.', 'е', ['и'], '«В деревне» — вопрос «в чём?». Это 1-е склонение, предложный падеж, окончание -е.'),
+    sent('У сестр___ новая кукла.', 'ы', ['е'], '«У сестры» — вопрос «у кого?». Это 1-е склонение, родительный падеж, окончание -ы.'),
+    sent('Дай морковку лошад___.', 'и', ['е'], '«Лошадь» — 3-е склонение (женский род, на -ь). В дательном падеже у таких слов окончание -и.'),
+    sent('Волки живут в степ___.', 'и', ['е'], '«Степь» — 3-е склонение. В предложном падеже у слов 3-го склонения пишем -и.'),
+    sent('Мальчик рисует земл___.', 'ю', ['у'], '«Рисует (что?) землю» — винительный падеж. Слова 1-го склонения на -я имеют окончание -ю.'),
+    sent('Я вижу в небе птиц___.', 'у', ['ю'], '«Вижу (кого?) птицу» — винительный падеж. Слова 1-го склонения на -а имеют окончание -у.'),
+    sent('Дул холодн___ ветер.', 'ый', ['ий'], '«Ветер» — мужской род. Прилагательное: холодный, окончание -ый.'),
+    sent('Красив___ платье висело в шкафу.', 'ое', ['ая'], '«Платье» — средний род. У прилагательного окончание -ое: красивое.'),
+    sent('На столе лежали спел___ яблоки.', 'ые', ['ие'], '«Яблоки» — множественное число. Прилагательное: спелые, окончание -ые.'),
+    sent('Облака плывут по голуб___ небу.', 'ому', ['ему'], '«По небу» — дательный падеж, средний род. Окончание прилагательного -ому.'),
+    sent('В больш___ городе много улиц.', 'ом', ['ем'], '«В городе» — предложный падеж, мужской род. Окончание прилагательного -ом.'),
+    sent('Мы читали о смел___ капитане.', 'ом', ['ем'], '«О капитане» — предложный падеж, мужской род. Окончание прилагательного -ом.'),
+    sent('Бабушка испекла вкусн___ пирог.', 'ый', ['ий'], '«Пирог» — мужской род, винительный падеж, как и именительный. Окончание -ый.'),
+    sent('Мы гуляли по лес___.', 'у', ['е'], '«По лесу» (гуляли по чему?) — дательный падеж, 2-е склонение. Окончание -у.'),
+    sent('Мы были на экскурсии в лес___.', 'у', ['е'], 'Здесь «в лесу» — особая форма предложного падежа с окончанием -у (место). Такие слова надо запомнить: в лесу, в саду, на мосту.'),
+    sent('Дети играют в сад___.', 'у', ['е'], '«В саду» — особая форма предложного падежа с окончанием -у. Слово надо запомнить.'),
+    sent('Бабушка живёт в Росси___.', 'и', ['е'], 'Слова на -ия в предложном падеже имеют окончание -и: в России, в Италии.'),
+    sent('Туристы поднялись на вершин___ горы.', 'у', ['е'], '«Поднялись (на что?) на вершину» — винительный падеж, 1-е склонение. Окончание -у.'),
+    sent('Ученик не выучил стихотворени___.', 'я', ['е'], '«Не выучил (чего?) стихотворения» — родительный падеж. Слова на -ие: окончание -я.'),
+    sent('Мама купила нов___ шапку.', 'ую', ['ая'], '«Купила (что?) шапку» — винительный падеж, женский род. Окончание прилагательного -ую: новую.'),
+    sent('Мы любовались красив___ закатом.', 'ым', ['ем'], '«Любовались (чем?) закатом» — творительный падеж, мужской род. Окончание прилагательного -ым: красивым.'),
+    sent('Я написал письмо добр___ тёте.', 'ой', ['ей'], '«Тёте» — женский род, дательный падеж. Окончание прилагательного -ой: доброй.'),
+    sent('В синем мор___ плавает кит.', 'е', ['и'], '«В море» — предложный падеж; «море» — слово среднего рода, 2-е склонение. Окончание -е.'),
+    sent('Мы любуемся мор___.', 'ем', ['ём'], '«Любуемся (чем?) морем» — творительный падеж, 2-е склонение. Окончание -ем.'),
+    sent('В класс___ много учеников.', 'е', ['и'], '«В классе» — предложный падеж. Окончание -е.'),
+    sent('Сегодня мне нужна помощь подруг___.', 'и', ['е'], '«Помощь (чья?) подруги» — родительный падеж, 1-е склонение. Окончание -и.'),
+    sent('Нет ни одной туч___.', 'и', ['е'], '«Ни одной (чего?) тучи» — родительный падеж, 1-е склонение. Окончание -и.'),
+    sent('Он рассказал сказку о рыбак___ и золотой рыбке.', 'е', ['и'], '«О рыбаке» — предложный падеж, 1-е склонение. Окончание -е. «О рыбке» тоже предложный падеж.'),
+    sent('На ветках сидели жёлт___ птицы.', 'ые', ['ие'], '«Птицы» — множественное число. Окончание прилагательного -ые: жёлтые.')
+  ];
+  const t5 = s5.slice();
+  t5.push(
+    H(sent('Мы возвращались домой по узк___ тропинке.', 'ой', ['ей'], '«По тропинке» — дательный падеж, женский род. Окончание прилагательного -ой: по узкой.')),
+    H(sent('Ребёнок любуется красив___ птицей.', 'ой', ['ей'], '«Любуется (чем?) птицей» — творительный падеж, женский род. Окончание прилагательного -ой: красивой.')),
+    H(sent('Мы шли по тихим переулк___.', 'ам', ['ом'], '«Шли (по чему?) по переулкам» — дательный падеж множественного числа. Окончание -ам.')),
+    H(sent('Мы читали о подвигах геро___.', 'ев', ['ов'], '«Подвиги (чьи?) героев» — родительный падеж множественного числа. После «й» (герой — героев) пишем -ев.')),
+    H(sent('В тетрадях нет ни одной ошиб___.', 'ки', ['ке'], '«Ни одной (чего?) ошибки» — родительный падеж, 1-е склонение. Окончание -и: ошибки.')),
+    H(sent('Учитель похвалил смел___ ученика.', 'ого', ['ому'], '«Похвалил (кого?) ученика» — винительный падеж, как родительный. Окончание прилагательного -ого: смелого.')),
+    H(sent('Он рассказывал о своём детств___.', 'е', ['и'], '«О детстве» — предложный падеж, «детство» — 2-е склонение. Окончание -е.')),
+    H(sent('Тёплый ветер дул над мор___.', 'ем', ['ём'], '«Над морем» — творительный падеж, 2-е склонение. Окончание -ем.')),
+    H(sent('На горизонте виднелись высокие горы, покрытые снег___.', 'ом', ['ем'], '«Покрытые (чем?) снегом» — творительный падеж. Окончание -ом.')),
+    H(sent('Листья клёна жёлт___ осенью.', 'ые', ['ие'], '«Листья» — множественное число. Прилагательное: жёлтые.')),
+    H({ t: 'choice', q: 'Определи склонение: <b>лошадь</b>.', opts: ['3-е склонение', '1-е склонение', '2-е склонение'], a: 0, keep: true, why: 'Существительные женского рода с нулевым окончанием, оканчивающиеся на -ь (лошадь, степь, ночь), — 3-е склонение.' }),
+    H({ t: 'choice', q: 'Определи склонение: <b>дедушка</b>.', opts: ['1-е склонение', '2-е склонение', '3-е склонение'], a: 0, keep: true, why: 'Слова мужского рода на -а (дедушка, папа, юноша) относятся к 1-му склонению, как слова женского рода на -а.' }),
+    H({ t: 'choice', q: 'Определи склонение: <b>окно</b>.', opts: ['2-е склонение', '1-е склонение', '3-е склонение'], a: 0, keep: true, why: 'Слова среднего рода на -о, -е (окно, море) относятся ко 2-му склонению.' }),
+    H({ t: 'choice', q: 'В каком слове в предложном падеже пишется окончание -и?', opts: ['о степи', 'о деревне', 'о реке', 'о траве'], a: 0, why: 'Слова 3-го склонения (степь) в предложном падеже оканчиваются на -и. Слова 1-го склонения (деревня, река, трава) — на -е.' })
+  );
+
+  /* ---------- 6. предлоги со словами ---------- */
+  const prep = (s, ok, bad) => sent(s, ok, [bad], 'Предлог пишется со словом раздельно. Проверка: между предлогом и словом можно вставить другое слово (под большим столом).');
+  const pref = (s, ok, bad) => sent(s, ok, [bad], 'Это глагол с приставкой, пишем слитно. Приставка и корень образуют один глагол, между ними ничего не вставишь.');
+  const t6 = [
+    prep('Кошка спряталась ___.', 'под стол', 'подстол'), prep('Птицы улетают ___.', 'на юг', 'наюг'),
+    prep('Мальчик вышел ___.', 'из дома', 'издома'), prep('Самолёт летит ___.', 'над облаками', 'надоблаками'),
+    prep('Мы гуляли ___.', 'в парке', 'впарке'), prep('Мы живём ___.', 'за городом', 'загородом'),
+    prep('Лиса выбежала ___.', 'из норы', 'изноры'), prep('Книга лежит ___.', 'под столом', 'подстолом'),
+    prep('Мы пришли ___ вовремя.', 'до школы', 'дошколы'), prep('Мы поехали ___.', 'к бабушке', 'кбабушке'),
+    prep('Дети идут ___.', 'по дороге', 'подороге'), prep('Белка прыгнула ___.', 'на дерево', 'надерево'),
+    prep('Мы сидели ___.', 'у костра', 'укостра'), prep('Мы смотрели ___.', 'на экран', 'наэкран'),
+    prep('Лодка плывёт ___.', 'по реке', 'пореке'), prep('Мы возвращаемся ___.', 'с прогулки', 'спрогулки'),
+    pref('Автобус ___ к остановке.', 'подъехал', 'под ехал'), pref('Он ___ в комнату.', 'вошёл', 'в шёл'),
+    pref('Дети ___ из леса.', 'вышли', 'вы шли'), pref('Мама ___ из магазина.', 'пришла', 'при шла'),
+    pref('Самолёт ___ с аэродрома.', 'взлетел', 'вз летел'), pref('Бабочка ___ на цветок.', 'села', 'с ела'),
+    pref('Мы ___ дом.', 'построили', 'по строили'), pref('Птица ___ над озером.', 'пролетела', 'про летела'),
+    pref('Девочка ___ в дом.', 'забежала', 'за бежала'), pref('Мальчик ___ из комнаты.', 'убежал', 'у бежал')
+  ];
+  t6.push(
+    H(sent('Мальчик выскочил ___ стола.', 'из-за', ['из за', 'изза'], 'Предлоги из-за и из-под пишутся через дефис: из-за стола, из-под кровати.')),
+    H(sent('Кот вылез ___ кровати.', 'из-под', ['из под', 'изпод'], 'Предлоги из-за и из-под пишутся через дефис.')),
+    H(sent('Мы сидели ___.', 'у камина', ['укамина'], 'Предлог «у» пишется со словом раздельно.')),
+    H(sent('Мы сидели ___ при свечах.', 'и читали', ['ичитали'], 'Союз «и» пишется отдельно.')),
+    H({ t: 'choice', q: 'В каком случае слово пишется слитно?', opts: ['подбежать к двери', 'под деревом', 'в доме', 'на столе'], a: 0, why: 'Слитно пишется приставка с глаголом: «подбежать». Предлоги пишутся раздельно: под деревом, в доме, на столе.' }),
+    H({ t: 'choice', q: 'Найди предложение, в котором предлог написан правильно.', opts: ['Мы сидели за столом.', 'Мы сидели засталом.', 'Мы сидели зас толом.', 'Мы сидели за-столом.'], a: 0, why: 'Предлог «за» пишется с существительным раздельно: за столом.' }),
+    H({ t: 'choice', q: 'В каком предложении предлог написан неверно?', opts: ['Мы пошли вшколу.', 'Мы пошли в школу.', 'Мы пошли к реке.', 'Мы пошли по дороге.'], a: 0, why: 'Предлог «в» пишется со словом раздельно: в школу.' }),
+    H({ t: 'choice', q: 'Какое слово является глаголом с приставкой, а не предлогом со словом?', opts: ['взлетел', 'в лесу', 'на горе', 'под мостом'], a: 0, why: '«Взлетел» — один глагол с приставкой вз-. «В лесу», «на горе», «под мостом» — предлоги, они пишутся со словом раздельно.' })
+  );
+
+  /* ---------- 7. окончания глаголов ---------- */
+  /* [инфинитив, спряжение, ты, он, мы, вы, они] */
+  const VB = [
+    ['писать', 1, 'пишешь', 'пишет', 'пишем', 'пишете', 'пишут'], ['читать', 1, 'читаешь', 'читает', 'читаем', 'читаете', 'читают'],
+    ['думать', 1, 'думаешь', 'думает', 'думаем', 'думаете', 'думают'], ['рисовать', 1, 'рисуешь', 'рисует', 'рисуем', 'рисуете', 'рисуют'],
+    ['играть', 1, 'играешь', 'играет', 'играем', 'играете', 'играют'], ['знать', 1, 'знаешь', 'знает', 'знаем', 'знаете', 'знают'],
+    ['ждать', 1, 'ждёшь', 'ждёт', 'ждём', 'ждёте', 'ждут'].map((x, i) => i >= 2 ? x : x), ['гулять', 1, 'гуляешь', 'гуляет', 'гуляем', 'гуляете', 'гуляют'],
+    ['работать', 1, 'работаешь', 'работает', 'работаем', 'работаете', 'работают'], ['решать', 1, 'решаешь', 'решает', 'решаем', 'решаете', 'решают'],
+    ['слушать', 1, 'слушаешь', 'слушает', 'слушаем', 'слушаете', 'слушают'], ['рассказывать', 1, 'рассказываешь', 'рассказывает', 'рассказываем', 'рассказываете', 'рассказывают'],
+    ['колоть', 1, 'колешь', 'колет', 'колем', 'колете', 'колют'], ['сеять', 1, 'сеешь', 'сеет', 'сеем', 'сеете', 'сеют'],
+    ['говорить', 2, 'говоришь', 'говорит', 'говорим', 'говорите', 'говорят'], ['строить', 2, 'строишь', 'строит', 'строим', 'строите', 'строят'],
+    ['учить', 2, 'учишь', 'учит', 'учим', 'учите', 'учат'], ['любить', 2, 'любишь', 'любит', 'любим', 'любите', 'любят'],
+    ['купить', 2, 'купишь', 'купит', 'купим', 'купите', 'купят'], ['смотреть', 2, 'смотришь', 'смотрит', 'смотрим', 'смотрите', 'смотрят'],
+    ['видеть', 2, 'видишь', 'видит', 'видим', 'видите', 'видят'], ['слышать', 2, 'слышишь', 'слышит', 'слышим', 'слышите', 'слышат'],
+    ['держать', 2, 'держишь', 'держит', 'держим', 'держите', 'держат'], ['дышать', 2, 'дышишь', 'дышит', 'дышим', 'дышите', 'дышат'],
+    ['гнать', 2, 'гонишь', 'гонит', 'гоним', 'гоните', 'гонят'], ['терпеть', 2, 'терпишь', 'терпит', 'терпим', 'терпите', 'терпят'],
+    ['вертеть', 2, 'вертишь', 'вертит', 'вертим', 'вертите', 'вертят'], ['обидеть', 2, 'обидишь', 'обидит', 'обидим', 'обидите', 'обидят'],
+    ['зависеть', 2, 'зависишь', 'зависит', 'зависим', 'зависите', 'зависят'], ['ненавидеть', 2, 'ненавидишь', 'ненавидит', 'ненавидим', 'ненавидите', 'ненавидят'],
+    ['стоять', 2, 'стоишь', 'стоит', 'стоим', 'стоите', 'стоят'],
+    ['красить', 2, 'красишь', 'красит', 'красим', 'красите', 'красят'], ['ходить', 2, 'ходишь', 'ходит', 'ходим', 'ходите', 'ходят'],
+    ['бегать', 1, 'бегаешь', 'бегает', 'бегаем', 'бегаете', 'бегают'], ['петь', 1, 'поёшь', 'поёт', 'поём', 'поёте', 'поют'],
+    ['пить', 1, 'пьёшь', 'пьёт', 'пьём', 'пьёте', 'пьют']
+  ].filter(v => !/ё/.test(v.slice(2).join('')));
+  const END = { 1: ['ешь', 'ет', 'ем', 'ете', 'ут'], 2: ['ишь', 'ит', 'им', 'ите', 'ат'] };
+  const PRON = ['Ты', 'Он', 'Мы', 'Вы', 'Они'];
+  const SPEC = { ноги: 1 };
+  const splitForm = (v, i) => {
+    const f = v[2 + i], c = v[1];
+    const cands = i === 4 ? [c === 1 ? ['ут', 'ют'] : ['ат', 'ят']][0] : [END[c][i]];
+    for (const e of cands) if (f.endsWith(e)) return { stem: f.slice(0, f.length - e.length), end: e };
+    return null;
+  };
+  const verbItem = (v, i) => {
+    const sp = splitForm(v, i); if (!sp) return null;
+    const bad = i === 4 ? (v[1] === 1 ? (sp.end === 'ут' ? 'ат' : 'ят') : (sp.end === 'ат' ? 'ут' : 'ют')) : END[3 - v[1]][i];
+    const conjName = v[1] === 1 ? '1-е' : '2-е';
+    const exc = ['гнать', 'держать', 'дышать', 'слышать', 'смотреть', 'видеть', 'обидеть', 'зависеть', 'терпеть', 'вертеть', 'ненавидеть', 'стоять'].includes(v[0]);
+    return {
+      t: 'choice', keep: false, v, exc,
+      q: `<span class="sub">Глагол «${v[0]}»:</span> ${PRON[i]} <span class="word inl">${sp.stem}${GAP}</span>`,
+      opts: [sp.end, bad], a: 0,
+      why: `«${cap1(v[0])}» — ${conjName} спряжение${exc ? ' (слово-исключение или глагол на -еть/-ать, нужно запомнить)' : v[1] === 2 ? ' (глагол на -ить)' : ' (не на -ить и не исключение)'}. ${PRON[i]} ${v[2 + i]}: окончание -${sp.end}.`
+    };
+  };
+  const t7 = [];
+  VB.forEach(v => { const i = [0, 1, 2, 3, 4][R(0, 4)]; const q = verbItem(v, i); if (q) t7.push(q); });
+  VB.forEach(v => { const q = verbItem(v, R(0, 4)); if (q && !t7.some(x => x.q === q.q)) t7.push(q); });
+  /* несколько заданий с готовыми предложениями */
+  const vsent = (s, ok, bad, why) => sent(s, ok, [bad], why);
+  t7.push(
+    vsent('Мальчик куп___ хлеб завтра.', 'ит', 'ет', '«Купить» — на -ить, 2-е спряжение. Окончание -ит.'),
+    vsent('Мы слыш___ шум за окном.', 'им', 'ем', '«Слышать» — слово-исключение, 2-е спряжение. Окончание -им.'),
+    vsent('Птицы п___ на ветках.', 'оют', 'оят', '«Петь» — 1-е спряжение. Окончание -ют: поют.'),
+    vsent('Мы рису___ портрет.', 'ем', 'им', '«Рисовать» — 1-е спряжение. Окончание -ем.'),
+    H(vsent('Они держ___ друг друга за руки.', 'ат', 'ут', '«Держать» — слово-исключение, 2-е спряжение. Окончание -ат.')),
+    H(vsent('Ты гон___ мяч по полю.', 'ишь', 'ешь', '«Гнать» — слово-исключение, 2-е спряжение. Окончание -ишь.')),
+    H(vsent('Они завис___ от погоды.', 'ят', 'ют', '«Зависеть» — слово-исключение, 2-е спряжение. Окончание -ят.')),
+    H({ t: 'choice', q: 'Какой глагол относится ко 2-му спряжению?', opts: ['смотреть', 'читать', 'рисовать', 'бегать'], a: 0, why: '«Смотреть» — слово-исключение, 2-е спряжение (смотрят). Остальные глаголы относятся к 1-му спряжению.' }),
+    H({ t: 'choice', q: 'Какой глагол относится к 1-му спряжению?', opts: ['бегать', 'держать', 'слышать', 'терпеть'], a: 0, why: '«Бегать» — не на -ить и не исключение, 1-е спряжение (бегают). Остальные глаголы — исключения, 2-е спряжение.' }),
+    H({ t: 'choice', q: 'В какой форме у глагола окончание -ут или -ют (1-е спряжение)?', opts: ['читают', 'гонят', 'дышат', 'видят'], a: 0, why: '«Читать» — 1-е спряжение, 3-е лицо множественного числа — читают. Остальные глаголы — 2-е спряжение: гонят, дышат, видят.' })
+  );
+
+  /* ---------- 8. НЕ с глаголами ---------- */
+  const ne = (s, ok, bad, why) => sent(s, ok, [bad], why);
+  const sep = 'Частица «не» с глаголами пишется раздельно.';
+  const t8 = [
+    ne('Я ___ ответа на этот вопрос.', 'не знаю', 'незнаю', sep), ne('Он ___ рано вставать.', 'не любит', 'нелюбит', sep),
+    ne('Мама ___ гулять поздно.', 'не разрешает', 'неразрешает', sep), ne('Я ___ спать.', 'не хочу', 'нехочу', sep),
+    ne('___ по лужам!', 'Не бегай', 'Небегай', sep), ne('Саша ___ дверь.', 'не закрыл', 'незакрыл', sep),
+    ne('Я ___ этот фильм.', 'не видел', 'невидел', sep), ne('Дима ___, что делать.', 'не знал', 'незнал', sep),
+    ne('Мне ___ из-за шума.', 'не спится', 'неспится', sep), ne('Дети ___ уроки.', 'не сделали', 'несделали', sep),
+    ne('Он ___ в школу.', 'не пошёл', 'непошёл', sep), ne('Они ___ на звонок.', 'не ответили', 'неответили', sep),
+    ne('Птицы ___ зимой.', 'не поют', 'непоют', sep), ne('Ты ___ портфель?', 'не забыл', 'незабыл', sep),
+    ne('Мы ___ тебя ждать.', 'не будем', 'небудем', sep), ne('Я ___ найти ключи.', 'не могу', 'немогу', sep),
+    ne('Он ___ кошек.', 'ненавидит', 'не навидит', 'Глагола «навидеть» нет, поэтому «ненавидеть» пишется слитно. Это слово надо запомнить.'),
+    ne('Папа ___ из-за шума.', 'негодует', 'не годует', 'Глагола «годовать» нет, поэтому «негодовать» пишется слитно.'),
+    ne('Ученик ___ над ответом.', 'недоумевает', 'не доумевает', 'Глагола «доумевать» нет, «недоумевать» пишется слитно.'),
+    ne('Бабушке ___ сегодня.', 'нездоровится', 'не здоровится', 'Глагола «здоровиться» без «не» не бывает, поэтому «нездоровится» пишется слитно.')
+  ];
+  t8.push(
+    H(ne('Он ___ этого слова.', 'не понял', 'непонял', sep)),
+    H(ne('Бабушка ___ в беде.', 'не бросит', 'небросит', sep)),
+    H(ne('Мой друг ___ о победе.', 'не мечтал', 'немечтал', sep)),
+    H(ne('Я ___ на вашего кота.', 'не сержусь', 'несержусь', sep)),
+    H({ t: 'choice', q: 'Какое слово пишется слитно с «не»?', opts: ['ненавидеть', 'не любить', 'не знать', 'не бегать'], a: 0, why: 'Глагола «навидеть» нет, поэтому «ненавидеть» пишется слитно. С остальными глаголами «не» пишется раздельно.' }),
+    H({ t: 'choice', q: 'Какое слово пишется слитно с «не»?', opts: ['негодовать', 'не говорить', 'не сделать', 'не смотреть'], a: 0, why: 'Глагола «годовать» нет, поэтому «негодовать» пишется слитно. С остальными глаголами «не» пишется раздельно.' }),
+    H({ t: 'choice', q: 'В каком предложении есть ошибка?', opts: ['Я не знаю урока.', 'Он нехочет идти.', 'Мы не забыли о встрече.', 'Ты не любишь рыбу.'], a: 1, why: 'Правильно: не хочет. Частица «не» с глаголами пишется раздельно.' }),
+    H({ t: 'choice', q: 'Какой ряд состоит только из глаголов, с которыми «не» пишется раздельно?', opts: ['не знал, не пишет, не придёт', 'ненавидеть, негодовать, не любит', 'недоумевать, не спит, не ест', 'не придёт, нездоровится, не знал'], a: 0, why: 'Раздельно «не» пишется с глаголами: не знал, не пишет, не придёт. Слова ненавидеть, негодовать, недоумевать, нездоровится пишутся слитно.' })
+  );
+
+  /* ---------- 9. -ТСЯ / -ТЬСЯ ---------- */
+  const TS = [
+    ['кататься', 'катается', 'катаются'], ['учиться', 'учится', 'учатся'], ['умываться', 'умывается', 'умываются'],
+    ['стараться', 'старается', 'стараются'], ['улыбаться', 'улыбается', 'улыбаются'], ['собираться', 'собирается', 'собираются'],
+    ['начинаться', 'начинается', 'начинаются'], ['смеяться', 'смеётся', 'смеются'], ['радоваться', 'радуется', 'радуются'],
+    ['ссориться', 'ссорится', 'ссорятся'], ['нагреваться', 'нагревается', 'нагреваются'], ['купаться', 'купается', 'купаются'],
+    ['одеваться', 'одевается', 'одеваются'], ['готовиться', 'готовится', 'готовятся'], ['возвращаться', 'возвращается', 'возвращаются'],
+    ['встречаться', 'встречается', 'встречаются'], ['останавливаться', 'останавливается', 'останавливаются'], ['просыпаться', 'просыпается', 'просыпаются'],
+    ['заниматься', 'занимается', 'занимаются'], ['бояться', 'боится', 'боятся'], ['удивляться', 'удивляется', 'удивляются'],
+    ['мыться', 'моется', 'моются'], ['ложиться', 'ложится', 'ложатся'], ['сердиться', 'сердится', 'сердятся'],
+    ['прощаться', 'прощается', 'прощаются'], ['здороваться', 'здоровается', 'здороваются'], ['кланяться', 'кланяется', 'кланяются']
+  ].filter(v => !/ё/.test(v[1]));
+  const FRAMES = ['Дети любят', 'Пора', 'Нужно', 'Я хочу', 'Мы будем', 'Ребята пытаются', 'Надо', 'Саша не любит', 'Мама разрешила'];
+  const SUBJ = ['Он', 'Она', 'Мальчик', 'Девочка', 'Брат', 'Сестра', 'Кот', 'Дедушка'];
+  const SUBJP = ['Дети', 'Ребята', 'Ученики', 'Птицы', 'Девочки', 'Они'];
+  const tsItem = v => {
+    const k = R(0, 2);
+    const inf = v[0].slice(0, -4), f3 = v[1].slice(0, -3), fp = v[2].slice(0, -3);
+    const blank = '<span class="blank">&nbsp;</span>';
+    if (k === 0) return { t: 'choice', q: `${P(FRAMES)} ${inf}${blank}.`, opts: ['ться', 'тся'], a: 0, why: `Задай вопрос к глаголу: что делать? — ${v[0]}. Значит, пишем -ться.` };
+    if (k === 1) return { t: 'choice', q: `${P(SUBJ)} ${f3}${blank}.`, opts: ['тся', 'ться'], a: 0, why: `Задай вопрос к глаголу: что делает? — ${v[1]}. Значит, пишем -тся.` };
+    return { t: 'choice', q: `${P(SUBJP)} ${fp}${blank}.`, opts: ['тся', 'ться'], a: 0, why: `Задай вопрос к глаголу: что делают? — ${v[2]}. Значит, пишем -тся.` };
+  };
+  const t9 = [];
+  TS.forEach(v => { t9.push(tsItem(v)); t9.push(tsItem(v)); });
+  t9.push(
+    sent('Мы будем стара___.', 'ться', ['тся'], 'После слова «будем» глагол стоит в неопределённой форме: что делать? — стараться. Пишем -ться.'),
+    sent('Урок начинае___ в девять часов.', 'тся', ['ться'], 'Задай вопрос: что делает? — начинается. Пишем -тся.'),
+    sent('Вода в чайнике нагревае___.', 'тся', ['ться'], 'Что делает? — нагревается. Пишем -тся.'),
+    sent('Тебе пора собира___.', 'ться', ['тся'], 'Что делать? — собираться. Пишем -ться.'),
+    H(sent('Он любит смея___ громко.', 'ться', ['тся'], 'Что делать? — смеяться. Пишем -ться.')),
+    H(sent('Дети радую___ снегу.', 'тся', ['ться'], 'Что делают? — радуются. Пишем -тся: вопрос такой же и во множественном числе.')),
+    H({ t: 'choice', q: 'Какой вопрос поможет выбрать написание: «Она улыбае…»?', opts: ['что делает?', 'что делать?', 'что сделал?', 'как?'], a: 0, why: 'Задаём вопрос: что делает? — улыбается. Значит, -тся.' }),
+    H({ t: 'choice', q: 'В каком предложении на месте пропуска пишется -ться?', opts: ['Мне надо умыва… утром.', 'Он умывае… холодной водой.', 'Она умывае… утром.', 'Дети умываю… утром.'], a: 0, why: 'После слова «надо» глагол стоит в неопределённой форме: что делать? — умываться, значит, -ться. В остальных предложениях глаголы отвечают на вопрос «что делает?» (что делают?) и пишутся с -тся.' }),
+    H({ t: 'choice', q: 'В каком предложении допущена ошибка?', opts: ['Мальчик умываеться утром.', 'Мальчик умывается утром.', 'Мальчик хочет умыться.', 'Мальчики умываются утром.'], a: 0, why: 'Правильно: умывается. Глагол отвечает на вопрос «что делает?», пишем -тся. Мягкого знака перед -тся не бывает.' })
+  );
+
+  /* ---------- 10. мягкий знак после шипящих ---------- */
+  const FEM = ['ночь', 'мышь', 'рожь', 'дочь', 'вещь', 'печь', 'помощь', 'речь', 'глушь', 'мелочь', 'ложь', 'роскошь', 'полночь', 'дичь'];
+  const MAS = ['нож', 'луч', 'плащ', 'врач', 'ключ', 'гараж', 'мяч', 'малыш', 'карандаш', 'ёж', 'этаж', 'товарищ', 'борщ', 'камыш', 'шалаш', 'грач', 'чиж', 'кирпич', 'сторож'];
+  const femQ = w => spell(w, [w.slice(0, -1)], `${cap1(w)} — она (моя ${w}). Это 3-е склонение, женский род, значит, на конце «ь» пишем.`);
+  const masQ = w => spell(w, [w + 'ь'], `${cap1(w)} — он (мой ${w}). Это мужской род, «ь» на конце не пишем.`);
+  const t10 = FEM.map(femQ).concat(MAS.map(masQ));
+  t10.push(
+    H(spell('читаешь', ['читаеш', 'читаешъ'], 'В глаголах 2-го лица единственного числа после шипящей пишется «ь»: читаешь, пишешь, знаешь.')),
+    H(spell('пишешь', ['пишеш', 'пишешъ'], 'В глаголах 2-го лица единственного числа после шипящей пишется «ь»: пишешь.')),
+    H(spell('режь', ['реж', 'режъ'], 'В глаголах повелительного наклонения после шипящей пишется «ь»: режь, спрячь.')),
+    H(spell('спрячь', ['спрач', 'спряч'], 'В глаголах повелительного наклонения после шипящей пишется «ь»: спрячь.')),
+    H(spell('ночью', ['ночю', 'ночъю'], 'Слово «ночь» — 3-е склонение. В творительном падеже «ь» сохраняется: ночью.')),
+    H(spell('мышей', ['мышъей', 'мыший'], 'Слово «мышь» — 3-е склонение, родительный падеж множественного числа: нет мышей.')),
+    H({ t: 'choice', q: 'В каком слове на конце НЕ пишется мягкий знак?', opts: ['врач', 'дочь', 'печь', 'мышь'], a: 0, why: 'Слово «врач» — мужского рода, «ь» не пишется. «Дочь», «печь», «мышь» — женского рода, 3-е склонение, «ь» пишется.' }),
+    H({ t: 'choice', q: 'В каком слове на конце пишется мягкий знак?', opts: ['помощь', 'плащ', 'мяч', 'гараж'], a: 0, why: 'Слово «помощь» — женского рода, 3-е склонение, «ь» пишется. «Плащ», «мяч», «гараж» — мужского рода.' }),
+    H({ t: 'choice', q: 'Какой вопрос поможет проверить, нужен ли «ь» в слове «мыш…» (грызун)?', opts: ['какой это род: мой или моя?', 'сколько слогов?', 'как пишется корень?', 'какой падеж?'], a: 0, why: 'Подставляем слова «мой» и «моя»: моя мышь. Женский род, 3-е склонение, значит, «ь» пишем.' }),
+    H({ t: 'choice', q: 'Какой ряд состоит только из существительных женского рода, в которых после шипящей пишется «ь»?', opts: ['ночь, рожь, мышь', 'нож, плащ, мяч', 'ночь, нож, мышь', 'врач, рожь, дочь'], a: 0, why: 'Ночь, рожь, мышь — женского рода, 3-е склонение, «ь» пишется. Нож, плащ, мяч, врач — мужского рода, «ь» не пишется.' })
+  );
+  const softHgen = () => {
+    const wantYes = R(0, 1) === 1;
+    const yes = P(wantYes ? FEM : MAS), others = sh(wantYes ? MAS : FEM).slice(0, 3);
+    const opts = sh([yes].concat(others));
+    const stem = w => FEM.includes(w) ? w.slice(0, -1) : w;
+    return {
+      t: 'choice', lv: 2, keep: false,
+      q: `В каком слове на конце ${wantYes ? 'нужно' : 'НЕ нужно'} писать мягкий знак?`,
+      opts: opts.map(w => stem(w) + '…'), a: opts.indexOf(yes),
+      why: opts.map(w => `${w} (${FEM.includes(w) ? 'моя ' + w + ', женский род, 3-е склонение' : 'мой ' + w + ', мужской род'})`).join('; ') + '.'
+    };
+  };
+
+  /* ---------- 11. сочетания чк, чн, чт, щн и др. ---------- */
+  const shc = (ok, bad) => spell(ok, bad, `В слове «${ok}» произносится [ш], а пишется «ч». Это слово надо запомнить.`);
+  const ask = (w, yes, why) => ({
+    t: 'choice',
+    q: `<span class="word">${w.replace('_', GAP)}</span><span class="sub">Нужно ли здесь писать мягкий знак?</span>`,
+    opts: ['Да, нужен «ь»', 'Нет, «ь» не нужен'], a: yes ? 0 : 1, keep: true, why
+  });
+  const no = 'В сочетаниях чк, чн, нч, нщ, щн мягкий знак не пишется.';
+  const t11 = [
+    shc('конечно', ['конешно', 'конечьно']), shc('скучно', ['скушно', 'скучьно']), shc('нарочно', ['нарошно', 'нарочьно']),
+    shc('яичница', ['яишница', 'яичьница']), shc('что', ['што', 'чьто']), shc('чтобы', ['штобы', 'чьтобы']),
+    shc('скворечник', ['скворешник', 'скворечьник']), shc('прачечная', ['прачешная', 'прачечьная']), shc('булочная', ['булошная', 'булочьная']),
+    shc('девичник', ['девишник', 'девичьник']), shc('Ильинична', ['Ильиншна', 'Ильиничьна']), shc('Никитична', ['Никитишна', 'Никитичьна']),
+    ask('девоч_ка', false, no + ' Пишем: девочка.'), ask('реч_ной', false, no + ' Пишем: речной.'), ask('ноч_ной', false, no + ' Пишем: ночной.'),
+    ask('пон_чик', false, no + ' Пишем: пончик.'), ask('кон_чик', false, no + ' Пишем: кончик.'), ask('барабан_щик', false, no + ' Пишем: барабанщик.'),
+    ask('камен_щик', false, no + ' Пишем: каменщик.'), ask('мал_чик', true, 'Слово «мальчик» надо запомнить: в нём пишется мягкий знак.'),
+    ask('пал_чик', true, 'Слово «пальчик» (от слова «палец») пишется с мягким знаком.'), ask('овощ_ной', false, no + ' Пишем: овощной.'),
+    ask('кирпич_ный', false, no + ' Пишем: кирпичный.'), ask('точ_ка', false, no + ' Пишем: точка.'),
+    ask('сказоч_ный', false, no + ' Пишем: сказочный.'), ask('точ_ный', false, no + ' Пишем: точный.'),
+    ask('рюкзач_ок', false, no + ' Пишем: рюкзачок.'), ask('пальч_ики', true, 'Слово «пальчики» пишется с мягким знаком, как «пальчик».'),
+    ask('собач_ка', false, no + ' Пишем: собачка.'), ask('кош_ка', false, 'После «ш» перед «к» мягкий знак не пишется. Пишем: кошка.')
+  ].filter(Boolean);
+  t11.push(
+    H(txt('Вставь пропущенные буквы и запиши слово: <span class="word">ску…но</span> (когда нечем заняться)', 'скучно', 'В слове «скучно» произносится [ш], а пишется «ч». Слово надо запомнить.')),
+    H(txt('Запиши слово по определению: <span class="word">яи…ница</span> (жареное блюдо из яиц)', 'яичница', 'В слове «яичница» произносится [ш], а пишется «ч»: от слова «яйцо».')),
+    H({ t: 'choice', q: 'В каком слове на месте «чн» произносится [шн]?', opts: ['конечно', 'точный', 'ночной', 'речной'], a: 0, why: 'В слове «конечно» сочетание «чн» произносится как [шн]. Это слово надо запомнить. В остальных словах произносится [чн].' }),
+    H({ t: 'choice', q: 'В каком слове на месте «чт» произносится [шт]?', opts: ['что', 'мечта', 'учтивый', 'почта'], a: 0, why: 'В словах «что» и «чтобы» «чт» произносится как [шт]. В остальных словах — [чт].' }),
+    H({ t: 'choice', q: 'В каком слове мягкий знак пишется?', opts: ['пальчик', 'пончик', 'кончик', 'каменщик'], a: 0, why: 'В слове «пальчик» (от «палец») пишется «ь». В сочетаниях «нч» и «нщ» («пончик», «кончик», «каменщик») мягкий знак не пишется.' }),
+    H({ t: 'choice', q: 'В каком слове допущена ошибка?', opts: ['девочька', 'мальчик', 'пончик', 'скучно'], a: 0, why: 'Правильно: девочка. После «ч» перед «к» мягкий знак не пишется.' }),
+    H({ t: 'choice', q: 'В каком слове допущена ошибка?', opts: ['конешно', 'скучно', 'булочная', 'яичница'], a: 0, why: 'Правильно: конечно. Хотя произносится [шн], пишется «чн».' })
+  );
+
+  /* ---------- 12. заглавные буквы ---------- */
+  const cp = (s, ok, bad, why) => sent(s, ok, bad, why);
+  const t12 = [
+    { t: 'choice', q: 'Выбери правильное написание.', opts: ['Анна Сергеевна Ковалёва', 'анна сергеевна ковалёва', 'Анна сергеевна Ковалёва'], a: 0, why: 'Имя, отчество и фамилия пишутся с большой буквы.' },
+    cp('В углу спал ___.', 'кот Мурзик', ['кот мурзик', 'Кот Мурзик'], 'Слово «кот» — не имя, пишем с маленькой буквы. Кличка «Мурзик» — с большой.'),
+    cp('Мы плыли по ___.', 'реке Волге', ['реке волге', 'Реке Волге'], 'Слово «река» — с маленькой. Название реки «Волга» — с большой.'),
+    cp('Мы поехали в ___.', 'Санкт-Петербург', ['Санкт-петербург', 'санкт-Петербург'], 'В названиях с дефисом обе части пишутся с большой буквы: Санкт-Петербург.'),
+    cp('Дедушка живёт в городе ___.', 'Нижний Новгород', ['нижний Новгород', 'Нижний новгород'], 'В названии из двух слов оба слова пишутся с большой буквы.'),
+    cp('Мы идём по ___.', 'улице Тверской', ['улице тверской', 'Улице Тверской'], 'Слово «улица» — с маленькой. Название «Тверская» — с большой.'),
+    cp('Мы гуляли по ___.', 'Красной площади', ['красной площади', 'Красной Площади'], 'В названии «Красная площадь» с большой буквы пишется только первое слово.'),
+    cp('Мы прочитали сказку ___.', '«Золотой ключик»', ['«Золотой Ключик»', '«золотой ключик»'], 'В названии книги с большой буквы пишется первое слово, остальные слова — с маленькой.'),
+    cp('У бабушки живёт собака ___.', 'Бобик', ['бобик'], 'Кличка животного пишется с большой буквы.'),
+    cp('Летом мы отдыхали на ___.', 'озере Байкал', ['Озере Байкал', 'озере байкал'], 'Слово «озеро» — с маленькой буквы. Название «Байкал» — с большой.'),
+    cp('Мы приехали в ___.', 'Ростов-на-Дону', ['Ростов-На-Дону', 'ростов-на-дону'], 'В названии с дефисом с большой буквы пишутся главные слова, а предлог «на» — с маленькой.'),
+    { t: 'choice', q: 'Какое слово НЕ нужно писать с большой буквы?', opts: ['город', 'Саша', 'Россия', 'Москва'], a: 0, why: 'Слово «город» — нарицательное, пишем с маленькой. Остальные слова — имя, страна и город, имена собственные.' },
+    { t: 'choice', q: 'Какое слово нужно писать с большой буквы?', opts: ['россия', 'река', 'дорога', 'площадь'], a: 0, why: '«Россия» — название страны, имя собственное. Остальные слова — названия предметов вообще.' },
+    cp('Мы живём на планете ___.', 'Земля', ['земля'], 'Название планеты пишется с большой буквы: планета Земля. Слово «земля» в значении «почва» — с маленькой.'),
+    cp('Мы вскопали ___ в огороде.', 'землю', ['Землю'], 'Слово «земля» в значении «почва» пишется с маленькой буквы.'),
+    cp('Мы смотрим на небо и видим ___.', 'звёзды', ['Звёзды'], 'Слово «звёзды» — нарицательное, пишем с маленькой буквы.'),
+    cp('Самый весёлый зимний праздник — ___.', 'Новый год', ['новый год', 'Новый Год'], 'В названиях праздников обычно пишется с большой буквы только первое слово: Новый год.'),
+    cp('Мы отмечаем праздник ___.', 'День Победы', ['день победы', 'День победы'], 'В названиях праздников, состоящих из имён, пишутся с большой буквы главные слова: День Победы.'),
+    cp('В сказке злая колдунья превратила принцессу в ___.', 'лебедя', ['Лебедя'], 'Слово «лебедь» — нарицательное, с маленькой буквы.'),
+    cp('Героиня сказки Шарля Перро — девочка по имени ___.', 'Красная Шапочка', ['красная шапочка', 'Красная шапочка'], 'Если слова в прозвище стали именем героя, пишем с большой буквы: Красная Шапочка.'),
+    cp('Зимой приходит ___.', 'Дед Мороз', ['дед мороз', 'Дед мороз'], 'Имя сказочного героя пишется с большой буквы обе части: Дед Мороз.'),
+    cp('Наш класс ходил в театр ___.', '«Современник»', ['«современник»'], 'Названия театров пишутся в кавычках, с большой буквы.'),
+    cp('Мы живём в городе ___.', 'Москва', ['москва'], 'Название города — имя собственное, пишем с большой буквы.'),
+    cp('В городе протекает ___.', 'река Нева', ['Река Нева', 'река нева'], 'Слово «река» — с маленькой. Название «Нева» — с большой.'),
+    cp('Мы гуляли по ___.', 'Невскому проспекту', ['невскому проспекту', 'Невскому Проспекту'], 'Слово «проспект» — с маленькой. «Невский» — с большой.'),
+    cp('Папа работает на ___.', 'Северном полюсе', ['северном полюсе', 'Северном Полюсе'], 'В названиях с большой буквы пишется первое слово: Северный полюс.'),
+    cp('Самая высокая гора мира — ___.', 'Эверест', ['эверест'], 'Название горы — имя собственное: Эверест.'),
+    cp('Моя соседка — ___.', 'Мария Ивановна', ['мария ивановна', 'Мария ивановна'], 'Имя и отчество пишутся с большой буквы.'),
+    cp('Мы читаем журнал ___.', '«Мурзилка»', ['«мурзилка»'], 'Названия журналов пишутся в кавычках, с большой буквы.'),
+    cp('Мы летом поедем в ___.', 'Крым', ['крым'], 'Название полуострова пишется с большой буквы.'),
+    H(cp('Мы живём в ___.', 'Российской Федерации', ['российской федерации', 'Российской федерации'], 'В названиях государств с большой буквы пишутся все слова: Российская Федерация.')),
+    H(cp('В сказке три богатыря: Илья Муромец, Добрыня Никитич и ___.', 'Алёша Попович', ['алёша попович', 'Алёша попович'], 'Имя и прозвище богатыря — с большой буквы.')),
+    H(cp('Мы идём на концерт в ___.', 'Большой театр', ['большой театр', 'Большой Театр'], 'В названиях театров с большой буквы пишется первое слово: Большой театр.')),
+    H(cp('На ёлке мы повесили ___.', 'звезду', ['Звезду'], 'Слово «звезда» — нарицательное, с маленькой буквы.')),
+    H({ t: 'choice', q: 'В каком предложении все слова написаны правильно?', opts: ['Мы с мамой плыли по Чёрному морю.', 'Мы с Мамой плыли по чёрному морю.', 'мы с мамой плыли по Чёрному морю.', 'Мы с мамой плыли по Чёрному Морю.'], a: 0, why: 'В названии «Чёрное море» с большой буквы пишется только первое слово. Слово «мама» — нарицательное, с маленькой.' }),
+    H({ t: 'choice', q: 'В каком ряду все слова нужно писать с большой буквы?', opts: ['Волга, Байкал, Россия', 'река, озеро, страна', 'кот, собака, лошадь', 'город, деревня, село'], a: 0, why: 'Волга, Байкал, Россия — имена собственные. В остальных рядах — названия предметов вообще.' }),
+    H({ t: 'choice', q: 'В каком слове допущена ошибка?', opts: ['река Волга', 'озеро Байкал', 'город москва', 'кот Мурзик'], a: 2, why: 'Правильно: город Москва. Название города пишется с большой буквы.' })
+  ].filter(q => q && q.opts && q.opts.length >= 2);
+
+  /* ---------- сборка ---------- */
+  const gOddV = () => oddLetter(vowelsRows, 'v');
+  const verbHgen = () => {
+    const v = P(VB);
+    if (R(0, 3) === 0) {
+      return {
+        t: 'choice', lv: 2, keep: true,
+        q: `Определи спряжение глагола: <b>${v[0]}</b>.`, opts: ['1-е спряжение', '2-е спряжение'], a: v[1] === 1 ? 0 : 1,
+        why: v[1] === 2 ? `«${cap1(v[0])}» — 2-е спряжение (оканчивается на -ить или это слово-исключение): ты ${v[2]}, они ${v[6]}.` : `«${cap1(v[0])}» — 1-е спряжение (не на -ить и не исключение): ты ${v[2]}, они ${v[6]}.`
+      };
+    }
+    const q = verbItem(v, R(0, 4)); if (q) q.lv = 2; return q;
+  };
+  const tsHgen = () => { const q = tsItem(P(TS)); q.lv = 2; return q; };
+
+  window.TRAINER = {
+    key: 'trainer_rus5_v2',
+    kicker: 'Подготовка к поступлению в ЛИТ',
+    title: 'Русский язык, 5 класс',
+    intro: 'Орфография по списку базовых знаний: от безударных гласных до заглавных букв. Если слово можно прочитать по-разному, рядом стоит подсказка по смыслу. После ответа показывается правило и проверочное слово.',
+    mockTitle: 'Пробный вариант',
+    mockDesc: '20 заданий из всех тем вперемешку. Сложность выбирается в настройке ниже. Результаты и разбор ошибок появятся в конце.',
+    mockSize: 20,
+    note: 'Здесь только орфография из списка требований. Диктант, списывание и тексты лучше писать на бумаге и проверять по словарю. Задания «сложнее» выходят за рамки списка и нужны для запаса.',
+    topics: [
+      { id: 'vowels', title: 'Безударные гласные в корне', desc: 'Проверяем ударением: сады, трава, гнёзда', bank: t1.map(q => (delete q.row, q)), hgen: gOddV },
+      { id: 'cons', title: 'Парные согласные', desc: 'На конце и в середине слова: дуб, сказка, ложка', bank: t2, hgen: () => oddCons(consRows) },
+      { id: 'silent', title: 'Непроизносимые согласные', desc: 'Солнце, сердце, грустный, известный', bank: t3 },
+      { id: 'dict', title: 'Словарные слова', desc: 'Фонарь, тротуар, горизонт, коньки, улица и другие', bank: t4 },
+      { id: 'endn', title: 'Окончания существительных и прилагательных', desc: 'Падеж, род, склонение', bank: t5 },
+      { id: 'prep', title: 'Предлоги со словами', desc: 'Предлог пишем раздельно, приставку слитно', bank: t6 },
+      { id: 'endv', title: 'Окончания глаголов', desc: 'Спряжение: -ешь/-ишь, -ет/-ит, -ут/-ют, -ат/-ят', bank: t7, hgen: verbHgen },
+      { id: 'ne', title: 'НЕ с глаголами', desc: 'Не знаю, не люблю и слова-исключения', bank: t8 },
+      { id: 'tsya', title: '-ТСЯ и -ТЬСЯ', desc: 'Что делает? Что делать?', bank: t9, hgen: tsHgen },
+      { id: 'soft', title: 'Мягкий знак после шипящих', desc: 'Ночь, мышь, рожь и нож, плащ, мяч', bank: t10, hgen: softHgen },
+      { id: 'chn', title: 'Сочетания чк, чн, чт, щн', desc: 'Конечно, скучно, чтобы, девочка, мальчик', bank: t11 },
+      { id: 'caps', title: 'Заглавные буквы', desc: 'Имена, клички, города, реки, названия книг', bank: t12 }
+    ]
+  };
+  window.TRAINER_DATA = { V: vowelsRows, C: consRows, VB, TS, FEM, MAS };
+})();
+
+</script>
+<script>
+/* Общий движок тренажёров: темы, тренировка, пробный вариант, ошибки, прогресс */
+(function () {
+  'use strict';
+  const cfg = window.TRAINER;
+  const app = document.getElementById('app');
+
+  /* ---------- утилиты ---------- */
+  const esc = s => String(s).replace(/[&<>"]/g, c => ({ '&': '&amp;', '<': '&lt;', '>': '&gt;', '"': '&quot;' }[c]));
+  const shuffle = a => { for (let i = a.length - 1; i > 0; i--) { const j = Math.floor(Math.random() * (i + 1)); [a[i], a[j]] = [a[j], a[i]]; } return a; };
+  const fmtN = n => String(n).replace(/\B(?=(\d{3})+(?!\d))/g, ' ');
+  const pad2 = n => (n < 10 ? '0' : '') + n;
+  const mmss = sec => pad2(Math.floor(sec / 60)) + ':' + pad2(sec % 60);
+  const pluralTask = n => { const a = n % 10, b = n % 100; return (a === 1 && b !== 11) ? 'задание' : (a >= 2 && a <= 4 && (b < 10 || b >= 20)) ? 'задания' : 'заданий'; };
+
+  /* ---------- хранилище прогресса ---------- */
+  let mem = { topics: {} };
+  const store = {
+    get() { try { const s = localStorage.getItem(cfg.key); return s ? JSON.parse(s) : mem; } catch (e) { return mem; } },
+    set(v) { mem = v; try { localStorage.setItem(cfg.key, JSON.stringify(v)); } catch (e) { /* ignore */ } }
+  };
+  function record(topic, ok) {
+    const d = store.get(); d.topics = d.topics || {};
+    const t = d.topics[topic] = d.topics[topic] || { n: 0, ok: 0, last: [] };
+    t.n++; if (ok) t.ok++;
+    t.last.push(ok ? 1 : 0); if (t.last.length > 20) t.last.shift();
+    store.set(d);
+  }
+  function mastery(id) {
+    const t = (store.get().topics || {})[id];
+    if (!t || !t.last.length) return null;
+    return t.last.reduce((a, b) => a + b, 0) / t.last.length;
+  }
+
+  /* ---------- подготовка заданий ---------- */
+  const topicById = id => cfg.topics.find(t => t.id === id);
+  function prep(q, topicId) {
+    q = Object.assign({}, q, { topic: topicId });
+    if (q.t === 'choice') {
+      const right = q.opts[q.a];
+      if (!q.keep) { q.opts = shuffle(q.opts.slice()); q.a = q.opts.indexOf(right); }
+    }
+    if (q.t === 'order') {
+      let w = q.w.slice(), guard = 0;
+      do { shuffle(w); guard++; } while (guard < 10 && q.a.includes(w.join(' ')));
+      q.w = w;
+    }
+    return q;
+  }
+  function makeFromTopic(tp, n, level) {
+    level = level || 'mix';
+    const base = [], hard = [];
+    (tp.bank || []).forEach(q => (q.lv === 2 ? hard : base).push(q));
+    let pb = shuffle(base.slice()), ph = shuffle(hard.slice());
+    const drawBank = lv => {
+      if (lv === 2) { if (!ph.length) ph = shuffle(hard.slice()); return ph.length ? ph.pop() : null; }
+      if (!pb.length) pb = shuffle(base.slice()); return pb.length ? pb.pop() : null;
+    };
+    const out = [], seen = new Set(); let guard = 0;
+    while (out.length < n && guard++ < n * 50) {
+      const lv = level === 'base' ? 1 : level === 'hard' ? 2 : (Math.random() < 0.4 ? 2 : 1);
+      let q = null;
+      if (lv === 2) {
+        const useGen = tp.hgen && (!hard.length || Math.random() < 0.55);
+        q = useGen ? tp.hgen() : drawBank(2);
+        if (!q && tp.gen) q = tp.gen(2);
+        if (!q && tp.hgen) q = tp.hgen();
+      } else {
+        q = drawBank(1);
+        if (!q && tp.gen) q = tp.gen(1);
+      }
+      if (!q) q = drawBank(lv === 2 ? 1 : 2) || (tp.gen && tp.gen(lv));
+      if (!q) break;
+      q = Object.assign({ lv: 1 }, q);
+      const key = q.q + '|' + correctText(q);
+      if (seen.has(key)) continue;
+      seen.add(key); out.push(q);
+    }
+    return out.map(q => prep(q, tp.id));
+  }
+
+  /* ---------- состояние ---------- */
+  const state = { screen: 'home', count: 10, level: 'mix', session: null, timer: null, wTopic: null, resetArmed: false };
+
+  /* ---------- проверка ответов ---------- */
+  function parseTime(s) {
+    const m = String(s).trim().match(/^(\d{1,2})\s*[:.\-,\s]\s*(\d{1,2})$/);
+    return m ? [Number(m[1]), Number(m[2])] : null;
+  }
+  function matchField(f, raw) {
+    raw = String(raw == null ? '' : raw).trim();
+    if (f.kind === 'time') {
+      const p = parseTime(raw); const a = parseTime(f.ans);
+      return !!p && p[1] === a[1] && (p[0] % 12) === (a[0] % 12);
+    }
+    const clean = raw.replace(/[\s ]/g, '');
+    return /^\d+$/.test(clean) && Number(clean) === Number(f.ans);
+  }
+  const norm = x => String(x).toLowerCase().replace(/ё/g, 'е').replace(/[’‘`´]/g, "'").replace(/[.!?]+$/, '').replace(/\s+/g, ' ').trim();
+  function grade(q, g) {
+    if (g == null) return false;
+    if (q.t === 'choice') return g === q.a;
+    if (q.t === 'num') return q.f.every((f, i) => matchField(f, g[i]));
+    if (q.t === 'order') return q.a.includes(g);
+    if (q.t === 'text') return q.a.some(a => norm(a) === norm(g));
+    return false;
+  }
+  function correctText(q) {
+    if (q.t === 'choice') return q.opts[q.a];
+    if (q.t === 'order' || q.t === 'text') return esc(q.a[0]);
+    return q.f.map(f => (f.l ? f.l + ' ' : '') + (f.kind === 'time' ? f.ans : fmtN(f.ans)) + (f.s ? ' ' + f.s : '')).join(', ');
+  }
+  function describe(q, g) {
+    if (g == null) return '<i>нет ответа</i>';
+    if (q.t === 'choice') return q.opts[g];
+    if (q.t === 'order' || q.t === 'text') return esc(g);
+    return q.f.map((f, i) => (f.l ? f.l + ' ' : '') + (esc(g[i]) || '—') + (f.s ? ' ' + f.s : '')).join(', ');
+  }
+
+  /* ---------- экран: главная ---------- */
+  function renderHome() {
+    clearInterval(state.timer);
+    state.screen = 'home';
+    const d = store.get().topics || {};
+    let total = 0, okc = 0;
+    Object.values(d).forEach(t => { total += t.n; okc += t.ok; });
+    const cards = cfg.topics.map((t, i) => {
+      const m = mastery(t.id);
+      const pct = m == null ? 0 : Math.round(m * 100);
+      const label = m == null ? 'Не начато' : pct + '% верно';
+      const cls = m == null ? '' : pct >= 85 ? ' good' : pct >= 60 ? ' mid' : ' low';
+      return `<button class="topic${cls}" data-id="${t.id}" aria-label="${esc(t.title)}. ${label}">
+        <span class="t-no">${i + 1}</span>
+        <span class="t-body"><span class="t-title">${t.title}</span><span class="t-desc">${t.desc}</span></span>
+        <span class="t-meter"><span class="meter"><i style="width:${pct}%"></i></span><span class="t-stat">${label}</span></span>
+      </button>`;
+    }).join('');
+    const levels = [['base', 'Обычная'], ['hard', 'Сложнее'], ['mix', 'Вперемешку']].map(([k, t]) => `<button class="seg lv${state.level === k ? ' on' : ''}" data-lv="${k}" aria-pressed="${state.level === k}">${t}</button>`).join('');
+    const counts = [5, 10, 20].map(n => `<button class="seg${state.count === n ? ' on' : ''}" data-n="${n}" aria-pressed="${state.count === n}">${n}</button>`).join('');
+    app.innerHTML = `
+    <header class="hero">
+      <p class="kicker">${cfg.kicker}</p>
+      <h1>${cfg.title}</h1>
+      <p class="lead">${cfg.intro}</p>
+    </header>
+    <section class="mock card">
+      <div>
+        <h2>${cfg.mockTitle}</h2>
+        <p>${cfg.mockDesc}</p>
+      </div>
+      <button class="primary big" id="mock">Начать вариант</button>
+    </section>
+    ${cfg.writing ? `<section class="mock card alt">
+      <div><h2>Письменная часть</h2><p>Тема, подсказки со словами, проверочный список и образец. Нужно написать 2–3 предложения.</p></div>
+      <button class="primary big" id="wr">Открыть задание</button>
+    </section>` : ''}
+    <section class="tools">
+      <h2>Тренировка по темам</h2>
+      <div class="ctrls">
+        <div class="count"><span>Сложность</span><div class="segs" role="group" aria-label="Сложность">${levels}</div></div>
+        <div class="count"><span>Заданий за раз</span><div class="segs" role="group" aria-label="Количество заданий">${counts}</div></div>
+      </div>
+    </section>
+    <section class="topics">${cards}</section>
+    <footer class="foot">
+      <p>${cfg.note}</p>
+      <p class="stats">${total ? `Всего решено: ${total}, верно: ${Math.round(okc / total * 100)}%. ` : ''}Прогресс хранится только в этом браузере.
+        ${total ? `<button class="link" id="reset">${state.resetArmed ? 'Точно сбросить?' : 'Сбросить прогресс'}</button>` : ''}</p>
+    </footer>`;
+    app.querySelectorAll('.topic').forEach(b => b.onclick = () => startTopic(b.dataset.id));
+    app.querySelectorAll('.seg[data-n]').forEach(b => b.onclick = () => { state.count = Number(b.dataset.n); renderHome(); });
+    app.querySelectorAll('.seg[data-lv]').forEach(b => b.onclick = () => { state.level = b.dataset.lv; renderHome(); });
+    $('#mock').onclick = startMock;
+    if (cfg.writing) $('#wr').onclick = () => renderWriting();
+    const r = $('#reset');
+    if (r) r.onclick = () => {
+      if (!state.resetArmed) { state.resetArmed = true; renderHome(); return; }
+      state.resetArmed = false; store.set({ topics: {} }); renderHome();
+    };
+    window.scrollTo(0, 0);
+  }
+  const $ = (s, r) => (r || document).querySelector(s);
+
+  /* ---------- запуск сессий ---------- */
+  function startTopic(id) {
+    const tp = topicById(id);
+    state.session = { mode: 'topic', title: tp.title, qs: makeFromTopic(tp, state.count, state.level), i: 0, results: [], instant: true, phase: 'answer', startedAt: Date.now() };
+    renderQuiz();
+  }
+  function startMock() {
+    const n = cfg.mockSize, qs = [];
+    let pool = [];
+    while (qs.length < n) {
+      if (!pool.length) pool = shuffle(cfg.topics.slice());
+      const tp = pool.pop();
+      const q = makeFromTopic(tp, 1, state.level)[0];
+      const key = q.q + '|' + correctText(q);
+      if (!qs.some(x => x.q + '|' + correctText(x) === key)) qs.push(q);
+    }
+    state.session = { mode: 'mock', title: cfg.mockTitle, qs, i: 0, results: [], instant: false, phase: 'answer', startedAt: Date.now() };
+    renderQuiz();
+  }
+  function startFix() {
+    const s = state.session;
+    const qs = s.results.filter(r => !r.ok).map(r => prep(r.q, r.q.topic));
+    state.session = { mode: 'fix', title: 'Работа над ошибками', qs, i: 0, results: [], instant: true, phase: 'answer', startedAt: Date.now() };
+    renderQuiz();
+  }
+
+  /* ---------- экран: задание ---------- */
+  let sel = null, chosen = [];
+  function renderQuiz() {
+    const s = state.session, q = s.qs[s.i];
+    state.screen = 'quiz'; sel = null; chosen = []; s.phase = 'answer';
+    clearInterval(state.timer);
+    const tname = s.mode === 'mock' ? '' : ' · ' + (topicById(q.topic) || {}).title;
+    app.innerHTML = `
+    <div class="quizbar">
+      <button class="ghost" id="quit">← К темам</button>
+      <span class="qtitle">${s.title}</span>
+      ${s.mode === 'mock' ? '<span class="timer" id="timer" aria-label="Прошло времени">00:00</span>' : '<span></span>'}
+    </div>
+    <div class="progress" role="progressbar" aria-valuemin="0" aria-valuemax="${s.qs.length}" aria-valuenow="${s.i}"><i style="width:${s.i / s.qs.length * 100}%"></i></div>
+    <main class="card qcard">
+      <p class="qnum">Задание ${s.i + 1} из ${s.qs.length}<span class="qtopic">${tname}</span>${q.lv === 2 ? '<span class="lvtag">Сложнее</span>' : ''}</p>
+      <div class="qtext">${q.q}</div>
+      <div class="answer" id="ans"></div>
+      <div class="fb" id="fb" hidden></div>
+      <div class="actions"><button class="primary" id="go">${s.instant ? 'Проверить' : (s.i === s.qs.length - 1 ? 'Закончить' : 'Ответить')}</button></div>
+    </main>`;
+    $('#quit').onclick = () => { clearInterval(state.timer); renderHome(); };
+    buildAnswer(q);
+    $('#go').onclick = submit;
+    if (s.mode === 'mock') {
+      const tick = () => { const el = $('#timer'); if (el) el.textContent = mmss(Math.floor((Date.now() - s.startedAt) / 1000)); };
+      tick(); state.timer = setInterval(tick, 1000);
+    }
+    window.scrollTo(0, 0);
+  }
+
+  function buildAnswer(q) {
+    const box = $('#ans');
+    if (q.t === 'choice') {
+      box.innerHTML = '<div class="opts" role="radiogroup">' + q.opts.map((o, i) =>
+        `<button class="opt" role="radio" aria-checked="false" data-i="${i}"><span class="key">${i + 1}</span><span class="otext">${o}</span></button>`).join('') + '</div>';
+      box.querySelectorAll('.opt').forEach(b => b.onclick = () => {
+        if (state.session.phase !== 'answer') return;
+        sel = Number(b.dataset.i);
+        box.querySelectorAll('.opt').forEach(x => { x.classList.toggle('sel', x === b); x.setAttribute('aria-checked', x === b); });
+      });
+    } else if (q.t === 'num') {
+      box.innerHTML = '<div class="fields">' + q.f.map((f, i) =>
+        `<label class="field" for="f${i}">${f.l ? `<span class="fl">${f.l}</span>` : ''}<input class="in" id="f${i}" inputmode="${f.kind === 'time' ? 'text' : 'numeric'}" autocomplete="off" autocapitalize="off" spellcheck="false" placeholder="${f.kind === 'time' ? 'ч:мин' : ''}">${f.s ? `<span class="fs">${f.s}</span>` : ''}</label>`).join('') + '</div>';
+      const first = $('#f0'); if (first) first.focus({ preventScroll: true });
+    } else if (q.t === 'text') {
+      box.innerHTML = `<div class="fields"><label class="field" for="t0"><input class="in wide" id="t0" autocomplete="off" autocapitalize="off" spellcheck="false" placeholder="${q.ph || 'Впиши ответ'}"></label></div>`;
+      $('#t0').focus({ preventScroll: true });
+    } else if (q.t === 'order') {
+      box.innerHTML = '<div class="order"><div class="line" id="line" aria-label="Твоё предложение"></div><div class="bank" id="bank"></div></div>';
+      const draw = () => {
+        $('#line').innerHTML = chosen.map(i => `<button class="tile in-line" data-i="${i}">${esc(q.w[i])}</button>`).join('');
+        $('#bank').innerHTML = q.w.map((w, i) => chosen.includes(i) ? `<span class="tile ghosted">${esc(w)}</span>` : `<button class="tile" data-i="${i}">${esc(w)}</button>`).join('');
+        box.querySelectorAll('button.tile').forEach(b => b.onclick = () => {
+          if (state.session.phase !== 'answer') return;
+          const i = Number(b.dataset.i);
+          if (chosen.includes(i)) chosen = chosen.filter(x => x !== i); else chosen.push(i);
+          draw();
+        });
+      };
+      draw();
+    }
+  }
+
+  function readAnswer(q) {
+    if (q.t === 'choice') return sel;
+    if (q.t === 'num') {
+      const v = q.f.map((f, i) => ($('#f' + i).value || '').trim());
+      return v.every(x => !x) ? null : v;
+    }
+    if (q.t === 'order') return chosen.length ? chosen.map(i => q.w[i]).join(' ') : null;
+    if (q.t === 'text') { const v = ($('#t0').value || '').trim(); return v || null; }
+    return null;
+  }
+
+  function submit() {
+    const s = state.session;
+    if (s.phase === 'feedback') return next();
+    const q = s.qs[s.i];
+    const g = readAnswer(q);
+    if (g == null && s.instant) {
+      const fb = $('#fb'); fb.hidden = false; fb.className = 'fb hint';
+      fb.textContent = q.t === 'choice' ? 'Выбери вариант ответа.' : q.t === 'order' ? 'Собери предложение из слов.' : 'Введи ответ.';
+      return;
+    }
+    const ok = grade(q, g);
+    s.results.push({ q, ok, given: describe(q, g) });
+    if (s.mode !== 'fix') record(q.topic, ok);
+    if (!s.instant) return next();
+    s.phase = 'feedback';
+    lockAnswer(q, g, ok);
+    const fb = $('#fb'); fb.hidden = false;
+    fb.className = 'fb ' + (ok ? 'ok' : 'bad');
+    fb.innerHTML = ok
+      ? `<p class="verdict">Верно!</p>${q.why ? `<p class="why">${q.why}</p>` : ''}`
+      : `<p class="verdict">Неверно.</p><p class="rline">Правильный ответ: <b>${correctText(q)}</b></p>${q.why ? `<p class="why">${q.why}</p>` : ''}`;
+    const go = $('#go'); go.textContent = s.i === s.qs.length - 1 ? 'Показать результат' : 'Дальше';
+    go.focus({ preventScroll: true });
+    fb.scrollIntoView({ block: 'nearest', behavior: 'smooth' });
+  }
+
+  function lockAnswer(q, g, ok) {
+    if (q.t === 'choice') {
+      $('#ans').querySelectorAll('.opt').forEach((b, i) => {
+        b.disabled = true;
+        if (i === q.a) b.classList.add('right');
+        else if (i === g) b.classList.add('wrong');
+      });
+    } else if (q.t === 'num') {
+      q.f.forEach((f, i) => { const el = $('#f' + i); el.disabled = true; el.classList.add(matchField(f, g[i]) ? 'right' : 'wrong'); });
+    } else if (q.t === 'text') {
+      const el = $('#t0'); el.disabled = true; el.classList.add(ok ? 'right' : 'wrong');
+    } else if (q.t === 'order') {
+      $('#ans').querySelectorAll('button.tile').forEach(b => { b.disabled = true; });
+      $('#line').classList.add(ok ? 'right' : 'wrong');
+    }
+  }
+
+  function next() {
+    const s = state.session; s.i++;
+    if (s.i >= s.qs.length) return renderResults();
+    renderQuiz();
+  }
+
+  /* ---------- экран: результат ---------- */
+  function renderResults() {
+    clearInterval(state.timer);
+    state.screen = 'results';
+    const s = state.session, n = s.results.length;
+    const okc = s.results.filter(r => r.ok).length, bad = n - okc;
+    const ratio = n ? okc / n : 0;
+    const msg = ratio >= 0.9 ? 'Отличный результат.' : ratio >= 0.7 ? 'Хорошо. Разбери ошибки, и будет ещё лучше.' : ratio >= 0.5 ? 'Неплохо. Повтори правила по ошибкам и попробуй ещё раз.' : 'Пока сложно. Начни с работы над ошибками, потом повтори тему.';
+    let byTopic = '';
+    if (s.mode === 'mock') {
+      const m = {};
+      s.results.forEach(r => { const t = m[r.q.topic] = m[r.q.topic] || { n: 0, ok: 0 }; t.n++; if (r.ok) t.ok++; });
+      byTopic = `<section class="card"><h2>По темам</h2><div class="bytopic">${Object.keys(m).map(id => {
+        const t = m[id], p = Math.round(t.ok / t.n * 100);
+        return `<div class="bt-row"><span>${topicById(id).title}</span><span class="meter ${p === 100 ? 'good' : p >= 50 ? 'mid' : 'low'}"><i style="width:${p}%"></i></span><b>${t.ok}/${t.n}</b></div>`;
+      }).join('')}</div></section>`;
+    }
+    const time = s.mode === 'mock' ? `<p class="took">Время: ${mmss(Math.floor((Date.now() - s.startedAt) / 1000))}</p>` : '';
+    const wrong = s.results.filter(r => !r.ok).map(r => `
+      <article class="mistake">
+        <div class="mq">${r.q.q}</div>
+        <p class="mine">Твой ответ: <span>${r.given}</span></p>
+        <p class="rightans">Правильно: <b>${correctText(r.q)}</b></p>
+        ${r.q.why ? `<p class="why">${r.q.why}</p>` : ''}
+      </article>`).join('');
+    app.innerHTML = `
+    <div class="quizbar"><button class="ghost" id="home">← К темам</button><span class="qtitle">${s.title}</span><span></span></div>
+    <main class="card resultcard">
+      <p class="rlabel">Результат</p>
+      <p class="score"><span>${okc}</span> из ${n}</p>
+      <p class="rmsg">${msg}</p>
+      ${time}
+      <div class="actions row">
+        ${bad ? `<button class="primary" id="fix">Работа над ошибками (${bad})</button>` : ''}
+        <button class="secondary" id="again">${s.mode === 'mock' ? 'Новый вариант' : 'Ещё раз'}</button>
+      </div>
+    </main>
+    ${byTopic}
+    ${bad ? `<section><h2 class="mh">Ошибки: ${bad} ${pluralTask(bad)}</h2>${wrong}</section>` : '<p class="allright">Ошибок нет.</p>'}`;
+    $('#home').onclick = renderHome;
+    $('#again').onclick = () => { if (s.mode === 'mock') startMock(); else if (s.mode === 'topic') { const id = s.qs[0].topic; startTopic(id); } else renderHome(); };
+    const fix = $('#fix'); if (fix) fix.onclick = startFix;
+    window.scrollTo(0, 0);
+  }
+
+  /* ---------- экран: письменная часть (английский) ---------- */
+  function renderWriting(topic) {
+    clearInterval(state.timer);
+    state.screen = 'writing';
+    const w = cfg.writing;
+    const t = topic || state.wTopic || w.topics[Math.floor(Math.random() * w.topics.length)];
+    state.wTopic = t;
+    app.innerHTML = `
+    <div class="quizbar"><button class="ghost" id="home">← К темам</button><span class="qtitle">Письменная часть</span><span></span></div>
+    <main class="card wcard">
+      <div class="wtop">
+        <label for="wsel" class="wl">Тема</label>
+        <select id="wsel" class="sel">${w.topics.map(x => `<option value="${esc(x.en)}"${x === t ? ' selected' : ''}>${esc(x.en)} — ${esc(x.ru)}</option>`).join('')}</select>
+        <button class="secondary" id="wrand">Случайная тема</button>
+      </div>
+      <h2 class="wprompt">Write 2–3 sentences about: <em>${esc(t.en)}</em></h2>
+      <div class="whints"><p class="wh">Полезные слова и фразы</p><ul>${t.hints.map(h => `<li>${esc(h)}</li>`).join('')}</ul></div>
+      <label for="wtext" class="wl">Твой текст</label>
+      <textarea id="wtext" class="wtext" rows="6" spellcheck="false" placeholder="Write here…"></textarea>
+      <p class="wcount" id="wcount" aria-live="polite">Предложений: 0 · слов: 0</p>
+      <div class="wcheck"><p class="wh">Проверь себя</p>${w.checks.map((c, i) => `<label class="chk"><input type="checkbox" id="c${i}"><span>${esc(c)}</span></label>`).join('')}</div>
+      <div class="actions row"><button class="secondary" id="wsample">Показать образец</button></div>
+      <div class="wsample" id="wsamplebox" hidden><p class="wh">Образец</p><p lang="en">${esc(t.sample)}</p><p class="wnote">Это пример. Твой текст может быть другим: главное, чтобы в нём не было ошибок.</p></div>
+    </main>`;
+    $('#home').onclick = renderHome;
+    $('#wsel').onchange = e => renderWriting(w.topics.find(x => x.en === e.target.value));
+    $('#wrand').onclick = () => { let n; do { n = w.topics[Math.floor(Math.random() * w.topics.length)]; } while (n === t && w.topics.length > 1); renderWriting(n); };
+    $('#wsample').onclick = () => { const b = $('#wsamplebox'); b.hidden = !b.hidden; $('#wsample').textContent = b.hidden ? 'Показать образец' : 'Скрыть образец'; };
+    $('#wtext').oninput = e => {
+      const v = e.target.value;
+      const sents = v.split(/[.!?]+/).filter(x => x.trim()).length;
+      const words = (v.trim().match(/\S+/g) || []).length;
+      $('#wcount').textContent = `Предложений: ${sents} · слов: ${words}`;
+    };
+    window.scrollTo(0, 0);
+  }
+
+  /* ---------- клавиатура ---------- */
+  document.addEventListener('keydown', e => {
+    if (state.screen !== 'quiz' || !state.session) return;
+    const s = state.session, q = s.qs[s.i];
+    if (e.key === 'Enter') {
+      const a = document.activeElement;
+      if (a && a.id === 'quit') return;
+      if (a && a.tagName === 'BUTTON' && a.id !== 'go' && s.phase === 'answer' && q.t !== 'choice') return;
+      if (a && a.classList && a.classList.contains('in') && s.phase === 'answer') {
+        const ins = [...document.querySelectorAll('.in')], i = ins.indexOf(a);
+        if (i >= 0 && i < ins.length - 1) { e.preventDefault(); ins[i + 1].focus(); return; }
+      }
+      if (a && a.classList && a.classList.contains('opt')) { e.preventDefault(); }
+      e.preventDefault(); submit();
+    } else if (q.t === 'choice' && s.phase === 'answer' && /^[1-9]$/.test(e.key) && !(document.activeElement && document.activeElement.tagName === 'INPUT')) {
+      const b = document.querySelectorAll('.opt')[Number(e.key) - 1]; if (b) b.click();
+    }
+  });
+
+  window.__trainerState = state;
+  renderHome();
+})();
+
+</script>
+<script>if('serviceWorker' in navigator){window.addEventListener('load',function(){navigator.serviceWorker.register('sw.js').catch(function(){});});}</script>
+</body>
+</html>
